@@ -1,0 +1,35 @@
+node_modules
+out
+dist
+.worktrees
+.vitest
+*.tsbuildinfo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Electron
+electron-builder.env
+
+# Local environment secrets
+.env
+.env.local
+.claude/settings.local.json

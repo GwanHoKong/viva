@@ -1,0 +1,496 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VIVA — 01 Origin</title><meta name="description" content="VIVA: a local-first desktop app that puts Git behind plain-language buttons. Built for Honda Research Institute / 99P Labs, LIKELION at Berkeley, Spring 2026."><link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:title" content="VIVA — 01 Origin"><meta property="og:description" content="VIVA: a local-first desktop app that puts Git behind plain-language buttons. Built for Honda Research Institute / 99P Labs, LIKELION at Berkeley, Spring 2026."><meta property="og:url" content="https://vivafromlikelionatberkeley.ghkong-works.workers.dev/origin/"><meta property="og:image" content="https://vivafromlikelionatberkeley.ghkong-works.workers.dev/thumb.png"><meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cr:#DCE0E3;--ink:#16191C;--mu:#565C63;--or:#DD964A;--or2:#B8722A;--ln:#939AA1}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--cr);color:var(--ink);font:16px/1.5 Geist,sans-serif;width:1440px;-webkit-font-smoothing:antialiased}
+.m{font-family:"JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.02em}
+.mono{font-family:"JetBrains Mono",monospace}
+.nav{position:absolute;left:16px;top:18px;width:calc(1440px - 16px - 20px - 190px - 12px)}
+.row{height:44px;display:flex;align-items:center;padding:0 16px 0 10px;background:var(--ink);border-radius:8px;font:12.5px "JetBrains Mono";color:#8B9096}
+.row .pr{color:var(--or);font-weight:500;margin:0 16px 0 8px}
+.lk{flex:1;display:flex;justify-content:space-between}.lk a{color:#C9CED3;text-decoration:none}.lk a:before{content:"./";color:#646A70}
+.lk a.on{color:#fff;box-shadow:inset 0 -2px 0 var(--or)}
+.car{width:8px;height:15px;background:var(--or);margin-left:16px}
+.tick{margin-top:6px;width:calc(1440px - 36px);height:22px;display:flex;align-items:center;background:#23272B;color:#AEB4BA;font-size:10.5px;border-radius:4px;white-space:nowrap;overflow:hidden}
+.tick .br{height:100%;display:flex;align-items:center;padding:0 10px;background:var(--or);color:var(--ink);margin-right:10px}
+.tog{position:absolute;right:20px;top:18px;height:44px;width:190px;display:flex;align-items:center;justify-content:center;gap:6px;background:var(--ink);border-radius:8px;font:12.5px "JetBrains Mono";color:#646A70}
+.tog .on{background:var(--or);color:var(--ink);padding:3px 6px;border-radius:3px}.tog .off{color:#C9CED3;padding:3px 6px}
+.wrap{padding:0 80px}
+header{padding:190px 80px 110px;display:grid;grid-template-columns:1.25fr 1fr;gap:60px;align-items:end;border-bottom:1px dashed var(--ln)}
+.crumb{font-size:13px;color:var(--mu)}.crumb b{color:var(--or2);font-weight:500}
+h1{font-family:"JetBrains Mono";font-weight:800;font-size:72px;line-height:1.04;letter-spacing:-.05em;margin-top:26px}
+.toc{list-style:none;border-top:1px solid var(--ink)}
+.toc li{display:flex;gap:18px;align-items:baseline;padding:15px 0;border-bottom:1px dashed var(--ln);font-size:17px;color:var(--mu)}
+.toc li i{font-style:normal;font-family:"JetBrains Mono";font-size:12px;color:var(--ln);width:24px}
+.toc li:last-child{color:var(--ink);font-weight:600;border-bottom:1px solid var(--ink)}
+section{padding:110px 80px 0}
+.sh{display:grid;grid-template-columns:1.25fr 1fr;gap:60px;align-items:end;margin-bottom:46px}
+.sh .n{font-size:12.5px;color:var(--or2)}
+h2{font-family:"JetBrains Mono";font-weight:800;font-size:44px;line-height:1.1;letter-spacing:-.045em;margin-top:14px}
+h2 em{font-style:normal;color:var(--or2)}
+.sub{font-size:17px;color:var(--mu);text-align:right}
+.log{border:1px dashed var(--ln);padding:22px 26px;font:13px/2.7 "JetBrains Mono";text-transform:uppercase}
+.log .l{display:flex}.log .h{color:var(--or2);width:96px}.log .d{flex:1;overflow:hidden;white-space:nowrap;color:#9EA5AC;margin:0 10px}.log .d:after{content:"................................................................................................................................................"}
+.log .l.end{background:var(--ink);color:#fff;margin:8px -10px 0;padding:0 10px}.log .l.end .h{color:var(--or)}.log .l.end .d{color:#5A6168}
+.band{margin-top:110px;background:var(--ink);color:#E6E9EC;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 80px;font-size:13px;position:relative;overflow:hidden}
+.band:before{content:"n() } } function isGitError(error: unknown): error is GitError { return typeof error === 'object' && error !== null && 'code' in error && 'message' in error } function defaultBranchProtectedError(): GitError { return { code: 'DEFAULT_BRANCH_PROTECTED', message: 'Default branch upload requires danger-mode confirmation.' } } function invalidBranchNameError(message: string): GitError { return { code:";position:absolute;inset:0;font:10px/12.6px "JetBrains Mono";color:#2A2F34;word-break:break-all;overflow:hidden;z-index:0}
+.band span{position:relative;z-index:1}.band b{color:var(--or);font-weight:500}
+.kn{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.k{background:#E7EAEC;border:1px solid #C6CCD1;padding:26px 26px 30px;min-height:250px;display:flex;flex-direction:column}
+.k .t{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mu)}
+.k h3{font-family:"JetBrains Mono";font-weight:500;font-size:26px;letter-spacing:-.03em;margin-top:52px}
+.k p{font-size:16px;color:var(--mu);margin-top:10px}
+.k .tag{margin-top:auto;padding-top:22px;font-size:11.5px}
+.k.gap{background:var(--ink);border-color:var(--ink);color:#E6E9EC}.k.gap p{color:#A7AEB5}.k.gap .t{color:#8B9096}
+.cov{color:var(--or2)}.k.gap .cov{color:var(--or)}
+.ph{display:grid;grid-template-columns:1fr 1.35fr;gap:40px;align-items:stretch}
+.tr{border-top:1px solid var(--ink);padding:22px 0 26px}
+.tr+.tr{border-top:1px dashed var(--ln)}
+.tr .t{font-size:12.5px;color:var(--or2)}
+.tr h3{font-family:"JetBrains Mono";font-weight:500;font-size:24px;letter-spacing:-.03em;margin-top:10px}
+.tr p{font-size:16px;color:var(--mu);margin-top:8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}.chips span{font:11.5px "JetBrains Mono";border:1px solid #B9C0C6;padding:4px 8px;border-radius:4px;color:var(--ink)}
+.shot{background:var(--ink);border-radius:10px;padding:14px;position:relative}
+.shot .bar{display:flex;gap:6px;margin:2px 0 12px 4px}.shot .bar i{width:9px;height:9px;border-radius:50%;background:#3A4046}
+.shot img{width:100%;display:block;border-radius:4px}
+.shot .cap{display:flex;justify-content:space-between;color:#8B9096;font-size:11.5px;margin-top:12px}
+.pn{margin:130px 80px 0;display:grid;grid-template-columns:1fr 2fr;gap:14px;padding-bottom:90px}
+.pc{border:1px dashed var(--ln);padding:26px 28px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:var(--ink)}
+.pc .t{font-size:12.5px;color:var(--mu)}
+.pc h4{font-family:"JetBrains Mono";font-weight:500;font-size:26px;letter-spacing:-.03em}
+.pc.nx{background:var(--ink);color:#fff;border:0}.pc.nx .t{color:#8B9096}.pc.nx .t b{color:var(--or);font-weight:500}
+.pc .ar{font-family:"JetBrains Mono";font-size:26px}
+
+.hero{padding:180px 80px 0}
+.hero .top{display:block}
+.hero .toc li{font-size:15.5px;padding:12px 0}
+.hv{margin:64px 0 0;position:relative;background:var(--ink);border-radius:12px;overflow:hidden}
+.hv img{display:block;width:100%}
+.hv .cap{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;padding:14px 20px;font-size:11.5px;color:#C9CED3;background:linear-gradient(transparent,rgba(22,25,28,.9))}
+.hv .tagl{position:absolute;left:20px;top:18px;font-size:11.5px;color:var(--or)}
+.hops{display:grid;grid-template-columns:repeat(4,1fr) 40px 1.1fr;gap:12px;align-items:stretch}
+.hop{border:1px solid #C6CCD1;background:#E7EAEC;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.hop .lb{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mu)}
+.hop .lb b{color:var(--or2);font-weight:500}
+.ill{height:150px;border-radius:6px;background:var(--ink);padding:12px;font:10.5px/1.55 "JetBrains Mono";color:#8B9096;overflow:hidden;position:relative}
+.ill .kw{color:#C9CED3}.ill .o{color:var(--or)}
+.ill.sl{background:#fff;color:#565C63;font-family:Geist}
+.ill.sl .msg{display:flex;gap:8px;margin-bottom:9px}.ill.sl .av{width:22px;height:22px;border-radius:5px;flex:none}
+.ill.sl .msg div{font-size:11px;line-height:1.35}.ill.sl b{color:#16191C;font-weight:600;font-size:11px}
+.ill.dc{background:#F4F5F6;color:#9EA5AC}
+.ill.dc .ln{height:7px;background:#D5DADE;border-radius:3px;margin:8px 0}
+.ill.dc .st{position:absolute;right:10px;top:10px;font:9.5px "JetBrains Mono";color:#fff;background:#B05A4A;padding:2px 6px;border-radius:3px}
+.ill.pp{background:#E2E6E9;display:flex;align-items:flex-end;justify-content:center}
+.hop .ti{font:500 15px "JetBrains Mono";letter-spacing:-.02em}
+.arrow{display:flex;align-items:center;justify-content:center;font:22px "JetBrains Mono";color:var(--or2)}
+.hop.goal{background:var(--ink);border-color:var(--ink);color:#fff}.hop.goal .lb{color:#8B9096}.hop.goal .lb b{color:var(--or)}
+.ice{display:grid;grid-template-columns:1fr 320px;gap:40px;align-items:center}
+.ice svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-direction:column;gap:22px}
+.legend>div{border-top:1px solid var(--ink);padding-top:12px}
+.legend>div:not(:first-child){border-top:1px dashed var(--ln)}
+.legend .t{font-size:11.5px;color:var(--or2)}.legend h3{font:500 20px "JetBrains Mono";letter-spacing:-.02em;margin-top:6px}.legend p{font-size:15px;color:var(--mu);margin-top:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mc{background:var(--ink);border-radius:12px;padding:20px;color:#E6E9EC;display:flex;flex-direction:column}
+.mc .hd{display:flex;justify-content:space-between;align-items:baseline}
+.mc .hd .t{font-size:11.5px;color:var(--or)}
+.mc h3{font:500 24px "JetBrains Mono";letter-spacing:-.03em;margin-top:8px}
+.mc p{font-size:15px;color:#A7AEB5;margin-top:6px}
+.mc .med{margin-top:18px;border-radius:6px;overflow:hidden;background:#0F1113;flex:1;display:flex;align-items:center}
+.mc .med img{width:100%;display:block}
+#tm{position:relative;width:100%;height:330px}
+#tm div{position:absolute;border:1px solid #16191C;overflow:hidden;font:9.5px/1.2 "JetBrains Mono";padding:3px 4px;color:#16191C}
+.lg{display:flex;gap:16px;margin-top:12px;font-size:11px;color:#A7AEB5}.lg i{display:inline-block;width:9px;height:9px;margin-right:6px;vertical-align:-1px}
+
+.desk{display:grid;grid-template-columns:1fr 360px;gap:28px;background:linear-gradient(160deg,#2A3036,#16191C);border-radius:14px;padding:34px;position:relative;overflow:hidden}
+.stage{position:relative;height:520px}
+.win{position:absolute;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 24px 50px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.25)}
+.tb{height:28px;display:flex;align-items:center;gap:6px;padding:0 10px;background:#ECEEF0;border-bottom:1px solid #D5DADE;font:11.5px Geist;color:#565C63}
+.tb i{width:10px;height:10px;border-radius:50%;background:#FF5F57}.tb i:nth-child(2){background:#FEBC2E}.tb i:nth-child(3){background:#28C840}
+.tb span{flex:1;text-align:center;margin-right:40px}
+.tb.dark{background:#23272B;border-color:#111;color:#9EA5AC}
+.w1{left:0;top:0;width:430px;background:#1E1F22}
+.ed{display:flex;font:12px/1.7 "JetBrains Mono";padding:12px 0}.gut{color:#5A6168;text-align:right;padding:0 14px;border-right:1px solid #2A2F34}.src{padding:0 16px;color:#C9CED3;white-space:nowrap}
+.kw{color:#CF8E6D}.fn{color:#56A8F5}.cn{color:#C77DBB}.cm{color:#7A7E85;font-style:italic}.nu{color:#2AACB8}
+.w2{left:250px;top:120px;width:450px;z-index:2}
+.sl{display:flex;height:200px}.side{width:120px;background:#3F0E40;color:#CFC3CF;font:12px Geist;padding:10px;display:flex;flex-direction:column;gap:6px}.side b{color:#fff}.side .on{background:#1164A3;color:#fff;border-radius:4px;padding:1px 6px;margin:0 -6px}
+.chan{flex:1;padding:12px;font:12.5px/1.4 Geist;color:#1D1C1D}.chan .msg{display:flex;gap:9px;margin-bottom:11px}.chan em{color:#8B9096;font-style:normal;font-size:11px}
+.av{width:28px;height:28px;border-radius:6px;flex:none;color:#fff;font:600 10px Geist;display:flex;align-items:center;justify-content:center}.a1{background:#B8722A}.a2{background:#3D7A6A}.a3{background:#5A5FA8}
+.w3{left:40px;top:250px;width:360px;z-index:3}
+.wk{padding:12px 18px 18px;background:#fff}.warn{background:#FFF4E5;color:#9A5B13;border:1px solid #F3D19C;font:11.5px Geist;padding:6px 10px;border-radius:4px}.wk h5{font:600 16px Geist;margin:12px 0 8px}.wk .ln{height:7px;background:#E3E7EA;border-radius:3px;margin:8px 0}.wk .fig{height:46px;background:#F1F3F5;border:1px dashed #C6CCD1;margin:10px 0}
+.w4{left:430px;top:330px;width:320px;z-index:4}
+.dm{display:flex;gap:12px;padding:16px;font:12.5px/1.45 Geist;color:#1D1C1D}.pav{width:40px;height:40px;border-radius:50%;background:#8B9096;color:#fff;display:flex;align-items:center;justify-content:center;font:600 15px Geist;flex:none}
+.busy{color:#C0392B;font-size:11.5px}.bub{background:#EEF1F4;border-radius:10px;padding:8px 10px;margin:8px 0 4px}.dm em{color:#8B9096;font-size:11px;font-style:normal}
+.badge{position:absolute;width:26px;height:26px;border-radius:50%;background:#DD964A;color:#16191C;font:600 13px "JetBrains Mono";display:flex;align-items:center;justify-content:center;z-index:6;box-shadow:0 0 0 4px rgba(221,150,74,.25)}
+.b1{left:-8px;top:-8px}.b2{left:688px;top:110px}.b3{left:28px;top:240px}.b4{left:738px;top:320px}
+.path{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+.goal{display:flex;flex-direction:column;gap:16px;justify-content:center}
+.gw{position:relative;box-shadow:0 0 0 1px #DD964A,0 30px 60px rgba(0,0,0,.5),0 0 60px rgba(221,150,74,.18)}.gw img{display:block;width:100%}
+.gcap{display:flex;gap:12px;align-items:flex-start;color:#E6E9EC}.gcap .badge{position:static;flex:none}.gcap b{font-size:12px;color:#DD964A;font-weight:500}.gcap p{font-size:15px;color:#C9CED3;margin-top:2px}
+.dcap{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mu);margin-top:12px}
+.ice2{position:relative;border-radius:14px;overflow:hidden;background:#0B1C2A}.ice2 img{display:block;width:100%}
+.ice2 .wl{position:absolute;left:24px;top:calc(19% - 26px);font-size:11.5px;color:#DD964A}
+.ice2:after{content:"";position:absolute;left:0;right:0;top:19%;border-top:1.5px dashed rgba(221,150,74,.8)}
+.lab{position:absolute;width:250px;color:#E6E9EC}.lab span{font-size:11.5px;color:#DD964A}.lab b{display:block;font:500 20px "JetBrains Mono";letter-spacing:-.02em;margin-top:6px}.lab p{font-size:14.5px;color:#B9C3CC;margin-top:4px}
+.lab:before{content:"";position:absolute;top:8px;width:90px;border-top:1px solid rgba(230,233,236,.5)}
+.l1{right:40px;top:4%}.l1 b{color:#16191C}.l1 p{color:#33393F}.l1:before{left:-100px;border-color:rgba(22,25,28,.5)}
+.l2{left:40px;top:34%}.l2:before{right:-100px}
+.l3{right:40px;top:62%}.l3:before{left:-100px}
+.fan{position:relative;height:490px;margin-top:20px;background:radial-gradient(circle at 50% 60%,#2A3036,#0F1113 70%);border-radius:8px;overflow:hidden}
+.fan figure{position:absolute;width:190px;margin:0}
+.fan img{width:100%;display:block;border-radius:8px;box-shadow:0 20px 40px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)}
+.fan figcaption{position:absolute;top:-22px;left:0;font-size:11px;color:#DD964A}
+.f0{left:34px;transform:rotate(-5deg);top:64px}.f1{left:calc(50% - 95px);top:40px;z-index:2}.f2{right:34px;transform:rotate(5deg);top:64px}.fan figcaption{top:-24px}
+.dash{margin-top:20px;border-radius:8px;overflow:hidden;background:#1E2125;box-shadow:0 0 0 1px #2A2F34}
+.dg{display:grid;grid-template-columns:1fr 170px;gap:14px;padding:14px}
+#tm{height:392px}#tm div{border:0!important;border-radius:3px}
+.rk{font-size:12px;color:#C9CED3}.rh{font-size:10.5px;color:#8B9096;margin-bottom:10px}
+.ri{display:grid;grid-template-columns:1fr 26px;align-items:center;row-gap:4px;margin-bottom:10px;font:11.5px "JetBrains Mono"}.ri i{grid-column:1/3;height:4px;background:#E0483E;border-radius:2px;display:block}.ri em{font-style:normal;text-align:right;color:#8B9096}.ri span{grid-row:1}
+.kp{display:grid;grid-template-columns:1fr;gap:10px;margin-top:16px;border-top:1px dashed #3A4046;padding-top:12px}.kp b{font:500 26px "JetBrains Mono";color:#fff;display:block}.kp span{font-size:10px;color:#8B9096}
+.dash .lg{padding:4px 14px 14px;margin:0;gap:14px;font-size:10.5px;flex-wrap:wrap}.dash .lg span{white-space:nowrap}
+.hv2{margin-top:56px;position:relative;border-radius:14px;overflow:hidden;background:#B9C1C8}.hv2 img{display:block;width:100%}
+.hv2 .tagl{position:absolute;left:22px;top:20px;font-size:11.5px;color:#16191C;background:rgba(220,224,227,.85);padding:5px 9px;border-radius:4px}
+.hv2 .cap{position:absolute;left:22px;right:22px;top:22px;left:auto;display:flex;justify-content:space-between;font-size:11.5px;color:#33393F}
+.ice2 .wl{top:calc(15.5% - 24px)!important}.ice2:after{top:15.5%!important}
+.l1{right:40px;top:3%!important}.l1 b{color:#fff!important}.l1 p{color:#C9D2DA!important}.l1:before{border-color:rgba(230,233,236,.5)!important}
+.l2{top:38%!important}.l3{top:66%!important}
+html{overflow-x:clip}
+body{zoom:var(--z,1)}
+.hv2{height:auto}
+.hz{position:relative;transform-origin:72% 48%;}
+.hz img{display:block;width:100%}
+#scr{position:absolute;left:0;top:0;width:1280px;height:816px;transform-origin:0 0;transform:matrix3d(0.529245,0,0,0,-0.029091,0.510589,0,-0.000047255,0,0,1,0,299.4717,124.3774,0,1)}
+#scr:after{content:"";position:absolute;inset:0;background:linear-gradient(125deg,rgba(255,255,255,.07),transparent 45%);pointer-events:none}
+.fu{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.fu.in{opacity:1;transform:none}
+.sh h2{overflow:hidden}
+/* 1.1 */
+.stage .win,.stage .badge{transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1.15),filter .5s}
+.stage .win.off,.stage .badge.off{opacity:0;transform:translateY(24px) scale(.94)}
+.stage.dim .win{filter:grayscale(.6) brightness(.55) blur(1px)}
+.stage.dim .badge{opacity:.4}
+.goal .gw{transition:box-shadow .6s,transform .6s,opacity .6s,filter .6s}
+.goal.wait .gw{opacity:.45;filter:grayscale(.7);transform:scale(.97)}
+.goal.wait .gcap{opacity:.4}
+.goal .gcap{transition:opacity .6s}
+.goal.lit .gw{box-shadow:0 0 0 2px #DD964A,0 30px 70px rgba(0,0,0,.55),0 0 90px rgba(221,150,74,.35);transform:scale(1.02)}
+/* 1.2 */
+.ice2 img{}
+.ice2 .deep{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(to bottom,rgba(5,12,20,.0),rgba(5,12,20,.96) 70px,#050C14);pointer-events:none}
+.ice2 .lab{transition:opacity .7s,transform .7s}
+.ice2 .lab.off{opacity:0;transform:translateY(16px)}
+.surf{position:absolute;left:0;right:0;top:96px;height:110px;background:url(ice.jpg) 0 -96px/1280px 640px no-repeat;filter:url(#water);pointer-events:none;-webkit-mask:linear-gradient(to bottom,transparent 0,#000 22px,#000 45%,transparent);mask:linear-gradient(to bottom,transparent 0,#000 22px,#000 45%,transparent)}
+.glint{position:absolute;left:0;right:0;top:120px;height:60px;pointer-events:none;background:radial-gradient(ellipse 30% 40% at 50% 0,rgba(255,240,220,.18),transparent 70%);mix-blend-mode:screen;animation:gl 6s ease-in-out infinite alternate}
+@keyframes gl{from{opacity:.5;transform:scaleX(.9)}to{opacity:1;transform:scaleX(1.1)}}
+.ice2 .lab{cursor:default;z-index:3}
+.ice2 .lab b,.ice2 .lab span,.ice2 .lab p{transition:transform .45s cubic-bezier(.2,.8,.2,1.3),color .3s}
+.ice2 .lab:before{transition:width .45s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.ice2 .lab:hover:before{width:130px;border-color:#DD964A}
+.ice2 .l1:hover b,.ice2 .l3:hover b{transform:translateX(-8px)}.ice2 .l2:hover b{transform:translateX(8px)}
+.ice2 .lab:hover b{color:#DD964A!important}
+.ice2 .l1:hover p,.ice2 .l3:hover p{transform:translateX(-4px)}.ice2 .l2:hover p{transform:translateX(4px)}
+.ice2 .lab:hover span{transform:translateY(-3px)}
+.ice2 .caust{position:absolute;inset:19% 0 0 0;background:repeating-linear-gradient(100deg,rgba(120,190,255,.0) 0 40px,rgba(120,190,255,.05) 60px,rgba(120,190,255,0) 90px);background-size:300px 100%;animation:ca 14s linear infinite;mix-blend-mode:screen;pointer-events:none;-webkit-mask:linear-gradient(to bottom,transparent,#000 60px);mask:linear-gradient(to bottom,transparent,#000 60px)}
+@keyframes ca{to{background-position:300px 0}}
+/* 1.3 */
+.fan figure{transition:transform 1s cubic-bezier(.2,.8,.2,1),left 1s cubic-bezier(.2,.8,.2,1),right 1s cubic-bezier(.2,.8,.2,1),top 1s cubic-bezier(.2,.8,.2,1)}
+.fan:not(.open) .f0{left:calc(50% - 95px);transform:rotate(-2deg);top:52px}
+.fan:not(.open) .f2{right:calc(50% - 95px);transform:rotate(2deg);top:52px}
+.fan figcaption{transition:opacity .5s .6s}.fan:not(.open) figcaption{opacity:0}
+#tm div{transition:transform .45s cubic-bezier(.2,.8,.2,1.2),opacity .3s;transform-origin:50% 50%}
+#tm.pre div{transform:scale(0);opacity:0}
+#tm div.flash{animation:fl 1s ease}
+@keyframes fl{30%{filter:brightness(1.6);box-shadow:0 0 18px rgba(224,72,62,.9)}}
+.ri i{transform-origin:0 50%;transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.rk.pre .ri i{transform:scaleX(0)}
+.replay{position:absolute;right:22px;bottom:18px;font:11.5px "JetBrains Mono";color:#16191C;background:rgba(220,224,227,.85);padding:5px 9px;border-radius:4px;cursor:pointer;border:0;text-transform:uppercase;letter-spacing:.02em}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.fu{opacity:1;transform:none}}
+
+.fan figure{cursor:pointer}
+.fan.open figure:hover{z-index:9;transform:translateY(-14px) rotate(0) scale(1.07)}
+.fan figure img{transition:box-shadow .4s}
+.fan.open figure:hover img{box-shadow:0 30px 60px rgba(0,0,0,.7),0 0 0 1.5px #DD964A}
+.fan.open figure.top{z-index:8}
+#tm div{cursor:pointer}
+#tm div.bump{animation:bump .55s cubic-bezier(.3,1.6,.5,1);z-index:5;box-shadow:0 8px 18px rgba(0,0,0,.5)}
+@keyframes bump{0%{transform:scale(1)}35%{transform:scale(1.18) translateY(-4px)}70%{transform:scale(.97)}100%{transform:scale(1)}}
+.ice2 .l1:before,.ice2 .l3:before{left:auto;right:calc(100% + 10px)}
+.rk{font-size:12.5px;color:#E6E9EC}.rh{font-size:11px;color:#C9CED3;margin-bottom:12px;letter-spacing:.04em}
+.ri{grid-template-columns:1fr auto;row-gap:6px;margin-bottom:13px;font:12px "JetBrains Mono"}
+.ri span{grid-row:1;grid-column:1;color:#E6E9EC}
+.ri em{grid-row:1;grid-column:2;font:700 13px "JetBrains Mono";color:#fff}
+.ri i{grid-row:2;grid-column:1/3;height:7px;border-radius:4px;background:#E0483E;box-shadow:0 0 10px rgba(224,72,62,.35)}
+.ri{position:relative}
+.ri:after{content:"";grid-row:2;grid-column:1/3;height:7px;border-radius:4px;background:#2E3338;z-index:-1}
+.ri i,.ri:after{grid-area:2/1/3/3}
+.kp{grid-template-columns:1fr 1fr;gap:8px;border-top:0;padding-top:4px;margin-top:10px}
+.kp>div{background:#272C31;border-radius:6px;padding:10px 10px 9px;border:1px solid #343A40}
+.kp b{font:800 30px/1 "JetBrains Mono"!important;letter-spacing:-.04em}
+.kp span{display:block;font-size:10px!important;color:#C9CED3!important;margin-top:6px;line-height:1.3}
+.kp>div:last-child{border-color:rgba(224,72,62,.5);background:rgba(224,72,62,.1)}
+.dash .lg{font-size:11px;color:#C9CED3}
+</style></head><body style="position:relative">
+<nav class="nav"><div class="row"><svg width="20" height="12" viewBox="18 78 274 137"><path d="M18 78 L110 78 L110 188 L205 188 L205 215 L105 215 L105 128 Z" fill="#DD964A"/><path d="M205 78 L292 78 L205 138 Z" fill="#DCE0E3"/></svg><a class="pr" href="../index.html" style="text-decoration:none">viva ~/case $</a><div class="lk"><a class="on" href="../origin/index.html">origin</a><a href="../pivot/index.html">pivot</a><a href="../product/index.html">product</a><a href="../ai/index.html">ai</a><a href="../impact/index.html">impact</a><a href="../team/index.html">team</a></div><span class="car"></span></div>
+<div class="tick m"><span class="br">main ●</span><span>Honda 99P Labs × LIKELION at Berkeley · Spring 2026 · 6 members · 124 commits · v0.1.0 · Honda 99P Labs × LIKELION at Berkeley · Spring 2026 · 6 members · 124 commits · v0.1.0 · Honda 99P Labs × LIKELION at Berkeley · Spring 2026 · 6 members · 124 commits · v0.1.0 · Honda 99P Labs × LIKELION at Berkeley · Spring 2026 · 6 members · 124 commits · v0.1.0 · </span></div></nav>
+<div class="tog"><span>--mode</span><span class="on">newbie</span><span>|</span><span class="off">pro</span></div>
+
+
+<div class="hero">
+ <div class="top fu in"><div><div class="crumb m">01 / Origin · <b>a1f3c9e</b> · Feb 2026</div><h1>Make a codebase<br>explain itself.</h1></div></div>
+ <div class="hv2"><div class="hz"><img src="laptop.jpg" alt=""><div id="scr"></div></div><span class="tagl m">● Phase 1 prototype</span><div class="cap m"><span>Repo Chat · VS Code sidebar · Mar 2026</span></div></div>
+</div>
+
+<section>
+ <div class="sh fu"><div><div class="n m">1.1 · The ask</div><h2>Four apps to answer<br><em>one question.</em></h2></div><p class="sub">Honda asked how new engineers learn an undocumented repo.</p></div>
+ <div class="desk">
+  <div class="stage">
+   <div class="win w1"><div class="tb dark"><i></i><i></i><i></i><span>sync.py — fleet-service</span></div>
+    <div class="ed"><div class="gut">12<br>13<br>14<br>15<br>16<br>17<br>18<br>19<br>20</div><div class="src"><span class="kw">def</span> <span class="fn">sync_fleet</span>(cfg):<br>&nbsp;&nbsp;buf = _merge(cfg, <span class="cn">LEGACY_FMT</span>)<br>&nbsp;&nbsp;<span class="cm"># TODO: why legacy? ask Kim</span><br>&nbsp;&nbsp;<span class="kw">if</span> buf.stale:<br>&nbsp;&nbsp;&nbsp;&nbsp;retry(buf, n=<span class="nu">3</span>)<br>&nbsp;&nbsp;<span class="kw">return</span> buf<br><br><span class="kw">def</span> <span class="fn">_merge</span>(a, b):<br>&nbsp;&nbsp;<span class="cm"># see wiki</span></div></div></div>
+   <div class="win w2"><div class="tb"><i></i><i></i><i></i><span>#fleet-dev</span></div>
+    <div class="sl"><div class="side"><b>Workspace</b><span># general</span><span class="on"># fleet-dev</span><span># releases</span><span># random</span></div><div class="chan">
+     <div class="msg"><span class="av a1">DA</span><div><b>dev-a</b> <em>10:42</em><br>anyone know why sync uses LEGACY_FMT?</div></div>
+     <div class="msg"><span class="av a2">DB</span><div><b>dev-b</b> <em>10:51</em><br>pretty sure it was a perf fix in 2023</div></div>
+     <div class="msg"><span class="av a3">DC</span><div><b>dev-c</b> <em>11:07</em><br>ask Kim, they wrote it</div></div></div></div></div>
+   <div class="win w3"><div class="tb"><i></i><i></i><i></i><span>Wiki · Sync service overview</span></div>
+    <div class="wk"><div class="warn">⚠ This page has not been updated in 2 years</div><h5>Sync service overview</h5><div class="ln" style="width:94%"></div><div class="ln" style="width:88%"></div><div class="ln" style="width:72%"></div><div class="fig"></div><div class="ln" style="width:90%"></div><div class="ln" style="width:60%"></div></div></div>
+   <div class="win w4"><div class="tb"><i></i><i></i><i></i><span>Kim</span></div>
+    <div class="dm"><span class="pav">K</span><div><b>Kim</b><br><span class="busy">● In meetings until 5:00 PM</span><div class="bub">Can you explain LEGACY_FMT when you have a sec?</div><em>Delivered · not read</em></div></div></div>
+   <span class="badge b1">1</span><span class="badge b2">2</span><span class="badge b3">3</span><span class="badge b4">4</span>
+   <svg class="path" viewBox="0 0 760 520"><defs><mask id="pm" maskUnits="userSpaceOnUse"><path id="mpath" d="M70 60 C 260 40, 300 150, 420 110 S 640 170, 600 300 S 330 330, 250 430" fill="none" stroke="#fff" stroke-width="6"/></mask></defs><path d="M70 60 C 260 40, 300 150, 420 110 S 640 170, 600 300 S 330 330, 250 430" fill="none" stroke="#DD964A" stroke-width="1.5" stroke-dasharray="5 6" mask="url(#pm)"/></svg>
+  </div>
+  <div class="goal wait"><div class="win gw"><div class="tb dark"><i></i><i></i><i></i><span>VS Code · Repo Chat</span></div><img src="rc_main.png"></div>
+   <div class="gcap"><span class="badge">1</span><div><b class="m">Goal · one panel</b><p>Ask the repo without leaving the editor.</p></div></div></div>
+ </div>
+ <div class="dcap m"><span>Today · 4 apps · 4 hops · 1 busy teammate</span><span>Illustrative scenario</span></div>
+</section>
+<div class="band m"><span><b>$</b> git log --since=2026-02 --author=team</span><span>Spring 2026 · Honda Research Institute · 99P Labs · Mentor Ryan Lingo</span></div>
+
+<section>
+ <div class="sh fu"><div><div class="n m">1.2 · The problem</div><h2>Most of a repo's knowledge<br>is <em>underwater.</em></h2></div><p class="sub">We mapped three kinds of knowledge. Tools only see the tip.</p></div>
+ <div class="ice2"><img src="ice.jpg" alt=""><svg width="0" height="0" style="position:absolute"><filter id="water" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.05" numOctaves="2" seed="4" result="n"></feTurbulence><feOffset in="n" dx="0" dy="0" result="o"></feOffset><feDisplacementMap in="SourceGraphic" in2="o" scale="16" xChannelSelector="R" yChannelSelector="G"/></filter></svg><div class="surf"></div><div class="glint"></div><div class="caust"></div><div class="deep"></div>
+  <span class="wl m">Waterline · what Copilot and search see</span>
+  <div class="lab l1"><span class="m">01 · Explicit</span><b>Already in the repo</b><p>Code, comments and READMEs.</p></div>
+  <div class="lab l2 off"><span class="m">02 · Structural</span><b>Traced by hand</b><p>What depends on what, and what breaks.</p></div>
+  <div class="lab l3 off"><span class="m">03 · Contextual</span><b>Kept in heads</b><p>Why the code was written this way.</p></div>
+ </div>
+</section>
+
+<section>
+ <div class="sh fu"><div><div class="n m">1.3 · Phase 1</div><h2>Phase 1 shipped<br><em>inside VS Code.</em></h2></div><p class="sub">Two tracks built in parallel as one extension.</p></div>
+ <div class="two">
+  <div class="mc"><div class="hd"><span class="t m">Track A</span><span class="m" style="font-size:11px;color:#8B9096">tree-sitter · deps · git</span></div><h3>Onboarding Buddy</h3><p>Explains the whole repo, one file or one function.</p>
+   <div class="fan"><figure class="f0"><img src="rc_structure.png"><figcaption class="m">Entire structure</figcaption></figure><figure class="f1"><img src="rc_function.png"><figcaption class="m">Function</figcaption></figure><figure class="f2"><img src="rc_code.png"><figcaption class="m">Code</figcaption></figure></div></div>
+  <div class="mc"><div class="hd"><span class="t m">Track B</span><span class="m" style="font-size:11px;color:#8B9096">PyDriller · AST refs</span></div><h3>Usage Tracking</h3><p>Scores files by change history and references.</p>
+   <div class="dash"><div class="tb dark"><i></i><i></i><i></i><span>usage-tracking · repo health</span></div>
+    <div class="dg"><div id="tm"></div><div class="rk"><div class="m rh">Most referenced</div>
+     <div class="ri"><span>types.ts</span><i style="width:100%"></i><em>34</em></div>
+     <div class="ri"><span>useTerms.ts</span><i style="width:59%"></i><em>20</em></div>
+     <div class="ri"><span>ipc.ts</span><i style="width:53%"></i><em>18</em></div>
+     <div class="ri"><span>ai/types.ts</span><i style="width:41%"></i><em>14</em></div>
+     <div class="ri"><span>git/types.ts</span><i style="width:35%"></i><em>12</em></div>
+     <div class="kp"><div><b>107</b><span class="m">files scored</span></div><div><b style="color:#E0483E">6</b><span class="m">dead-code candidates</span></div></div>
+    </div></div>
+    <div class="lg m"><span><i style="background:#E0483E"></i>Hot · 6+ edits 13</span><span><i style="background:#DD964A"></i>Warm · 2–5 edits 44</span><span><i style="background:#2FA36B"></i>Calm · 1 edit 44</span><span><i style="background:#2E3338;outline:1px dashed #E0483E"></i>Dead code 6</span></div>
+   </div></div>
+ </div>
+</section>
+
+<div class="pn">
+ <a class="pc" href="../index.html"><span class="t m">← Back to overview</span><span class="ar">cd ..</span></a>
+ <a class="pc nx" href="../pivot/index.html"><span class="t m">Next · 02 / Pivot · <b>7d20b14</b></span><h4>Why the first branch was dropped. →</h4></a>
+</div>
+<script>
+const D=[{"n": "buildAutoSavePrompt.ts", "v": 37, "c": "warm"}, {"n": "commitSuggestion.ts", "v": 188, "c": "warm"}, {"n": "conflictAnalysis.ts", "v": 64, "c": "calm"}, {"n": "fileInsightInput.ts", "v": 113, "c": "calm"}, {"n": "fileInsightService.ts", "v": 141, "c": "warm"}, {"n": "manualToolService.ts", "v": 361, "c": "warm"}, {"n": "manualToolTypes.ts", "v": 156, "c": "warm"}, {"n": "naturalUndoService.ts", "v": 248, "c": "warm"}, {"n": "anthropic.ts", "v": 143, "c": "warm"}, {"n": "openai.ts", "v": 149, "c": "warm"}, {"n": "service.ts", "v": 134, "c": "warm"}, {"n": "types.ts", "v": 56, "c": "warm"}, {"n": "untrackedReviewService.ts", "v": 375, "c": "warm"}, {"n": "weeklySummaryService.ts", "v": 191, "c": "warm"}, {"n": "env.ts", "v": 33, "c": "calm"}, {"n": "aiConnection.ts", "v": 45, "c": "calm"}, {"n": "aiSummaries.ts", "v": 85, "c": "warm"}, {"n": "credentials.ts", "v": 96, "c": "warm"}, {"n": "preferences.ts", "v": 41, "c": "warm"}, {"n": "projectAiSettings.ts", "v": 42, "c": "calm"}, {"n": "projectCloudTargets.ts", "v": 46, "c": "calm"}, {"n": "projects.ts", "v": 54, "c": "warm"}, {"n": "statusCache.ts", "v": 25, "c": "warm"}, {"n": "weeklySummaryCache.ts", "v": 99, "c": "warm"}, {"n": "errors.ts", "v": 78, "c": "hot"}, {"n": "index.ts", "v": 25, "c": "warm"}, {"n": "remoteUrls.ts", "v": 29, "c": "calm"}, {"n": "service.ts", "v": 977, "c": "hot"}, {"n": "types.ts", "v": 216, "c": "hot"}, {"n": "weekly-service.ts", "v": 209, "c": "warm"}, {"n": "service.ts", "v": 179, "c": "calm"}, {"n": "index.ts", "v": 56, "c": "dead"}, {"n": "ai.ts", "v": 295, "c": "hot"}, {"n": "aiConflictHandlers.ts", "v": 13, "c": "calm"}, {"n": "aiConnectionHandlers.ts", "v": 30, "c": "calm"}, {"n": "aiManualToolHandlers.ts", "v": 20, "c": "calm"}, {"n": "aiSaveHandlers.ts", "v": 16, "c": "calm"}, {"n": "aiWeeklyHandlers.ts", "v": 14, "c": "calm"}, {"n": "auth.ts", "v": 153, "c": "warm"}, {"n": "cloud.ts", "v": 102, "c": "warm"}, {"n": "dialog.ts", "v": 15, "c": "calm"}, {"n": "git.ts", "v": 372, "c": "hot"}, {"n": "index.ts", "v": 24, "c": "hot"}, {"n": "preferences.ts", "v": 16, "c": "calm"}, {"n": "projectSetup.ts", "v": 25, "c": "calm"}, {"n": "projects.ts", "v": 40, "c": "warm"}, {"n": "status.ts", "v": 13, "c": "calm"}, {"n": "weekly.ts", "v": 51, "c": "warm"}, {"n": "finalizeProjectLink.ts", "v": 22, "c": "calm"}, {"n": "inspectProjectFolder.ts", "v": 125, "c": "calm"}, {"n": "types.ts", "v": 35, "c": "calm"}, {"n": "index.ts", "v": 58, "c": "calm"}, {"n": "index.d.ts", "v": 8, "c": "dead"}, {"n": "index.ts", "v": 16, "c": "dead"}, {"n": "App.tsx", "v": 917, "c": "hot"}, {"n": "branchValidation.ts", "v": 3, "c": "warm"}, {"n": "AIConsentDialog.tsx", "v": 30, "c": "calm"}, {"n": "ActionPanel.tsx", "v": 381, "c": "hot"}, {"n": "BranchSelector.tsx", "v": 193, "c": "warm"}, {"n": "CloudSetupWizard.tsx", "v": 219, "c": "warm"}, {"n": "ConflictResolver.tsx", "v": 205, "c": "warm"}, {"n": "ConnectAI.tsx", "v": 153, "c": "warm"}, {"n": "ConnectGitHub.tsx", "v": 162, "c": "hot"}, {"n": "DangerZoneUploadDialog.tsx", "v": 37, "c": "calm"}, {"n": "FileInsightPanel.tsx", "v": 97, "c": "warm"}, {"n": "FileManager.tsx", "v": 587, "c": "hot"}, {"n": "FloatingPanel.tsx", "v": 17, "c": "calm"}, {"n": "GitNotInstalled.tsx", "v": 50, "c": "calm"}, {"n": "NotARepo.tsx", "v": 35, "c": "calm"}, {"n": "ProjectLinkWizard.tsx", "v": 178, "c": "warm"}, {"n": "ProjectSettingsPanel.tsx", "v": 132, "c": "warm"}, {"n": "PullUpdatesDialog.tsx", "v": 82, "c": "calm"}, {"n": "Sidebar.tsx", "v": 168, "c": "hot"}, {"n": "CommitList.tsx", "v": 111, "c": "warm"}, {"n": "DailyTimeline.tsx", "v": 39, "c": "warm"}, {"n": "SummaryCards.tsx", "v": 43, "c": "warm"}, {"n": "WeekNavigator.tsx", "v": 47, "c": "warm"}, {"n": "WeeklyReport.tsx", "v": 170, "c": "warm"}, {"n": "index.ts", "v": 2, "c": "calm"}, {"n": "Spinner.tsx", "v": 12, "c": "calm"}, {"n": "Toast.tsx", "v": 24, "c": "calm"}, {"n": "AppContext.tsx", "v": 88, "c": "warm"}, {"n": "env.d.ts", "v": 2, "c": "dead"}, {"n": "useAiConnection.ts", "v": 60, "c": "warm"}, {"n": "useAuth.ts", "v": 95, "c": "warm"}, {"n": "useAutoSaveMessage.ts", "v": 32, "c": "calm"}, {"n": "useBranches.ts", "v": 96, "c": "warm"}, {"n": "useCloudSetup.ts", "v": 297, "c": "warm"}, {"n": "useFileInsight.ts", "v": 100, "c": "calm"}, {"n": "useFileStatus.ts", "v": 88, "c": "calm"}, {"n": "useGitActions.ts", "v": 96, "c": "warm"}, {"n": "useNaturalUndo.ts", "v": 147, "c": "calm"}, {"n": "usePreferences.ts", "v": 25, "c": "calm"}, {"n": "useProjectAiSettings.ts", "v": 47, "c": "calm"}, {"n": "useProjectLinkWizard.ts", "v": 157, "c": "calm"}, {"n": "useProjects.ts", "v": 60, "c": "calm"}, {"n": "usePullUpdates.ts", "v": 153, "c": "calm"}, {"n": "useTerms.ts", "v": 8, "c": "warm"}, {"n": "useToast.ts", "v": 19, "c": "calm"}, {"n": "useTrackedFiles.ts", "v": 36, "c": "dead"}, {"n": "useWeeklyAiSummary.ts", "v": 67, "c": "calm"}, {"n": "useWeeklyReport.ts", "v": 79, "c": "calm"}, {"n": "terms.ts", "v": 1219, "c": "hot"}, {"n": "ipc.ts", "v": 16, "c": "calm"}, {"n": "main.tsx", "v": 11, "c": "dead"}, {"n": "types.ts", "v": 384, "c": "hot"}, {"n": "branchValidation.ts", "v": 23, "c": "calm"}];
+const COL={hot:'#E0483E',warm:'#DD964A',calm:'#2FA36B',dead:'#2E3338'};const TXT={hot:'#fff',warm:'#16191C',calm:'#fff',dead:'#8B9096'};
+const el=document.getElementById('tm');const GAP=3;const W=el.clientWidth,H=el.clientHeight;
+const items=D.sort((a,b)=>b.v-a.v);const tot=items.reduce((s,a)=>s+a.v,0);
+items.forEach(a=>a.a=a.v/tot*W*H);
+function worst(r,w){const s=r.reduce((x,a)=>x+a.a,0);let mx=0,mn=1e18;r.forEach(a=>{mx=Math.max(mx,a.a);mn=Math.min(mn,a.a)});return Math.max(w*w*mx/(s*s),s*s/(w*w*mn));}
+let x=0,y=0,w=W,h=H,row=[],i=0;
+function lay(r){const s=r.reduce((t,a)=>t+a.a,0);if(w>=h){const cw=s/h;let yy=y;r.forEach(a=>{a.x=x;a.y=yy;a.w=cw;a.h=a.a/cw;yy+=a.h});x+=cw;w-=cw;}else{const ch=s/w;let xx=x;r.forEach(a=>{a.x=xx;a.y=y;a.h=ch;a.w=a.a/ch;xx+=a.w});y+=ch;h-=ch;}}
+while(i<items.length){const side=Math.min(w,h);const a=items[i];if(row.length===0||worst(row.concat([a]),side)<=worst(row,side)){row.push(a);i++;}else{lay(row);row=[];}}
+if(row.length)lay(row);
+items.forEach(a=>{const d=document.createElement('div');d.dataset.c=a.c;d.style.cssText=`left:${a.x+GAP/2}px;top:${a.y+GAP/2}px;width:${Math.max(1,a.w-GAP)}px;height:${Math.max(1,a.h-GAP)}px;background:${COL[a.c]};${a.c==='dead'?'outline:1px dashed #E0483E;outline-offset:-1px;':''}color:${TXT[a.c]}`;if(a.w>60&&a.h>16)d.textContent=a.n;el.appendChild(d);});
+</script>
+<template id="screenTpl"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+.vs{width:1280px;height:816px;background:#1F1F1F;font:11px Inter,sans-serif;color:#CCC;display:flex;overflow:hidden;-webkit-font-smoothing:antialiased}
+.ab{width:40px;background:#181818;border-right:1px solid #2B2B2B;display:flex;flex-direction:column;align-items:center;padding-top:10px;gap:18px;color:#858585;font-size:16px}
+.ab .on{color:#D7D7D7;border-left:2px solid #0078D4;width:100%;text-align:center}
+.ex{width:200px;background:#181818;border-right:1px solid #2B2B2B}
+.ex .t{height:30px;display:flex;align-items:center;padding:0 14px;font-size:10px;letter-spacing:.04em}
+.ex .r{height:20px;display:flex;align-items:center;padding-left:var(--i,8px);gap:6px;white-space:nowrap;overflow:hidden;font-size:11px}
+.ex .r.b{font-weight:700;font-size:10px}.ex .r.sel{background:#37373D}
+.py{color:#3B8EEA;font-size:9px}.js{color:#CBCB41;font-size:9px}
+.ex .tl{color:#9D9D9D;padding:6px 18px;line-height:1.55;font-size:11px}
+.ed{flex:1;display:flex;flex-direction:column;min-width:0}
+.tabs{height:30px;background:#181818;display:flex;border-bottom:1px solid #2B2B2B}
+.tabs div{padding:0 12px;display:flex;align-items:center;gap:6px;border-right:1px solid #2B2B2B;font-size:11px;color:#9D9D9D}
+.tabs .on{background:#1F1F1F;color:#FFF;font-style:italic;border-top:1px solid #0078D4}
+.bc{height:20px;padding:0 14px;display:flex;align-items:center;font-size:10.5px;color:#A9A9A9;gap:6px}
+.code{flex:1;font:11.5px/17px "JetBrains Mono",monospace;padding-top:4px;overflow:hidden}
+.ln{display:flex;white-space:pre}.ln i{font-style:normal;width:46px;text-align:right;padding-right:18px;color:#6E7681}
+.k{color:#C586C0}.f{color:#DCDCAA}.s{color:#CE9178}.c{color:#6A9955}.v{color:#9CDCFE}.n{color:#B5CEA8}.ty{color:#4EC9B0}.b{color:#569CD6}
+.term{height:250px;border-top:1px solid #2B2B2B}
+.tt{height:30px;display:flex;align-items:center;gap:20px;padding:0 14px;font-size:10px;color:#9D9D9D;letter-spacing:.03em}
+.tt .on{color:#E7E7E7;border-bottom:1px solid #E7E7E7;padding:8px 0 7px}
+.tp{font:11px "JetBrains Mono";padding:6px 14px;color:#CCC}
+/* panel */
+.p{width:330px;height:816px;background:#181818;display:flex;flex-direction:column;overflow:hidden;border-left:1px solid #2B2B2B}
+.p .tb2{height:30px;display:flex;align-items:center;padding:0 12px;font-size:10.5px;color:#CCC;border-bottom:1px solid #2B2B2B}
+.p .tb2 b{font-weight:500;border-bottom:1px solid #0078D4;padding:8px 0 7px}
+.p .tb2 .ic{margin-left:auto;display:flex;gap:12px;color:#9D9D9D}
+.p .sec{height:24px;display:flex;align-items:center;padding:0 8px;font-size:10px;font-weight:700}
+.p .body{flex:1;padding:6px 10px 0;display:flex;flex-direction:column;gap:9px;background:radial-gradient(120% 60% at 30% 40%,#1E2A2E 0%,#181818 70%);min-height:0}
+.hd{background:#22272B;border:1px solid #2C3236;border-radius:10px;padding:12px;display:flex;justify-content:space-between;align-items:flex-start}
+.hd small{display:block;font-size:9.5px;letter-spacing:.09em;color:#A8B0B6}
+.hd h1{font-size:17px;font-weight:700;color:#F2F2F2;margin-top:2px}
+.rdy{background:#2A2F33;border-radius:12px;padding:3px 9px;font-size:10px;color:#DDD;display:flex;align-items:center;gap:6px;margin-top:6px}
+.rdy:before{content:"";width:7px;height:7px;border-radius:50%;background:#2DBE60}
+.pills{display:flex;gap:6px}
+.pill{padding:6px 10px;border-radius:14px;font-size:10.5px;color:#DDD;border:1px solid transparent;transition:background .3s}
+.pill.on{border-color:#3FA46A;background:#1E2A23;color:#E8F5EC}.pill.s{background:#2C3338}
+.chat{flex:1;background:#1B2024;border:1px solid #262C30;border-radius:10px;padding:10px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;overflow:hidden;min-height:0}
+.msg{flex-shrink:0;border-radius:9px;padding:8px 10px;font-size:10.5px;line-height:1.5;color:#E6E6E6;max-width:88%;animation:pop .35s ease-out both}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.msg .meta{font-size:9px;color:#AFC4D6;margin-bottom:3px}
+.u{align-self:flex-end;background:#1F4A73}.a{align-self:flex-start;background:#25495F;max-width:92%}
+.btns{display:flex;gap:5px;margin-top:6px}.btns span{background:#1A1F24;border-radius:6px;padding:3px 8px;font-size:9.5px}
+.dots span{display:inline-block;width:5px;height:5px;border-radius:50%;background:#AFC4D6;margin-right:4px;animation:bl 1s infinite}.dots span:nth-child(2){animation-delay:.2s}.dots span:nth-child(3){animation-delay:.4s}
+@keyframes bl{50%{opacity:.2}}
+.in{padding:10px 10px 0}
+.ta{height:64px;border:1px solid #3A3F44;background:#26292C;border-radius:6px;padding:8px 9px;font-size:10.5px;color:#7D8287;transition:border-color .2s}
+.ta.f{border-color:#C9A227;box-shadow:0 0 0 1px #C9A22755}.ta.typ{color:#EEE}
+.ta.typ:after{content:"";display:inline-block;width:1px;height:12px;background:#EEE;vertical-align:-2px;margin-left:1px;animation:bl .8s steps(1) infinite}
+.ac{display:flex;justify-content:flex-end;gap:6px;margin-top:8px}
+.ac span{border-radius:6px;padding:7px 12px;font-size:10.5px;color:#EEE;background:#1E1E1E;border:1px solid #3A3F44;transition:transform .12s,filter .12s}
+.ac .snd{background:#0E7AD9;border-color:#0E7AD9}.ac .snd.press{transform:scale(.92);filter:brightness(1.3)}
+.hint{text-align:center;font-size:9.5px;color:#8B8F94;padding:9px 0 10px}
+</style>
+<div class="vs">
+<div class="ab"><span class="on">❐</span><span>⌕</span><span>⑂</span><span>▷</span><span>⊞</span></div>
+<div class="ex"><div class="t">EXPLORER</div><div class="r b">⌄ LIKELION-ZEP-VIDEO-GENERATION</div><div class="r" style="--i:14px">⌄ src</div>
+<div class="r" style="--i:28px"><span class="py">◆</span>auto_quiz_scheduler.py</div><div class="r" style="--i:28px"><span class="py">◆</span>config.py</div><div class="r" style="--i:28px"><span class="js">{}</span>dummy_quizzes.json</div><div class="r sel" style="--i:28px"><span class="py">◆</span>fetch_trends_serpapi.py</div><div class="r" style="--i:28px"><span class="py">◆</span>fetch_trends.py</div>
+<div class="r b">› OUTLINE</div><div class="r b">⌄ TIMELINE</div><div class="tl">Local History will track recent changes as you save them unless the file has been excluded or is too large. Source Control has not been configured.</div></div>
+<div class="ed"><div class="tabs"><div><span class="py">◆</span>auto_quiz_scheduler.py</div><div class="on"><span class="py">◆</span>fetch_trends_serpapi.py</div></div>
+<div class="bc">src › fetch_trends_serpapi.py</div><div class="code" id="code"></div>
+<div class="term"><div class="tt"><span>PROBLEMS</span><span>OUTPUT</span><span>DEBUG CONSOLE</span><span class="on">TERMINAL</span><span>PORTS</span></div><div class="tp">AaronHa@MacBook-Air likelion-zep-video-generation %</div></div></div>
+<div class="p"><div class="tb2"><b>CHAT</b><div class="ic"><span>···</span><span>⛶</span><span>✕</span></div></div><div class="sec">⌄ REPO CHAT: AI CHAT</div>
+<div class="body"><div class="hd"><div><small>REPOSITORY ASSISTANT</small><h1>Repo Chat</h1></div><div class="rdy">Ready</div></div>
+<div class="pills"><span class="pill on">Explain</span><span class="pill">Code</span></div><div class="pills"><span class="pill" id="pEnt">Entire Structure</span><span class="pill">File</span><span class="pill">Function</span></div>
+<div class="chat" id="chat"></div></div>
+<div class="in"><div class="ta" id="ta">Ask about this repository...</div><div class="ac"><span>Clear All</span><span class="snd" id="snd">Send</span></div></div><div class="hint">Enter to send, Shift+Enter for newline</div></div>
+</div>
+</template><script>window.CODE_LINES=[
+'<span class="k">from</span> <span class="ty">serpapi</span> <span class="k">import</span> <span class="ty">GoogleSearch</span>',
+'<span class="k">from</span> <span class="ty">config</span> <span class="k">import</span> <span class="v">SERPAPI_API_KEY</span>','','',
+'<span class="b">def</span> <span class="f">fetch_trending_topics</span>(<span class="v">n</span>: <span class="ty">int</span> = <span class="n">3</span>, <span class="v">geo</span>: <span class="ty">str</span> = <span class="s">"US"</span>, <span class="v">category_id</span>: <span class="ty">int</span> = <span class="n">17</span>):',
+'    <span class="s">"""</span>',
+'<span class="s">    Fetch trending topics from Google Trends \'Trending Now\' section</span>',
+'<span class="s">    for a specific category and region.</span>','',
+'<span class="s">    Args:</span>',
+'<span class="s">        n (int): Number of topics to return (default: 3)</span>',
+'<span class="s">        geo (str): Region code, e.g. "US" or "KR"</span>',
+'<span class="s">        category_id (int): Google Trends category ID</span>',
+'<span class="s">            (e.g., 17 for Sports, 16 for Entertainment)</span>','',
+'<span class="s">    Returns:</span>',
+'<span class="s">        list[str]: A list of trending topic strings</span>',
+'<span class="s">    """</span>',
+'    <span class="v">params</span> = {',
+'        <span class="s">"api_key"</span>: <span class="v">SERPAPI_API_KEY</span>,',
+'        <span class="s">"engine"</span>: <span class="s">"google_trends_trending_now"</span>,',
+'        <span class="s">"geo"</span>: <span class="v">geo</span>,          <span class="c"># Region code</span>',
+'        <span class="s">"hl"</span>: <span class="s">"en"</span>,          <span class="c"># Language setting</span>',
+'        <span class="s">"hours"</span>: <span class="n">24</span>,         <span class="c"># Time window in hours (4, 24, 48, 168)</span>',
+'        <span class="s">"category_id"</span>: <span class="v">category_id</span>,',
+'    }'];</script><script>(function(){
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function fit(){document.body.style.setProperty('--z',Math.max(.5,innerWidth/1440))}
+fit();addEventListener('resize',fit);
+const Z=()=>parseFloat(getComputedStyle(document.body).getPropertyValue('--z'))||1;
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+// rect in layout px (zoom-aware: getBoundingClientRect returns zoomed px in Chromium)
+function prog(el,start=.9,end=.3){const r=el.getBoundingClientRect();const vh=innerHeight;return clamp((vh*start-r.top)/(vh*start-vh*end+r.height*0.35))}
+
+/* ---------- HERO screen ---------- */
+const host=document.getElementById('scr');const sr=host.attachShadow({mode:'open'});
+sr.innerHTML=document.getElementById('screenTpl').innerHTML;
+const L=window.CODE_LINES;sr.getElementById('code').innerHTML=L.map((l,i)=>`<div class="ln"><i>${i+1}</i><span>${l||' '}</span></div>`).join('');
+const chat=sr.getElementById('chat'),ta=sr.getElementById('ta'),snd=sr.getElementById('snd'),pEnt=sr.getElementById('pEnt');
+const BTN='<div class="btns"><span>Modify</span><span>Delete</span></div>';
+const PATH='/Users/AaronHa/likelion-zep-video-generation/src/fetch_trends_serpapi.py';
+function seed(){chat.innerHTML=`<div class="msg u"><div class="meta">You • 26-03-06 10:24</div>Explain this file.${BTN}</div><div class="msg a"><div class="meta">Repo Chat • 26-03-06 10:24</div>Mock provider response<br><br>You asked: "Explain this file."<br><br>- Active file: ${PATH}<br><br>Next: switch provider to openai-compatible in settings and connect a real backend.</div>`;
+ ta.className='ta';ta.textContent='Ask about this repository...';pEnt.classList.remove('s');}
+async function play(){
+ const Q='Summarize the entire structure.';
+ seed();await sleep(900);
+ pEnt.classList.add('s');await sleep(500);
+ ta.className='ta f typ';ta.textContent='';
+ for(const ch of Q){ta.textContent+=ch;await sleep(45+Math.random()*50)}
+ await sleep(400);snd.classList.add('press');await sleep(160);snd.classList.remove('press');
+ ta.className='ta f';ta.textContent='Ask about this repository...';
+ chat.insertAdjacentHTML('beforeend',`<div class="msg u"><div class="meta">You • 26-03-06 10:27</div>${Q}${BTN}</div>`);
+ await sleep(500);
+ chat.insertAdjacentHTML('beforeend',`<div class="msg a" id="ans"><div class="meta">Repo Chat • 26-03-06 10:27</div><div class="dots"><span></span><span></span><span></span></div></div>`);
+ await sleep(1100);
+ const ans=sr.getElementById('ans');const body=document.createElement('div');ans.querySelector('.dots').replaceWith(body);
+ const A=['Mock provider response','',`You asked: "${Q}"`,'',`- Active file: ${PATH}`,'','Next: switch provider to openai-compatible in settings and connect a real backend.'];
+ for(const line of A){const words=line.split(' ');const sp=document.createElement('div');sp.style.minHeight='15px';body.appendChild(sp);
+  for(let i=0;i<words.length;i++){sp.textContent+=(i?' ':'')+words[i];await sleep(38)}}
+ ans.removeAttribute('id');
+}
+async function loop(){if(RM){seed();return}while(true){await play();await sleep(4500)}}
+loop();
+const hz=document.querySelector('.hz');
+/* ---------- fade-ups ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
+document.querySelectorAll('.fu').forEach(el=>io.observe(el));
+
+/* ---------- 1.1 ---------- */
+const stage=document.querySelector('.stage'),goal=document.querySelector('.goal');
+const wins=['.w1','.w2','.w3','.w4'].map(s=>stage.querySelector(s));const bad=['.b1','.b2','.b3','.b4'].map(s=>stage.querySelector(s));
+const mp=document.getElementById('mpath');const PL=mp.getTotalLength();mp.style.strokeDasharray=PL;
+/* ---------- 1.2 ---------- */
+const ice=document.querySelector('.ice2'),deep=ice.querySelector('.deep'),icImg=ice.querySelector('img');const labs=[...ice.querySelectorAll('.lab')];
+/* ---------- 1.3 ---------- */
+const fan=document.querySelector('.fan'),tm=document.getElementById('tm'),rk=document.querySelector('.rk');
+let t13=false;
+function cnt(el,to,dur=1200){const t0=performance.now();(function f(t){const p=clamp((t-t0)/dur);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}
+if(!RM){tm.classList.add('pre');rk.classList.add('pre');rk.querySelectorAll('em').forEach(e=>{e.dataset.v=e.textContent;e.textContent='0'});document.querySelectorAll('.kp b').forEach(e=>{e.dataset.v=e.textContent;e.textContent='0'})}
+async function run13(){
+ fan.classList.add('open');
+ const cells=[...tm.children].sort((a,b)=>a.offsetWidth*a.offsetHeight-b.offsetWidth*b.offsetHeight);
+ tm.classList.remove('pre');cells.forEach(c=>{c.style.transform='scale(0)';c.style.opacity='0'});
+ cells.forEach((c,i)=>setTimeout(()=>{c.style.transform='';c.style.opacity=''},300+i*14));
+ rk.classList.remove('pre');rk.querySelectorAll('em').forEach(e=>cnt(e,+e.dataset.v));document.querySelectorAll('.kp b').forEach(e=>cnt(e,+e.dataset.v,1600));
+ await sleep(300+cells.length*14+400);
+ tm.querySelectorAll('[data-c=hot]').forEach((c,i)=>setTimeout(()=>{c.classList.add('flash');c.addEventListener('animationend',()=>c.classList.remove('flash'),{once:true})},i*60));
+}
+function frame(){
+ // hero zoom
+ const hp=clamp(scrollY/(260*Z()));const e=1-Math.pow(1-hp,2);
+ sst(hz,'transform',`scale(${(1+e*0.85).toFixed(4)})`);
+ // 1.1
+ const p=prog(document.querySelector('.desk'),.85,.25);
+ wins.forEach((w,i)=>{const on=p>0.05+i*0.17;w.classList.toggle('off',!on);bad[i].classList.toggle('off',!on)});
+ sst(mp,'strokeDashoffset',(PL*(1-clamp((p-0.08)/0.62))).toFixed(1));
+ const lit=p>0.82;stage.classList.toggle('dim',lit);goal.classList.toggle('lit',lit);goal.classList.toggle('wait',!lit);
+ // 1.2
+ const ip=prog(ice,.8,.15);const top=19+ip*81;sst(deep,'top',`calc(${top.toFixed(2)}% + 6px)`);
+
+ labs.forEach((l,i)=>{const y=[4,34,62][i];l.classList.toggle('off',i>0&&top<y+8)});
+ // 1.3
+ if(!t13&&fan.getBoundingClientRect().top<innerHeight*.75){t13=true;run13()}
+}
+let need=true;addEventListener('scroll',()=>{need=true},{passive:true});addEventListener('resize',()=>{need=true});
+const SW=new WeakMap();function sst(el,k,v){let m=SW.get(el);if(!m){m={};SW.set(el,m)}if(m[k]!==v){m[k]=v;el.style[k]=v}}
+function tick(){if(need){need=false;frame()}requestAnimationFrame(tick)}
+fan.querySelectorAll('figure').forEach(f=>f.addEventListener('mouseenter',()=>{fan.querySelectorAll('figure').forEach(g=>g.classList.remove('top'));f.classList.add('top')}));
+tm.addEventListener('mouseover',e=>{const c=e.target.closest('#tm>div');if(!c||c.classList.contains('bump'))return;c.classList.add('bump');c.addEventListener('animationend',()=>c.classList.remove('bump'),{once:true})});
+if(RM){fan.classList.add('open')}else requestAnimationFrame(tick);
+})();
+</script><link rel="stylesheet" href="../viva.css"><link rel="stylesheet" href="../mobile.css"><script>window.VIVA_PAGE="origin"</script><script src="../pro-docs.js"></script><script src="../viva.js"></script>
+</body></html>

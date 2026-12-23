@@ -1,0 +1,429 @@
+<!doctype html><html><head><meta charset="utf-8"><title>VIVA — 06 Team</title><meta name="description" content="VIVA: a local-first desktop app that puts Git behind plain-language buttons. Built for Honda Research Institute / 99P Labs, LIKELION at Berkeley, Spring 2026."><link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:title" content="VIVA — 06 Team"><meta property="og:description" content="VIVA: a local-first desktop app that puts Git behind plain-language buttons. Built for Honda Research Institute / 99P Labs, LIKELION at Berkeley, Spring 2026."><meta property="og:url" content="https://vivafromlikelionatberkeley.ghkong-works.workers.dev/team/"><meta property="og:image" content="https://vivafromlikelionatberkeley.ghkong-works.workers.dev/thumb.png"><meta name="twitter:card" content="summary_large_image"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cr:#DCE0E3;--ink:#16191C;--mu:#565C63;--or:#DD964A;--or2:#B8722A;--ln:#939AA1}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--cr);color:var(--ink);font:16px/1.5 Geist,sans-serif;width:1440px;-webkit-font-smoothing:antialiased}
+.m{font-family:"JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.02em}
+.mono{font-family:"JetBrains Mono",monospace}
+.nav{position:absolute;left:16px;top:18px;width:calc(1440px - 16px - 20px - 190px - 12px)}
+.row{height:44px;display:flex;align-items:center;padding:0 16px 0 10px;background:var(--ink);border-radius:8px;font:12.5px "JetBrains Mono";color:#8B9096}
+.row .pr{color:var(--or);font-weight:500;margin:0 16px 0 8px}
+.lk{flex:1;display:flex;justify-content:space-between}.lk a{color:#C9CED3;text-decoration:none}.lk a:before{content:"./";color:#646A70}
+.lk a.on{color:#fff;box-shadow:inset 0 -2px 0 var(--or)}
+.car{width:8px;height:15px;background:var(--or);margin-left:16px}
+.tick{margin-top:6px;width:calc(1440px - 36px);height:22px;display:flex;align-items:center;background:#23272B;color:#AEB4BA;font-size:10.5px;border-radius:4px;white-space:nowrap;overflow:hidden}
+.tick .br{height:100%;display:flex;align-items:center;padding:0 10px;background:var(--or);color:var(--ink);margin-right:10px}
+.tog{position:absolute;right:20px;top:18px;height:44px;width:190px;display:flex;align-items:center;justify-content:center;gap:6px;background:var(--ink);border-radius:8px;font:12.5px "JetBrains Mono";color:#646A70}
+.tog .on{background:var(--or);color:var(--ink);padding:3px 6px;border-radius:3px}.tog .off{color:#C9CED3;padding:3px 6px}
+.wrap{padding:0 80px}
+header{padding:190px 80px 110px;display:grid;grid-template-columns:1.25fr 1fr;gap:60px;align-items:end;border-bottom:1px dashed var(--ln)}
+.crumb{font-size:13px;color:var(--mu)}.crumb b{color:var(--or2);font-weight:500}
+h1{font-family:"JetBrains Mono";font-weight:800;font-size:72px;line-height:1.04;letter-spacing:-.05em;margin-top:26px}
+.toc{list-style:none;border-top:1px solid var(--ink)}
+.toc li{display:flex;gap:18px;align-items:baseline;padding:15px 0;border-bottom:1px dashed var(--ln);font-size:17px;color:var(--mu)}
+.toc li i{font-style:normal;font-family:"JetBrains Mono";font-size:12px;color:var(--ln);width:24px}
+.toc li:last-child{color:var(--ink);font-weight:600;border-bottom:1px solid var(--ink)}
+section{padding:110px 80px 0}
+.sh{display:grid;grid-template-columns:1.25fr 1fr;gap:60px;align-items:end;margin-bottom:46px}
+.sh .n{font-size:12.5px;color:var(--or2)}
+h2{font-family:"JetBrains Mono";font-weight:800;font-size:44px;line-height:1.1;letter-spacing:-.045em;margin-top:14px}
+h2 em{font-style:normal;color:var(--or2)}
+.sub{font-size:17px;color:var(--mu);text-align:right}
+.log{border:1px dashed var(--ln);padding:22px 26px;font:13px/2.7 "JetBrains Mono";text-transform:uppercase}
+.log .l{display:flex}.log .h{color:var(--or2);width:96px}.log .d{flex:1;overflow:hidden;white-space:nowrap;color:#9EA5AC;margin:0 10px}.log .d:after{content:"................................................................................................................................................"}
+.log .l.end{background:var(--ink);color:#fff;margin:8px -10px 0;padding:0 10px}.log .l.end .h{color:var(--or)}.log .l.end .d{color:#5A6168}
+.band{margin-top:110px;background:var(--ink);color:#E6E9EC;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 80px;font-size:13px;position:relative;overflow:hidden}
+.band:before{content:"n() } } function isGitError(error: unknown): error is GitError { return typeof error === 'object' && error !== null && 'code' in error && 'message' in error } function defaultBranchProtectedError(): GitError { return { code: 'DEFAULT_BRANCH_PROTECTED', message: 'Default branch upload requires danger-mode confirmation.' } } function invalidBranchNameError(message: string): GitError { return { code:";position:absolute;inset:0;font:10px/12.6px "JetBrains Mono";color:#2A2F34;word-break:break-all;overflow:hidden;z-index:0}
+.band span{position:relative;z-index:1}.band b{color:var(--or);font-weight:500}
+.kn{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.k{background:#E7EAEC;border:1px solid #C6CCD1;padding:26px 26px 30px;min-height:250px;display:flex;flex-direction:column}
+.k .t{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mu)}
+.k h3{font-family:"JetBrains Mono";font-weight:500;font-size:26px;letter-spacing:-.03em;margin-top:52px}
+.k p{font-size:16px;color:var(--mu);margin-top:10px}
+.k .tag{margin-top:auto;padding-top:22px;font-size:11.5px}
+.k.gap{background:var(--ink);border-color:var(--ink);color:#E6E9EC}.k.gap p{color:#A7AEB5}.k.gap .t{color:#8B9096}
+.cov{color:var(--or2)}.k.gap .cov{color:var(--or)}
+.ph{display:grid;grid-template-columns:1fr 1.35fr;gap:40px;align-items:stretch}
+.tr{border-top:1px solid var(--ink);padding:22px 0 26px}
+.tr+.tr{border-top:1px dashed var(--ln)}
+.tr .t{font-size:12.5px;color:var(--or2)}
+.tr h3{font-family:"JetBrains Mono";font-weight:500;font-size:24px;letter-spacing:-.03em;margin-top:10px}
+.tr p{font-size:16px;color:var(--mu);margin-top:8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}.chips span{font:11.5px "JetBrains Mono";border:1px solid #B9C0C6;padding:4px 8px;border-radius:4px;color:var(--ink)}
+.shot{background:var(--ink);border-radius:10px;padding:14px;position:relative}
+.shot .bar{display:flex;gap:6px;margin:2px 0 12px 4px}.shot .bar i{width:9px;height:9px;border-radius:50%;background:#3A4046}
+.shot img{width:100%;display:block;border-radius:4px}
+.shot .cap{display:flex;justify-content:space-between;color:#8B9096;font-size:11.5px;margin-top:12px}
+.pn{margin:130px 80px 0;display:grid;grid-template-columns:1fr 2fr;gap:14px;padding-bottom:90px}
+.pc{border:1px dashed var(--ln);padding:26px 28px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:var(--ink)}
+.pc .t{font-size:12.5px;color:var(--mu)}
+.pc h4{font-family:"JetBrains Mono";font-weight:500;font-size:26px;letter-spacing:-.03em}
+.pc.nx{background:var(--ink);color:#fff;border:0}.pc.nx .t{color:#8B9096}.pc.nx .t b{color:var(--or);font-weight:500}
+.pc .ar{font-family:"JetBrains Mono";font-size:26px}
+
+.hero{padding:180px 80px 0}
+.hero .top{display:block}
+.hero .toc li{font-size:15.5px;padding:12px 0}
+.hv{margin:64px 0 0;position:relative;background:var(--ink);border-radius:12px;overflow:hidden}
+.hv img{display:block;width:100%}
+.hv .cap{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;padding:14px 20px;font-size:11.5px;color:#C9CED3;background:linear-gradient(transparent,rgba(22,25,28,.9))}
+.hv .tagl{position:absolute;left:20px;top:18px;font-size:11.5px;color:var(--or)}
+.hops{display:grid;grid-template-columns:repeat(4,1fr) 40px 1.1fr;gap:12px;align-items:stretch}
+.hop{border:1px solid #C6CCD1;background:#E7EAEC;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.hop .lb{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mu)}
+.hop .lb b{color:var(--or2);font-weight:500}
+.ill{height:150px;border-radius:6px;background:var(--ink);padding:12px;font:10.5px/1.55 "JetBrains Mono";color:#8B9096;overflow:hidden;position:relative}
+.ill .kw{color:#C9CED3}.ill .o{color:var(--or)}
+.ill.sl{background:#fff;color:#565C63;font-family:Geist}
+.ill.sl .msg{display:flex;gap:8px;margin-bottom:9px}.ill.sl .av{width:22px;height:22px;border-radius:5px;flex:none}
+.ill.sl .msg div{font-size:11px;line-height:1.35}.ill.sl b{color:#16191C;font-weight:600;font-size:11px}
+.ill.dc{background:#F4F5F6;color:#9EA5AC}
+.ill.dc .ln{height:7px;background:#D5DADE;border-radius:3px;margin:8px 0}
+.ill.dc .st{position:absolute;right:10px;top:10px;font:9.5px "JetBrains Mono";color:#fff;background:#B05A4A;padding:2px 6px;border-radius:3px}
+.ill.pp{background:#E2E6E9;display:flex;align-items:flex-end;justify-content:center}
+.hop .ti{font:500 15px "JetBrains Mono";letter-spacing:-.02em}
+.arrow{display:flex;align-items:center;justify-content:center;font:22px "JetBrains Mono";color:var(--or2)}
+.hop.goal{background:var(--ink);border-color:var(--ink);color:#fff}.hop.goal .lb{color:#8B9096}.hop.goal .lb b{color:var(--or)}
+.ice{display:grid;grid-template-columns:1fr 320px;gap:40px;align-items:center}
+.ice svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-direction:column;gap:22px}
+.legend>div{border-top:1px solid var(--ink);padding-top:12px}
+.legend>div:not(:first-child){border-top:1px dashed var(--ln)}
+.legend .t{font-size:11.5px;color:var(--or2)}.legend h3{font:500 20px "JetBrains Mono";letter-spacing:-.02em;margin-top:6px}.legend p{font-size:15px;color:var(--mu);margin-top:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mc{background:var(--ink);border-radius:12px;padding:20px;color:#E6E9EC;display:flex;flex-direction:column}
+.mc .hd{display:flex;justify-content:space-between;align-items:baseline}
+.mc .hd .t{font-size:11.5px;color:var(--or)}
+.mc h3{font:500 24px "JetBrains Mono";letter-spacing:-.03em;margin-top:8px}
+.mc p{font-size:15px;color:#A7AEB5;margin-top:6px}
+.mc .med{margin-top:18px;border-radius:6px;overflow:hidden;background:#0F1113;flex:1;display:flex;align-items:center}
+.mc .med img{width:100%;display:block}
+#tm{position:relative;width:100%;height:330px}
+#tm div{position:absolute;border:1px solid #16191C;overflow:hidden;font:9.5px/1.2 "JetBrains Mono";padding:3px 4px;color:#16191C}
+.lg{display:flex;gap:16px;margin-top:12px;font-size:11px;color:#A7AEB5}.lg i{display:inline-block;width:9px;height:9px;margin-right:6px;vertical-align:-1px}
+
+.desk{display:grid;grid-template-columns:1fr 360px;gap:28px;background:linear-gradient(160deg,#2A3036,#16191C);border-radius:14px;padding:34px;position:relative;overflow:hidden}
+.stage{position:relative;height:520px}
+.win{position:absolute;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 24px 50px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.25)}
+.tb{height:28px;display:flex;align-items:center;gap:6px;padding:0 10px;background:#ECEEF0;border-bottom:1px solid #D5DADE;font:11.5px Geist;color:#565C63}
+.tb i{width:10px;height:10px;border-radius:50%;background:#FF5F57}.tb i:nth-child(2){background:#FEBC2E}.tb i:nth-child(3){background:#28C840}
+.tb span{flex:1;text-align:center;margin-right:40px}
+.tb.dark{background:#23272B;border-color:#111;color:#9EA5AC}
+.w1{left:0;top:0;width:430px;background:#1E1F22}
+.ed{display:flex;font:12px/1.7 "JetBrains Mono";padding:12px 0}.gut{color:#5A6168;text-align:right;padding:0 14px;border-right:1px solid #2A2F34}.src{padding:0 16px;color:#C9CED3;white-space:nowrap}
+.kw{color:#CF8E6D}.fn{color:#56A8F5}.cn{color:#C77DBB}.cm{color:#7A7E85;font-style:italic}.nu{color:#2AACB8}
+.w2{left:250px;top:120px;width:450px;z-index:2}
+.sl{display:flex;height:200px}.side{width:120px;background:#3F0E40;color:#CFC3CF;font:12px Geist;padding:10px;display:flex;flex-direction:column;gap:6px}.side b{color:#fff}.side .on{background:#1164A3;color:#fff;border-radius:4px;padding:1px 6px;margin:0 -6px}
+.chan{flex:1;padding:12px;font:12.5px/1.4 Geist;color:#1D1C1D}.chan .msg{display:flex;gap:9px;margin-bottom:11px}.chan em{color:#8B9096;font-style:normal;font-size:11px}
+.av{width:28px;height:28px;border-radius:6px;flex:none;color:#fff;font:600 10px Geist;display:flex;align-items:center;justify-content:center}.a1{background:#B8722A}.a2{background:#3D7A6A}.a3{background:#5A5FA8}
+.w3{left:40px;top:250px;width:360px;z-index:3}
+.wk{padding:12px 18px 18px;background:#fff}.warn{background:#FFF4E5;color:#9A5B13;border:1px solid #F3D19C;font:11.5px Geist;padding:6px 10px;border-radius:4px}.wk h5{font:600 16px Geist;margin:12px 0 8px}.wk .ln{height:7px;background:#E3E7EA;border-radius:3px;margin:8px 0}.wk .fig{height:46px;background:#F1F3F5;border:1px dashed #C6CCD1;margin:10px 0}
+.w4{left:430px;top:330px;width:320px;z-index:4}
+.dm{display:flex;gap:12px;padding:16px;font:12.5px/1.45 Geist;color:#1D1C1D}.pav{width:40px;height:40px;border-radius:50%;background:#8B9096;color:#fff;display:flex;align-items:center;justify-content:center;font:600 15px Geist;flex:none}
+.busy{color:#C0392B;font-size:11.5px}.bub{background:#EEF1F4;border-radius:10px;padding:8px 10px;margin:8px 0 4px}.dm em{color:#8B9096;font-size:11px;font-style:normal}
+.badge{position:absolute;width:26px;height:26px;border-radius:50%;background:#DD964A;color:#16191C;font:600 13px "JetBrains Mono";display:flex;align-items:center;justify-content:center;z-index:6;box-shadow:0 0 0 4px rgba(221,150,74,.25)}
+.b1{left:-8px;top:-8px}.b2{left:688px;top:110px}.b3{left:28px;top:240px}.b4{left:738px;top:320px}
+.path{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+.goal{display:flex;flex-direction:column;gap:16px;justify-content:center}
+.gw{position:relative;box-shadow:0 0 0 1px #DD964A,0 30px 60px rgba(0,0,0,.5),0 0 60px rgba(221,150,74,.18)}.gw img{display:block;width:100%}
+.gcap{display:flex;gap:12px;align-items:flex-start;color:#E6E9EC}.gcap .badge{position:static;flex:none}.gcap b{font-size:12px;color:#DD964A;font-weight:500}.gcap p{font-size:15px;color:#C9CED3;margin-top:2px}
+.dcap{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mu);margin-top:12px}
+.ice2{position:relative;border-radius:14px;overflow:hidden;background:#0B1C2A}.ice2 img{display:block;width:100%}
+.ice2 .wl{position:absolute;left:24px;top:calc(19% - 26px);font-size:11.5px;color:#DD964A}
+.ice2:after{content:"";position:absolute;left:0;right:0;top:19%;border-top:1.5px dashed rgba(221,150,74,.8)}
+.lab{position:absolute;width:250px;color:#E6E9EC}.lab span{font-size:11.5px;color:#DD964A}.lab b{display:block;font:500 20px "JetBrains Mono";letter-spacing:-.02em;margin-top:6px}.lab p{font-size:14.5px;color:#B9C3CC;margin-top:4px}
+.lab:before{content:"";position:absolute;top:8px;width:90px;border-top:1px solid rgba(230,233,236,.5)}
+.l1{right:40px;top:4%}.l1 b{color:#16191C}.l1 p{color:#33393F}.l1:before{left:-100px;border-color:rgba(22,25,28,.5)}
+.l2{left:40px;top:34%}.l2:before{right:-100px}
+.l3{right:40px;top:62%}.l3:before{left:-100px}
+.fan{position:relative;height:490px;margin-top:20px;background:radial-gradient(circle at 50% 60%,#2A3036,#0F1113 70%);border-radius:8px;overflow:hidden}
+.fan figure{position:absolute;width:190px;margin:0}
+.fan img{width:100%;display:block;border-radius:8px;box-shadow:0 20px 40px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)}
+.fan figcaption{position:absolute;top:-22px;left:0;font-size:11px;color:#DD964A}
+.f0{left:34px;transform:rotate(-5deg);top:64px}.f1{left:calc(50% - 95px);top:40px;z-index:2}.f2{right:34px;transform:rotate(5deg);top:64px}.fan figcaption{top:-24px}
+.dash{margin-top:20px;border-radius:8px;overflow:hidden;background:#1E2125;box-shadow:0 0 0 1px #2A2F34}
+.dg{display:grid;grid-template-columns:1fr 170px;gap:14px;padding:14px}
+#tm{height:392px}#tm div{border:0!important;border-radius:3px}
+.rk{font-size:12px;color:#C9CED3}.rh{font-size:10.5px;color:#8B9096;margin-bottom:10px}
+.ri{display:grid;grid-template-columns:1fr 26px;align-items:center;row-gap:4px;margin-bottom:10px;font:11.5px "JetBrains Mono"}.ri i{grid-column:1/3;height:4px;background:#E0483E;border-radius:2px;display:block}.ri em{font-style:normal;text-align:right;color:#8B9096}.ri span{grid-row:1}
+.kp{display:grid;grid-template-columns:1fr;gap:10px;margin-top:16px;border-top:1px dashed #3A4046;padding-top:12px}.kp b{font:500 26px "JetBrains Mono";color:#fff;display:block}.kp span{font-size:10px;color:#8B9096}
+.dash .lg{padding:4px 14px 14px;margin:0;gap:14px;font-size:10.5px;flex-wrap:wrap}.dash .lg span{white-space:nowrap}
+.hv2{margin-top:56px;position:relative;border-radius:14px;overflow:hidden;background:#B9C1C8}.hv2 img{display:block;width:100%}
+.hv2 .tagl{position:absolute;left:22px;top:20px;font-size:11.5px;color:#16191C;background:rgba(220,224,227,.85);padding:5px 9px;border-radius:4px}
+.hv2 .cap{position:absolute;left:22px;right:22px;top:22px;left:auto;display:flex;justify-content:space-between;font-size:11.5px;color:#33393F}
+.ice2 .wl{top:calc(15.5% - 24px)!important}.ice2:after{top:15.5%!important}
+.l1{right:40px;top:3%!important}.l1 b{color:#fff!important}.l1 p{color:#C9D2DA!important}.l1:before{border-color:rgba(230,233,236,.5)!important}
+.l2{top:38%!important}.l3{top:66%!important}
+
+/* ===== 06 Team ===== */
+.t6hero{padding:180px 80px 0}
+.t6top{display:grid;grid-template-columns:1.25fr 1fr;gap:60px;align-items:end}
+.t6top h1 em{font-style:normal;color:var(--or2)}
+.t6hl{font-size:18px;line-height:1.75;color:var(--mu);text-align:right;white-space:nowrap}.t6hl b{color:var(--ink);font-weight:600}
+.t6hv{margin-top:64px;background:#16191C;border-radius:16px;color:#E6E9EC;position:relative;overflow:hidden;
+ background-image:radial-gradient(#262B30 1px,transparent 1px);background-size:22px 22px}
+.t6hh,.t6hf{display:flex;justify-content:space-between;padding:20px 28px;font-size:11.5px;color:#8B9096;text-transform:none}
+.t6hh b{color:var(--or);font-weight:500}
+.t6hf{border-top:1px solid #2A2F34;justify-content:flex-start;gap:0;padding:0 28px;text-transform:uppercase}
+.t6hf span{padding:18px 28px 18px 0;margin-right:28px;border-right:1px solid #2A2F34}.t6hf span:last-child{border:0;margin-left:auto;margin-right:0;padding-right:0;color:#C9CED3}
+.t6hv svg{display:block}
+.t6br{fill:none;stroke:#4A5057;stroke-width:1.6}
+.t6rg{fill:#16191C;stroke:#3A4046;stroke-width:1.5}
+.t6nm{font:500 13.5px "JetBrains Mono";fill:#E6E9EC;letter-spacing:-.01em}
+.t6main{stroke:#DD964A;stroke-width:2.2}
+.t6bar{fill:#DD964A;opacity:.85}
+.t6cm{fill:#16191C;stroke:#DD964A;stroke-width:2}
+.t6cn{font:500 11px "JetBrains Mono";fill:#DD964A;text-anchor:middle}
+.t6tk{stroke:#4A5057;stroke-dasharray:2 3}
+.t6md{font:500 11px "JetBrains Mono";fill:#8B9096;text-transform:uppercase}
+.t6ml{font:500 13px "JetBrains Mono";fill:#E6E9EC}
+.t6mg{fill:#DD964A}
+.t6hd{fill:#DD964A}
+.t6mm{font:500 11px "JetBrains Mono";fill:#DD964A;text-transform:uppercase;letter-spacing:.04em}
+
+/* 6.1 people */
+.t6pg{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.t6pc{border-top:1px solid var(--ink);padding-top:14px}
+.t6ph{aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#C6CCD1}
+.t6ph img{width:100%;height:100%;object-fit:cover;display:block}
+.t6pm{display:flex;justify-content:space-between;font-size:11px;color:var(--mu);margin-top:16px}.t6pm span:first-child{color:var(--or2)}
+.t6pn{display:block;font:700 19px "JetBrains Mono";letter-spacing:-.03em;margin-top:6px;white-space:nowrap}
+.t6pc{order:0}
+
+/* 6.2 heatmap */
+.t6hp{background:#16191C;border-radius:16px;padding:48px 52px 0;display:grid;grid-template-columns:auto 1fr;gap:0 80px;color:#E6E9EC;
+ background-image:radial-gradient(#262B30 1px,transparent 1px);background-size:22px 22px}
+.t6hm{display:grid;grid-template-columns:44px repeat(7,52px);gap:7px;align-items:center}
+.t6wl{font-size:10.5px;color:#8B9096;text-align:center;padding-bottom:4px;white-space:nowrap}
+.t6dl{font-size:10.5px;color:#8B9096}
+.t6hm i,.t6lg i{width:52px;height:52px;border-radius:7px;display:flex;align-items:center;justify-content:center;font:500 13px "JetBrains Mono";font-style:normal;position:relative}
+.t6hm i.out{background:none;border:1px dashed #2A2F34}
+.t6hm i.v0,.t6lg i.v0{border:1px solid #31373D}
+.v1{background:#4D3B2B;color:#E6C9A6}.v2{background:#7E5630;color:#F4DFC6}.v3{background:#B97836;color:#16191C}.v4{background:#DD964A;color:#16191C}
+.t6hm i.ms:after,.t6lm i.ms:after{content:"";position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #16191C}
+.t6hm i.v0.ms:after{background:#fff}
+.t6lg{display:flex;align-items:center;gap:6px;margin-top:22px;margin-left:51px;font-size:10.5px;color:#8B9096}
+.t6lg i{width:16px;height:16px;border-radius:4px}
+.t6lm{margin-left:auto;display:flex;align-items:center;gap:8px}.t6lm i.ms{width:16px;height:16px;position:relative;border:1px solid #31373D;border-radius:4px}.t6lm i.ms:after{top:3.5px;right:3.5px}
+.t6st{display:grid;grid-template-columns:1fr 1fr;align-content:center;gap:0;border-left:1px solid #2A2F34}
+.t6st div{padding:30px 0 30px 44px;border-bottom:1px solid #2A2F34}.t6st div:nth-child(n+3){border-bottom:0}
+.t6st div:nth-child(odd){border-right:1px solid #2A2F34}
+.t6st b{display:block;font-size:64px;font-weight:800;letter-spacing:-.05em;line-height:1}
+.t6st div:first-child b{color:var(--or)}
+.t6st span{display:block;font:600 16px Geist;margin-top:14px}
+.t6st p{font-size:14px;color:#8B9096;margin-top:4px;white-space:nowrap}
+.t6mr{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid #2A2F34;margin-top:44px}
+.t6mi{padding:24px 18px 30px 0;position:relative}
+.t6mi:before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px #16191C}
+.t6mi span{font-size:10.5px;color:#8B9096}
+.t6mi b{display:block;font-size:14px;color:var(--or);font-weight:500;margin-top:8px;text-transform:none}
+.t6mi p{font-size:13px;color:#A7AEB5;margin-top:4px;white-space:nowrap}
+
+/* 6.3 partners */
+.t6pt{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:16px}
+.t6pa{border-top:1px solid var(--ink);padding:28px 4px 0;display:flex;flex-direction:column}
+.t6pa>span{font-size:11.5px;color:var(--or2);margin-top:28px}
+.t6pa h3{font:800 28px/1.15 "JetBrains Mono";letter-spacing:-.045em;margin-top:10px}
+.t6pa p{font-size:16px;color:var(--mu);margin-top:16px;white-space:nowrap;line-height:1.6}
+.t6lo{height:40px;display:flex;align-items:center}.t6lo img{height:34px}
+.t6pq{background:#16191C;color:#E6E9EC;border-radius:16px;border:0;padding:32px 36px 30px;background-image:radial-gradient(#262B30 1px,transparent 1px);background-size:22px 22px}
+.t6pq>span{margin-top:0;color:var(--or)}
+.t6pq blockquote{font:800 30px/1.25 "JetBrains Mono";letter-spacing:-.045em;color:var(--or);margin-top:30px;position:relative;padding-left:34px}
+.t6pq blockquote i{position:absolute;left:-2px;top:-6px;font-style:normal;font-size:56px;line-height:1;color:#4A5057}
+.t6pq p.m{margin-top:auto;padding-top:26px;font-size:11px;color:#8B9096;border-top:1px solid #2A2F34;margin-top:30px}
+
+/* closing */
+.t6end{margin:130px 80px 0;display:grid;grid-template-columns:1fr 2fr;gap:14px;padding-bottom:70px}
+.t6lk{grid-column:1/-1;display:flex;gap:32px;justify-content:flex-end;font-size:12.5px;margin-top:10px;text-transform:none}
+.t6lk a{color:var(--ink);border-bottom:1px solid var(--or)}
+
+footer{padding:56px 80px 40px;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:48px;align-items:start;border-top:1px dashed var(--ln)}
+footer .nw{white-space:nowrap}
+footer .fl5 a{display:block;color:var(--ink);font-size:15px;line-height:1.8}
+footer .fk{font-size:12px;color:var(--mu);margin-bottom:16px}
+.fn5{font-size:28px;font-weight:500;letter-spacing:-.02em}
+footer p{font-size:15px;line-height:1.8;color:var(--mu)}
+.fb{grid-column:1/-1;display:flex;justify-content:space-between;border-top:1px dashed var(--ln);padding-top:22px;margin-top:40px;font-size:11.5px;color:var(--mu)}
+.t6bd{fill:#16191C;stroke:#8B9096;stroke-width:1.5}
+.t6end .pc h4{font-size:22px;white-space:nowrap}
+.t6mt{display:flex;align-items:center;gap:20px}
+.t6mt img{width:76px;height:95px;object-fit:cover;border-radius:10px;display:block;box-shadow:0 0 0 1px #3A4046}
+.t6mt span{font-size:11.5px;color:var(--or)}.t6mt h3{margin-top:8px}
+.t6pq blockquote{margin-top:28px}
+.t6pa h3{font-size:26px;white-space:nowrap}
+.t6pq blockquote{padding-left:0}
+
+/* ===== 06 motion ===== */
+.t6js .t6hv svg .t6mb{opacity:0;transform:translateX(-10px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.t6js .t6hv svg.go .t6mb{opacity:1;transform:none}
+.t6js .t6hv svg.go .t6mb:nth-of-type(2){transition-delay:.08s}
+.t6mb{cursor:pointer}
+.t6js .t6mg,.t6js .t6mm{opacity:0;transition:opacity .4s}.t6js svg.mg .t6mg,.t6js svg.mg .t6mm{opacity:1}
+.t6cg rect{transform-box:fill-box;transform-origin:50% 100%;transition:transform .55s cubic-bezier(.2,.9,.3,1.15)}
+.t6cg circle,.t6cg text{transition:opacity .3s}
+.t6js .t6cg:not(.on) rect{transform:scaleY(0)}.t6js .t6cg:not(.on) circle,.t6js .t6cg:not(.on) text{opacity:0}
+.t6ms{transition:opacity .45s,transform .45s}.t6js .t6ms:not(.on){opacity:0;transform:translateY(6px)}
+.t6js .t6hd{opacity:0;transition:opacity .3s}.t6js svg.head .t6hd{opacity:1}
+.t6pu{fill:none;stroke:#DD964A;stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
+svg.head .t6pu{animation:t6pu 2.2s ease-out infinite}
+@keyframes t6pu{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(2.6)}}
+.t6br{transition:stroke .25s,opacity .25s,stroke-width .25s}
+svg.foc .t6br{opacity:.25}svg.foc .t6br.hot{opacity:1;stroke:#DD964A;stroke-width:2.2}
+.t6mb .t6nm,.t6mb .t6rg,.t6mb .t6bd{transition:fill .25s,stroke .25s,opacity .25s}
+svg.foc .t6mb{opacity:.45}svg.foc .t6mb.hot{opacity:1}
+.t6mb.hot .t6nm{fill:#DD964A}.t6mb.hot .t6rg{stroke:#DD964A;stroke-width:2.5}.t6mb.hot .t6bd{stroke:#DD964A;fill:#DD964A}
+
+/* people */
+.t6pc{position:relative;transition:opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.t6js .t6pc:not(.in){opacity:0;transform:translateY(24px)}
+.t6pc:before{content:"";position:absolute;left:0;top:-1px;height:2px;width:0;background:var(--or);transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.t6pc:hover:before{width:100%}
+.t6ph img{transition:transform .7s cubic-bezier(.2,.8,.2,1)}.t6pc:hover .t6ph img{transform:scale(1.05)}
+.t6pn{transition:color .25s}.t6pc:hover .t6pn{color:var(--or2)}
+
+/* band */
+.t6ty{font-style:normal}
+.t6cr{display:inline-block;width:7px;height:13px;background:var(--or);margin-left:4px;vertical-align:-2px;animation:t6bl 1s steps(1) infinite}
+@keyframes t6bl{50%{opacity:0}}
+.t6bo{transition:opacity .4s,transform .4s}.t6js .t6bn:not(.out) .t6bo{opacity:0;transform:translateX(-8px)}
+.t6bn.out .t6ty+.t6cr{display:none}
+
+/* heatmap */
+.t6hm i[data-o]{transition:opacity .35s,transform .45s cubic-bezier(.2,.9,.3,1.3),box-shadow .2s;cursor:default}
+.t6js .t6hm i[data-o]:not(.on){opacity:.12;transform:scale(.7);color:transparent}
+.t6js .t6hm i[data-o]:not(.on):after{opacity:0}
+.t6hm i[data-o]:hover{box-shadow:0 0 0 2px #fff}
+.t6hm i.hl{box-shadow:0 0 0 2px #DD964A,0 0 0 6px rgba(221,150,74,.25);transform:scale(1.06)}
+.t6hp{position:relative}
+.t6tip{position:absolute;z-index:5;pointer-events:none;background:#fff;color:#16191C;font-size:11px;padding:6px 10px;border-radius:8px;white-space:nowrap;opacity:0;transform:translate(-50%,-100%) translateY(4px);transition:opacity .15s,transform .15s;text-transform:none;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.t6tip.on{opacity:1;transform:translate(-50%,-100%)}.t6tip b{font-weight:700}
+.t6mi{cursor:default;transition:opacity .25s}.t6mi:before{transition:background .2s,transform .2s}
+.t6mi.hot:before{background:var(--or);transform:scale(1.4)}
+.t6mr:hover .t6mi:not(.hot){opacity:.45}
+.t6js .t6hp:not(.done) .t6mi{opacity:0;transform:translateY(8px)}
+.t6mi{transition:opacity .4s,transform .4s}
+.t6hp.done .t6mi:nth-child(2){transition-delay:.06s}.t6hp.done .t6mi:nth-child(3){transition-delay:.12s}.t6hp.done .t6mi:nth-child(4){transition-delay:.18s}.t6hp.done .t6mi:nth-child(5){transition-delay:.24s}.t6hp.done .t6mi:nth-child(6){transition-delay:.3s}
+.t6hp.done .t6mr:hover .t6mi{transition-delay:0s}
+
+/* mentor + end */
+.t6pq blockquote .t6cr{height:24px;width:12px;vertical-align:-3px}
+.t6ar{display:inline-block;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.pc.nx{cursor:pointer}.pc.nx:hover .t6ar{transform:translateX(10px)}
+.pc.nx .t .t6cr{height:11px;width:6px}
+.pc:not(.nx){transition:border-color .25s,background .25s;cursor:pointer}.pc:not(.nx):hover{border-color:var(--ink);background:#E3E6E9}
+.t6lk a{background:linear-gradient(var(--or),var(--or)) 0 100%/0 1px no-repeat;transition:background-size .3s;cursor:pointer}.t6lk a:hover{background-size:100% 2px}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.t6pq blockquote i.t6cr{position:static;font-size:0;left:auto;top:auto;display:inline-block}
+</style><script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("t6js")</script></head><body style="position:relative">
+<nav class="nav"><div class="row"><svg width="20" height="12" viewBox="18 78 274 137"><path d="M18 78 L110 78 L110 188 L205 188 L205 215 L105 215 L105 128 Z" fill="#DD964A"/><path d="M205 78 L292 78 L205 138 Z" fill="#DCE0E3"/></svg><a class="pr" href="../index.html" style="text-decoration:none">viva ~/case $</a><div class="lk"><a href="../origin/index.html">origin</a><a href="../pivot/index.html">pivot</a><a href="../product/index.html">product</a><a href="../ai/index.html">ai</a><a href="../impact/index.html">impact</a><a class="on" href="../team/index.html">team</a></div><span class="car"></span></div>
+<div class="tick m"><span class="br">main ●</span><span>Honda 99P Labs × LIKELION at Berkeley · Spring 2026 · 6 members · 124 commits · v0.1.0 · Honda 99P Labs × LIKELION at Berkeley · Spring 2026 · 6 members · 124 commits · v0.1.0 · Honda 99P Labs × LIKELION at Berkeley · Spring 2026 · 6 members · 124 commits · v0.1.0 · Honda 99P Labs × LIKELION at Berkeley · Spring 2026 · 6 members · 124 commits · v0.1.0 · </span></div></nav>
+<div class="tog"><span>--mode</span><span class="on">newbie</span><span>|</span><span class="off">pro</span></div>
+
+
+<div class="t6hero">
+ <div class="t6top"><div><div class="crumb m">06 / Team · <b>HEAD</b></div><h1>Six people,<br><em>one app.</em></h1></div>
+ <p class="t6hl">LIKELION at Berkeley × Honda 99P Labs.<br>One semester, one shared repository.<br><b>Six members, no titles.</b></p></div>
+ <div class="t6hv"><div class="t6hh m"><span><b>$</b> git log --graph --all</span><span>github.com/98sean/viva</span></div><svg viewBox="0 0 1280 500" width="1280" height="500"><defs><clipPath id="cp0"><circle cx="96" cy="72" r="25"/></clipPath><clipPath id="cp1"><circle cx="96" cy="144" r="25"/></clipPath><clipPath id="cp2"><circle cx="96" cy="216" r="25"/></clipPath><clipPath id="cp3"><circle cx="96" cy="288" r="25"/></clipPath><clipPath id="cp4"><circle cx="96" cy="360" r="25"/></clipPath><clipPath id="cp5"><circle cx="96" cy="432" r="25"/></clipPath></defs><path class="t6br" data-i="0" d="M276 72 C 380 72, 360 262, 440 262" style="--d:0.0s"/><path class="t6br" data-i="1" d="M276 144 C 380 144, 360 262, 440 262" style="--d:0.08s"/><path class="t6br" data-i="2" d="M276 216 C 380 216, 360 262, 440 262" style="--d:0.16s"/><path class="t6br" data-i="3" d="M276 288 C 380 288, 360 262, 440 262" style="--d:0.24s"/><path class="t6br" data-i="4" d="M276 360 C 380 360, 360 262, 440 262" style="--d:0.32s"/><path class="t6br" data-i="5" d="M276 432 C 380 432, 360 262, 440 262" style="--d:0.4s"/><g class="t6mb" data-i="0"><circle cx="96" cy="72" r="28" class="t6rg"/><image href="ph/aaron.jpg" x="71" y="41" width="50" height="62.5" clip-path="url(#cp0)" preserveAspectRatio="xMidYMid slice"/><text x="138" y="77" class="t6nm">Aaron Ha</text><circle cx="276" cy="72" r="3.5" class="t6bd"/></g><g class="t6mb" data-i="1"><circle cx="96" cy="144" r="28" class="t6rg"/><image href="ph/clare.jpg" x="71" y="113" width="50" height="62.5" clip-path="url(#cp1)" preserveAspectRatio="xMidYMid slice"/><text x="138" y="149" class="t6nm">Clare Kang</text><circle cx="276" cy="144" r="3.5" class="t6bd"/></g><g class="t6mb" data-i="2"><circle cx="96" cy="216" r="28" class="t6rg"/><image href="ph/yoonha.jpg" x="71" y="185" width="50" height="62.5" clip-path="url(#cp2)" preserveAspectRatio="xMidYMid slice"/><text x="138" y="221" class="t6nm">Yoonha Kim</text><circle cx="276" cy="216" r="3.5" class="t6bd"/></g><g class="t6mb" data-i="3"><circle cx="96" cy="288" r="28" class="t6rg"/><image href="ph/gwanho.jpg" x="71" y="257" width="50" height="62.5" clip-path="url(#cp3)" preserveAspectRatio="xMidYMid slice"/><text x="138" y="293" class="t6nm">Gwan Ho Kong</text><circle cx="276" cy="288" r="3.5" class="t6bd"/></g><g class="t6mb" data-i="4"><circle cx="96" cy="360" r="28" class="t6rg"/><image href="ph/sean.jpg" x="71" y="329" width="50" height="62.5" clip-path="url(#cp4)" preserveAspectRatio="xMidYMid slice"/><text x="138" y="365" class="t6nm">Sean Lee</text><circle cx="276" cy="360" r="3.5" class="t6bd"/></g><g class="t6mb" data-i="5"><circle cx="96" cy="432" r="28" class="t6rg"/><image href="ph/jonghoon.jpg" x="71" y="401" width="50" height="62.5" clip-path="url(#cp5)" preserveAspectRatio="xMidYMid slice"/><text x="138" y="437" class="t6nm">Jonghoon Park</text><circle cx="276" cy="432" r="3.5" class="t6bd"/></g><line x1="440" y1="262" x2="1190" y2="262" class="t6main"/><g class="t6cg" data-x="470.0"><rect x="466.0" y="242.8" width="8" height="5.2" rx="1.5" class="t6bar"/><circle cx="470.0" cy="262" r="4.5" class="t6cm"/></g><g class="t6cg" data-x="567.1"><rect x="563.1428571428571" y="242.8" width="8" height="5.2" rx="1.5" class="t6bar"/><circle cx="567.1428571428571" cy="262" r="4.5" class="t6cm"/></g><g class="t6cg" data-x="648.1"><rect x="644.0952380952381" y="201.2" width="8" height="46.800000000000004" rx="1.5" class="t6bar"/><circle cx="648.0952380952381" cy="262" r="4.5" class="t6cm"/></g><g class="t6cg" data-x="680.5"><rect x="676.4761904761905" y="242.8" width="8" height="5.2" rx="1.5" class="t6bar"/><circle cx="680.4761904761905" cy="262" r="4.5" class="t6cm"/></g><g class="t6cg" data-x="696.7"><rect x="692.6666666666666" y="123.19999999999999" width="8" height="124.80000000000001" rx="1.5" class="t6bar"/><circle cx="696.6666666666666" cy="262" r="4.5" class="t6cm"/><text x="696.6666666666666" y="115.19999999999999" class="t6cn">24</text></g><g class="t6cg" data-x="761.4"><rect x="757.4285714285713" y="159.6" width="8" height="88.4" rx="1.5" class="t6bar"/><circle cx="761.4285714285713" cy="262" r="4.5" class="t6cm"/></g><g class="t6cg" data-x="777.6"><rect x="773.6190476190477" y="242.8" width="8" height="5.2" rx="1.5" class="t6bar"/><circle cx="777.6190476190477" cy="262" r="4.5" class="t6cm"/></g><g class="t6cg" data-x="874.8"><rect x="870.7619047619048" y="118.0" width="8" height="130.0" rx="1.5" class="t6bar"/><circle cx="874.7619047619048" cy="262" r="4.5" class="t6cm"/><text x="874.7619047619048" y="110.0" class="t6cn">25</text></g><g class="t6cg" data-x="891.0"><rect x="886.952380952381" y="175.2" width="8" height="72.8" rx="1.5" class="t6bar"/><circle cx="890.952380952381" cy="262" r="4.5" class="t6cm"/></g><g class="t6cg" data-x="907.1"><rect x="903.1428571428571" y="185.6" width="8" height="62.400000000000006" rx="1.5" class="t6bar"/><circle cx="907.1428571428571" cy="262" r="4.5" class="t6cm"/></g><g class="t6cg" data-x="923.3"><rect x="919.3333333333333" y="201.2" width="8" height="46.800000000000004" rx="1.5" class="t6bar"/><circle cx="923.3333333333333" cy="262" r="4.5" class="t6cm"/></g><g class="t6cg" data-x="939.5"><rect x="935.5238095238095" y="237.6" width="8" height="10.4" rx="1.5" class="t6bar"/><circle cx="939.5238095238095" cy="262" r="4.5" class="t6cm"/></g><g class="t6cg" data-x="1052.9"><rect x="1048.8571428571427" y="222.0" width="8" height="26.0" rx="1.5" class="t6bar"/><circle cx="1052.8571428571427" cy="262" r="4.5" class="t6cm"/></g><g class="t6cg" data-x="1150.0"><rect x="1146.0" y="232.4" width="8" height="15.600000000000001" rx="1.5" class="t6bar"/><circle cx="1150.0" cy="262" r="4.5" class="t6cm"/></g><g class="t6ms" data-x="470.0"><line x1="470.0" y1="272" x2="470.0" y2="326" class="t6tk"/><text x="470.0" y="346" class="t6md" text-anchor="middle">Apr 2</text><text x="470.0" y="366" class="t6ml" text-anchor="middle">First draft</text></g><g class="t6ms" data-x="648.1"><line x1="648.0952380952381" y1="272" x2="648.0952380952381" y2="326" class="t6tk"/><text x="648.0952380952381" y="346" class="t6md" text-anchor="middle">Apr 13</text><text x="648.0952380952381" y="366" class="t6ml" text-anchor="middle">Weekly Report lands</text></g><g class="t6ms" data-x="1052.9"><line x1="1052.8571428571427" y1="272" x2="1052.8571428571427" y2="326" class="t6tk"/><text x="1052.8571428571427" y="346" class="t6md" text-anchor="middle">May 8</text><text x="1052.8571428571427" y="366" class="t6ml" text-anchor="middle">v0.1.0</text></g><g class="t6ms" data-x="1150.0"><line x1="1150.0" y1="272" x2="1150.0" y2="326" class="t6tk"/><text x="1150.0" y="346" class="t6md" text-anchor="middle">May 14</text><text x="1150.0" y="366" class="t6ml" text-anchor="middle">v0.2.0 release</text></g><circle cx="440" cy="262" r="7" class="t6mg"/><circle cx="1190" cy="262" r="11" class="t6hd"/><circle cx="1190" cy="262" r="11" class="t6pu"/><circle cx="1190" cy="262" r="4" fill="#16191C"/><text x="440" y="234" class="t6mm" text-anchor="middle">main</text></svg>
+<div class="t6hf m"><span>6 members</span><span>1 repo</span><span>124 commits</span><span>Apr 2 – May 14, 2026</span></div></div>
+</div>
+
+<section>
+ <div class="sh"><div><div class="n m">6.1 · People</div><h2>Six members.<br><em>No titles.</em></h2></div><p class="sub">Listed by last name.</p></div>
+ <div class="t6pg"><div class="t6pc"><div class="t6ph"><img src="ph/aaron.jpg" alt="Aaron Ha"></div><div class="t6pm m"><span>01</span><span>Team member</span></div><b class="t6pn">Aaron Ha</b></div><div class="t6pc"><div class="t6ph"><img src="ph/clare.jpg" alt="Clare Kang"></div><div class="t6pm m"><span>02</span><span>Team member</span></div><b class="t6pn">Clare Kang</b></div><div class="t6pc"><div class="t6ph"><img src="ph/yoonha.jpg" alt="Yoonha Kim"></div><div class="t6pm m"><span>03</span><span>Team member</span></div><b class="t6pn">Yoonha Kim</b></div><div class="t6pc"><div class="t6ph"><img src="ph/gwanho.jpg" alt="Gwan Ho Kong"></div><div class="t6pm m"><span>04</span><span>Team member</span></div><b class="t6pn">Gwan Ho Kong</b></div><div class="t6pc"><div class="t6ph"><img src="ph/sean.jpg" alt="Sean Lee"></div><div class="t6pm m"><span>05</span><span>Team member</span></div><b class="t6pn">Sean Lee</b></div><div class="t6pc"><div class="t6ph"><img src="ph/jonghoon.jpg" alt="Jonghoon Park"></div><div class="t6pm m"><span>06</span><span>Team member</span></div><b class="t6pn">Jonghoon Park</b></div></div>
+</section>
+<div class="band m t6bn"><span><b>$</b> <em class="t6ty" data-t="git shortlog --summary"></em><i class="t6cr"></i></span><span class="t6bo">6 members · 124 commits · <b>one main branch</b></span></div>
+
+<section>
+ <div class="sh"><div><div class="n m">6.2 · Cadence</div><h2>One repo,<br><em>seven weeks.</em></h2></div><p class="sub">Every commit, Apr 2 – May 14, 2026.</p></div>
+ <div class="t6hp"><div class="t6hpl"><div class="t6hm"><span></span><span class="t6wl m">Mar 30</span><span class="t6wl m">Apr 6</span><span class="t6wl m">Apr 13</span><span class="t6wl m">Apr 20</span><span class="t6wl m">Apr 27</span><span class="t6wl m">May 4</span><span class="t6wl m">May 11</span><span class="t6dl m">Mon</span><i class="out"></i><i class="v0" data-d="Apr 6" data-c="0" data-o="4"></i><i class="v2 ms" data-d="Apr 13" data-c="9" data-o="11">9</i><i class="v3" data-d="Apr 20" data-c="17" data-o="18">17</i><i class="v4" data-d="Apr 27" data-c="25" data-o="25">25</i><i class="v0" data-d="May 4" data-c="0" data-o="32"></i><i class="v0" data-d="May 11" data-c="0" data-o="39"></i><span class="t6dl m">Tue</span><i class="out"></i><i class="v0" data-d="Apr 7" data-c="0" data-o="5"></i><i class="v0" data-d="Apr 14" data-c="0" data-o="12"></i><i class="v1" data-d="Apr 21" data-c="1" data-o="19">1</i><i class="v3" data-d="Apr 28" data-c="14" data-o="26">14</i><i class="v0" data-d="May 5" data-c="0" data-o="33"></i><i class="v0" data-d="May 12" data-c="0" data-o="40"></i><span class="t6dl m">Wed</span><i class="out"></i><i class="v1" data-d="Apr 8" data-c="1" data-o="6">1</i><i class="v1" data-d="Apr 15" data-c="1" data-o="13">1</i><i class="v0" data-d="Apr 22" data-c="0" data-o="20"></i><i class="v3" data-d="Apr 29" data-c="12" data-o="27">12</i><i class="v0" data-d="May 6" data-c="0" data-o="34"></i><i class="v0" data-d="May 13" data-c="0" data-o="41"></i><span class="t6dl m">Thu</span><i class="v1 ms" data-d="Apr 2" data-c="1" data-o="0">1</i><i class="v0" data-d="Apr 9" data-c="0" data-o="7"></i><i class="v4" data-d="Apr 16" data-c="24" data-o="14">24</i><i class="v0" data-d="Apr 23" data-c="0" data-o="21"></i><i class="v2" data-d="Apr 30" data-c="9" data-o="28">9</i><i class="v0" data-d="May 7" data-c="0" data-o="35"></i><i class="v2 ms" data-d="May 14" data-c="3" data-o="42">3</i><span class="t6dl m">Fri</span><i class="v0 ms" data-d="Apr 3" data-c="0" data-o="1"></i><i class="v0" data-d="Apr 10" data-c="0" data-o="8"></i><i class="v0" data-d="Apr 17" data-c="0" data-o="15"></i><i class="v0" data-d="Apr 24" data-c="0" data-o="22"></i><i class="v1" data-d="May 1" data-c="2" data-o="29">2</i><i class="v2 ms" data-d="May 8" data-c="5" data-o="36">5</i><i class="out"></i><span class="t6dl m">Sat</span><i class="v0" data-d="Apr 4" data-c="0" data-o="2"></i><i class="v0" data-d="Apr 11" data-c="0" data-o="9"></i><i class="v0" data-d="Apr 18" data-c="0" data-o="16"></i><i class="v0" data-d="Apr 25" data-c="0" data-o="23"></i><i class="v0" data-d="May 2" data-c="0" data-o="30"></i><i class="v0" data-d="May 9" data-c="0" data-o="37"></i><i class="out"></i><span class="t6dl m">Sun</span><i class="v0" data-d="Apr 5" data-c="0" data-o="3"></i><i class="v0" data-d="Apr 12" data-c="0" data-o="10"></i><i class="v0" data-d="Apr 19" data-c="0" data-o="17"></i><i class="v0" data-d="Apr 26" data-c="0" data-o="24"></i><i class="v0" data-d="May 3" data-c="0" data-o="31"></i><i class="v0" data-d="May 10" data-c="0" data-o="38"></i><i class="out"></i></div><div class="t6lg m"><span>Less</span><i class="v0"></i><i class="v1"></i><i class="v2"></i><i class="v3"></i><i class="v4"></i><span>More</span><span class="t6lm"><i class="ms"></i>Milestone</span></div></div><div class="t6st">
+<div><b class="m">124</b><span>Commits</span><p>One shared repository.</p></div>
+<div><b class="m">43</b><span>Days</span><p>From first draft to release.</p></div>
+<div><b class="m">14</b><span>Active days</span><p>Days with at least one commit.</p></div>
+<div><b class="m">25</b><span>Peak day</span><p>Apr 27, the busiest day.</p></div>
+</div>
+<div class="t6mr"><div class="t6mi" data-d="Apr 2"><span class="m">Apr 2</span><b class="m">First draft</b><p>Repo created.</p></div><div class="t6mi" data-d="Apr 3"><span class="m">Apr 3</span><b class="m">The question</b><p>How to make vibe coding easier?</p></div><div class="t6mi" data-d="Apr 13"><span class="m">Apr 13</span><b class="m">Weekly Report</b><p>First AI feature merged.</p></div><div class="t6mi" data-d="May 8"><span class="m">May 8</span><b class="m">v0.1.0</b><p>First tagged build.</p></div><div class="t6mi" data-d="May 14"><span class="m">May 14</span><b class="m">v0.2.0</b><p>Release build.</p></div><div class="t6mi" data-d="May 18"><span class="m">May 18</span><b class="m">Story</b><p>Published on 99P Labs.</p></div></div></div>
+</section>
+
+<section>
+ <div class="sh"><div><div class="n m">6.3 · Partners</div><h2>Built with<br><em>99P Labs.</em></h2></div><p class="sub">Spring 2026, Berkeley.</p></div>
+ <div class="t6pt">
+<div class="t6pa"><div class="t6lo"><img src="99p.png" alt=""></div><span class="m">Industry partner · 99P Labs</span><h3>Honda Research Institute</h3><p>Brought the original question:<br>how new engineers learn a codebase.</p></div>
+<div class="t6pa t6pq"><div class="t6mt"><img src="ph/ryan.jpg" alt="Ryan Lingo"><div><span class="m">Mentor</span><h3>Ryan Lingo</h3></div></div><blockquote data-t="How do we make|vibe coding easier?">How do we make<br>vibe coding easier?</blockquote><p class="m">Apr 3, 2026 · The pivot question</p></div>
+<div class="t6pa"><div class="t6lo"><svg viewBox="18 78 274 137" width="64" height="32"><path d="M18 78 L110 78 L110 188 L205 188 L205 215 L105 215 L105 128 Z" fill="#DD964A"/><path d="M205 78 L292 78 L205 138 Z" fill="#16191C"/></svg></div><span class="m">Club</span><h3>LIKELION at Berkeley</h3><p>Possibility to Reality.<br>Student builders at UC Berkeley.</p></div>
+</div>
+</section>
+
+<div class="t6end">
+ <a class="pc" href="../impact/index.html"><span class="t m">← Prev · 05 / Impact</span><h4>Fewer tokens, same answer.</h4></a>
+ <a class="pc nx" href="../index.html"><span class="t m">cd ~<i class="t6cr"></i> · <b>Back to overview</b></span><h4>Read the case from the top. <span class="t6ar">→</span></h4></a>
+ <div class="t6lk m"><a href="https://medium.com/99p-labs/beyond-the-terminal-building-viva-for-vibe-coders-c7285acc068e" target="_blank" rel="noopener">Read the story on 99P Labs ↗</a><a href="https://github.com/98sean/viva" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+</div>
+
+<footer>
+ <div><div class="fk m">Built at</div><div class="fn5">LIKELION at Berkeley</div><p style="margin-top:6px">Possibility to Reality.</p><p class="nw">Industry partner: Honda Research Institute · 99P Labs</p></div>
+ <div><div class="fk m">Organization</div><p class="fl5"><a href="https://www.instagram.com/likelion_berkeley?utm_source=ig_web_button_share_sheet&amp;avpt=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener">instagram.com/likelion_berkeley</a><a href="https://www.likelionatberkeley.com/" target="_blank" rel="noopener">likelionatberkeley.com</a></p></div>
+ <div><div class="fk m">Site by Gwan Ho Kong</div><p class="fl5"><a href="mailto:gwanhokong@gmail.com">gwanhokong@gmail.com</a><a href="https://www.linkedin.com/in/gwan-ho-kong" target="_blank" rel="noopener">linkedin.com/in/gwan-ho-kong</a></p></div>
+ <div class="fb m"><span>VIVA · Version control for vibe coders</span><span>Spring 2026</span></div>
+</footer>
+<script>(()=>{const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ease=k=>1-Math.pow(1-k,3);
+function tween(ms,f,done){if(RM){f(1);done&&done();return}const t0=performance.now();(function s(t){const k=Math.min(1,Math.max(0,(t-t0)/ms));f(k);if(k<1)requestAnimationFrame(s);else done&&done()})(t0)}
+function onView(el,fn,th=.35){if(!el)return;new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){o.disconnect();fn()}}),{threshold:th}).observe(el)}
+const wait=ms=>new Promise(r=>setTimeout(r,RM?0:ms));
+document.documentElement.classList.add(RM?'t6rm':'t6js');
+
+/* 1. hero git graph */
+const svg=$('.t6hv svg'),brs=$$('.t6br',svg),main=$('.t6main',svg),cgs=$$('.t6cg',svg),mss=$$('.t6ms',svg),hd=$$('.t6hd,.t6pu',svg);
+brs.forEach(p=>{const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=RM?0:L});
+const mx1=+main.getAttribute('x1'),mx2=+main.getAttribute('x2'),ML=mx2-mx1;
+main.style.strokeDasharray=ML;main.style.strokeDashoffset=RM?0:ML;
+async function graph(){
+ svg.classList.add('go');
+ brs.forEach((p,i)=>setTimeout(()=>tween(700,k=>p.style.strokeDashoffset=p.getTotalLength()*(1-ease(k))),RM?0:i*90));
+ await wait(900);svg.classList.add('mg');
+ tween(2400,k=>{const x=mx1+ML*k;main.style.strokeDashoffset=ML*(1-k);
+  cgs.forEach(g=>{if(+g.dataset.x<=x)g.classList.add('on')});mss.forEach(g=>{if(+g.dataset.x<=x+2)g.classList.add('on')})},
+  ()=>svg.classList.add('head'));
+}
+if(RM){cgs.concat(mss).forEach(g=>g.classList.add('on'));svg.classList.add('go','mg','head')}else onView($('.t6hv'),graph,.35);
+$$('.t6mb',svg).forEach(m=>{const i=m.dataset.i;
+ m.addEventListener('mouseenter',()=>{svg.classList.add('foc');m.classList.add('hot');brs[i].classList.add('hot')});
+ m.addEventListener('mouseleave',()=>{svg.classList.remove('foc');m.classList.remove('hot');brs[i].classList.remove('hot')})});
+
+/* 2. people cards */
+onView($('.t6pg'),()=>$$('.t6pc').forEach((c,i)=>setTimeout(()=>c.classList.add('in'),RM?0:i*80)),.25);
+
+/* 3. band typing */
+const ty=$('.t6ty'),bn=$('.t6bn');
+async function type(){const t=ty.dataset.t;for(let i=1;i<=t.length;i++){ty.textContent=t.slice(0,i);await wait(42)}await wait(220);bn.classList.add('out')}
+if(RM){ty.textContent=ty.dataset.t;bn.classList.add('out')}else onView(bn,type,.9);
+
+/* 4. heatmap */
+const cells=$$('.t6hm i[data-o]').sort((a,b)=>a.dataset.o-b.dataset.o),hp=$('.t6hp');
+const st=$$('.t6st b'),stv=st.map(b=>+b.textContent);
+function heat(){hp.classList.add('go');const n=43;
+ tween(1900,k=>{const d=k*n;cells.forEach(c=>{if(+c.dataset.o<=d)c.classList.add('on')});
+  st.forEach((b,i)=>b.textContent=Math.round(stv[i]*ease(k)))},()=>hp.classList.add('done'))}
+if(RM){cells.forEach(c=>c.classList.add('on'));hp.classList.add('go','done')}else{st.forEach(b=>b.textContent='0');onView(hp,heat,.35)}
+const tip=document.createElement('div');tip.className='t6tip m';hp.appendChild(tip);
+cells.forEach(c=>{c.addEventListener('mouseenter',()=>{const H=hp.getBoundingClientRect(),R=c.getBoundingClientRect(),n=+c.dataset.c;
+ tip.innerHTML=`<b>${c.dataset.d}</b> · ${n?n+' commit'+(n>1?'s':''):'no commits'}`;tip.style.left=(R.left-H.left+R.width/2)+'px';tip.style.top=(R.top-H.top-12)+'px';tip.classList.add('on')});
+ c.addEventListener('mouseleave',()=>tip.classList.remove('on'))});
+$$('.t6mi').forEach(m=>{const c=cells.find(x=>x.dataset.d===m.dataset.d);
+ m.addEventListener('mouseenter',()=>{m.classList.add('hot');c&&c.classList.add('hl')});
+ m.addEventListener('mouseleave',()=>{m.classList.remove('hot');c&&c.classList.remove('hl')})});
+
+/* 5. mentor question typing */
+const bq=$('.t6pq blockquote');
+async function q(){bq.style.height=bq.offsetHeight+'px';const L=bq.dataset.t.split('|');bq.innerHTML='<span></span><i class="t6cr"></i>';const s=bq.firstChild;
+ let out='';for(let li=0;li<L.length;li++){for(const ch of L[li]){out+=ch;s.innerHTML=out;await wait(48)}if(li<L.length-1){out+='<br>';await wait(160)}}
+ await wait(900);bq.querySelector('.t6cr').remove()}
+if(!RM){onView(bq,q,.8)}
+})();
+</script>
+<link rel="stylesheet" href="../viva.css"><link rel="stylesheet" href="../mobile.css"><script>window.VIVA_PAGE="team"</script><script src="../pro-docs.js"></script><script src="../viva.js"></script>
+</body></html>

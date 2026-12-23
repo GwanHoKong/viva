@@ -1,0 +1,456 @@
+<!doctype html><html><head><meta charset="utf-8"><title>VIVA — 02 Pivot</title><meta name="description" content="VIVA: a local-first desktop app that puts Git behind plain-language buttons. Built for Honda Research Institute / 99P Labs, LIKELION at Berkeley, Spring 2026."><link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:title" content="VIVA — 02 Pivot"><meta property="og:description" content="VIVA: a local-first desktop app that puts Git behind plain-language buttons. Built for Honda Research Institute / 99P Labs, LIKELION at Berkeley, Spring 2026."><meta property="og:url" content="https://vivafromlikelionatberkeley.ghkong-works.workers.dev/pivot/"><meta property="og:image" content="https://vivafromlikelionatberkeley.ghkong-works.workers.dev/thumb.png"><meta name="twitter:card" content="summary_large_image"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cr:#DCE0E3;--ink:#16191C;--mu:#565C63;--or:#DD964A;--or2:#B8722A;--ln:#939AA1}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--cr);color:var(--ink);font:16px/1.5 Geist,sans-serif;width:1440px;-webkit-font-smoothing:antialiased}
+.m{font-family:"JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.02em}
+.mono{font-family:"JetBrains Mono",monospace}
+.nav{position:absolute;left:16px;top:18px;width:calc(1440px - 16px - 20px - 190px - 12px)}
+.row{height:44px;display:flex;align-items:center;padding:0 16px 0 10px;background:var(--ink);border-radius:8px;font:12.5px "JetBrains Mono";color:#8B9096}
+.row .pr{color:var(--or);font-weight:500;margin:0 16px 0 8px}
+.lk{flex:1;display:flex;justify-content:space-between}.lk a{color:#C9CED3;text-decoration:none}.lk a:before{content:"./";color:#646A70}
+.lk a.on{color:#fff;box-shadow:inset 0 -2px 0 var(--or)}
+.car{width:8px;height:15px;background:var(--or);margin-left:16px}
+.tick{margin-top:6px;width:calc(1440px - 36px);height:22px;display:flex;align-items:center;background:#23272B;color:#AEB4BA;font-size:10.5px;border-radius:4px;white-space:nowrap;overflow:hidden}
+.tick .br{height:100%;display:flex;align-items:center;padding:0 10px;background:var(--or);color:var(--ink);margin-right:10px}
+.tog{position:absolute;right:20px;top:18px;height:44px;width:190px;display:flex;align-items:center;justify-content:center;gap:6px;background:var(--ink);border-radius:8px;font:12.5px "JetBrains Mono";color:#646A70}
+.tog .on{background:var(--or);color:var(--ink);padding:3px 6px;border-radius:3px}.tog .off{color:#C9CED3;padding:3px 6px}
+.wrap{padding:0 80px}
+header{padding:190px 80px 110px;display:grid;grid-template-columns:1.25fr 1fr;gap:60px;align-items:end;border-bottom:1px dashed var(--ln)}
+.crumb{font-size:13px;color:var(--mu)}.crumb b{color:var(--or2);font-weight:500}
+h1{font-family:"JetBrains Mono";font-weight:800;font-size:72px;line-height:1.04;letter-spacing:-.05em;margin-top:26px}
+.toc{list-style:none;border-top:1px solid var(--ink)}
+.toc li{display:flex;gap:18px;align-items:baseline;padding:15px 0;border-bottom:1px dashed var(--ln);font-size:17px;color:var(--mu)}
+.toc li i{font-style:normal;font-family:"JetBrains Mono";font-size:12px;color:var(--ln);width:24px}
+.toc li:last-child{color:var(--ink);font-weight:600;border-bottom:1px solid var(--ink)}
+section{padding:110px 80px 0}
+.sh{display:grid;grid-template-columns:1.25fr 1fr;gap:60px;align-items:end;margin-bottom:46px}
+.sh .n{font-size:12.5px;color:var(--or2)}
+h2{font-family:"JetBrains Mono";font-weight:800;font-size:44px;line-height:1.1;letter-spacing:-.045em;margin-top:14px}
+h2 em{font-style:normal;color:var(--or2)}
+.sub{font-size:17px;color:var(--mu);text-align:right}
+.log{border:1px dashed var(--ln);padding:22px 26px;font:13px/2.7 "JetBrains Mono";text-transform:uppercase}
+.log .l{display:flex}.log .h{color:var(--or2);width:96px}.log .d{flex:1;overflow:hidden;white-space:nowrap;color:#9EA5AC;margin:0 10px}.log .d:after{content:"................................................................................................................................................"}
+.log .l.end{background:var(--ink);color:#fff;margin:8px -10px 0;padding:0 10px}.log .l.end .h{color:var(--or)}.log .l.end .d{color:#5A6168}
+.band{margin-top:110px;background:var(--ink);color:#E6E9EC;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 80px;font-size:13px;position:relative;overflow:hidden}
+.band:before{content:"n() } } function isGitError(error: unknown): error is GitError { return typeof error === 'object' && error !== null && 'code' in error && 'message' in error } function defaultBranchProtectedError(): GitError { return { code: 'DEFAULT_BRANCH_PROTECTED', message: 'Default branch upload requires danger-mode confirmation.' } } function invalidBranchNameError(message: string): GitError { return { code:";position:absolute;inset:0;font:10px/12.6px "JetBrains Mono";color:#2A2F34;word-break:break-all;overflow:hidden;z-index:0}
+.band span{position:relative;z-index:1}.band b{color:var(--or);font-weight:500}
+.kn{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.k{background:#E7EAEC;border:1px solid #C6CCD1;padding:26px 26px 30px;min-height:250px;display:flex;flex-direction:column}
+.k .t{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mu)}
+.k h3{font-family:"JetBrains Mono";font-weight:500;font-size:26px;letter-spacing:-.03em;margin-top:52px}
+.k p{font-size:16px;color:var(--mu);margin-top:10px}
+.k .tag{margin-top:auto;padding-top:22px;font-size:11.5px}
+.k.gap{background:var(--ink);border-color:var(--ink);color:#E6E9EC}.k.gap p{color:#A7AEB5}.k.gap .t{color:#8B9096}
+.cov{color:var(--or2)}.k.gap .cov{color:var(--or)}
+.ph{display:grid;grid-template-columns:1fr 1.35fr;gap:40px;align-items:stretch}
+.tr{border-top:1px solid var(--ink);padding:22px 0 26px}
+.tr+.tr{border-top:1px dashed var(--ln)}
+.tr .t{font-size:12.5px;color:var(--or2)}
+.tr h3{font-family:"JetBrains Mono";font-weight:500;font-size:24px;letter-spacing:-.03em;margin-top:10px}
+.tr p{font-size:16px;color:var(--mu);margin-top:8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}.chips span{font:11.5px "JetBrains Mono";border:1px solid #B9C0C6;padding:4px 8px;border-radius:4px;color:var(--ink)}
+.shot{background:var(--ink);border-radius:10px;padding:14px;position:relative}
+.shot .bar{display:flex;gap:6px;margin:2px 0 12px 4px}.shot .bar i{width:9px;height:9px;border-radius:50%;background:#3A4046}
+.shot img{width:100%;display:block;border-radius:4px}
+.shot .cap{display:flex;justify-content:space-between;color:#8B9096;font-size:11.5px;margin-top:12px}
+.pn{margin:130px 80px 0;display:grid;grid-template-columns:1fr 2fr;gap:14px;padding-bottom:90px}
+.pc{border:1px dashed var(--ln);padding:26px 28px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:var(--ink)}
+.pc .t{font-size:12.5px;color:var(--mu)}
+.pc h4{font-family:"JetBrains Mono";font-weight:500;font-size:26px;letter-spacing:-.03em}
+.pc.nx{background:var(--ink);color:#fff;border:0}.pc.nx .t{color:#8B9096}.pc.nx .t b{color:var(--or);font-weight:500}
+.pc .ar{font-family:"JetBrains Mono";font-size:26px}
+
+.hero{padding:180px 80px 0}
+.hero .top{display:block}
+.hero .toc li{font-size:15.5px;padding:12px 0}
+.hv{margin:64px 0 0;position:relative;background:var(--ink);border-radius:12px;overflow:hidden}
+.hv img{display:block;width:100%}
+.hv .cap{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;padding:14px 20px;font-size:11.5px;color:#C9CED3;background:linear-gradient(transparent,rgba(22,25,28,.9))}
+.hv .tagl{position:absolute;left:20px;top:18px;font-size:11.5px;color:var(--or)}
+.hops{display:grid;grid-template-columns:repeat(4,1fr) 40px 1.1fr;gap:12px;align-items:stretch}
+.hop{border:1px solid #C6CCD1;background:#E7EAEC;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.hop .lb{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mu)}
+.hop .lb b{color:var(--or2);font-weight:500}
+.ill{height:150px;border-radius:6px;background:var(--ink);padding:12px;font:10.5px/1.55 "JetBrains Mono";color:#8B9096;overflow:hidden;position:relative}
+.ill .kw{color:#C9CED3}.ill .o{color:var(--or)}
+.ill.sl{background:#fff;color:#565C63;font-family:Geist}
+.ill.sl .msg{display:flex;gap:8px;margin-bottom:9px}.ill.sl .av{width:22px;height:22px;border-radius:5px;flex:none}
+.ill.sl .msg div{font-size:11px;line-height:1.35}.ill.sl b{color:#16191C;font-weight:600;font-size:11px}
+.ill.dc{background:#F4F5F6;color:#9EA5AC}
+.ill.dc .ln{height:7px;background:#D5DADE;border-radius:3px;margin:8px 0}
+.ill.dc .st{position:absolute;right:10px;top:10px;font:9.5px "JetBrains Mono";color:#fff;background:#B05A4A;padding:2px 6px;border-radius:3px}
+.ill.pp{background:#E2E6E9;display:flex;align-items:flex-end;justify-content:center}
+.hop .ti{font:500 15px "JetBrains Mono";letter-spacing:-.02em}
+.arrow{display:flex;align-items:center;justify-content:center;font:22px "JetBrains Mono";color:var(--or2)}
+.hop.goal{background:var(--ink);border-color:var(--ink);color:#fff}.hop.goal .lb{color:#8B9096}.hop.goal .lb b{color:var(--or)}
+.ice{display:grid;grid-template-columns:1fr 320px;gap:40px;align-items:center}
+.ice svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-direction:column;gap:22px}
+.legend>div{border-top:1px solid var(--ink);padding-top:12px}
+.legend>div:not(:first-child){border-top:1px dashed var(--ln)}
+.legend .t{font-size:11.5px;color:var(--or2)}.legend h3{font:500 20px "JetBrains Mono";letter-spacing:-.02em;margin-top:6px}.legend p{font-size:15px;color:var(--mu);margin-top:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mc{background:var(--ink);border-radius:12px;padding:20px;color:#E6E9EC;display:flex;flex-direction:column}
+.mc .hd{display:flex;justify-content:space-between;align-items:baseline}
+.mc .hd .t{font-size:11.5px;color:var(--or)}
+.mc h3{font:500 24px "JetBrains Mono";letter-spacing:-.03em;margin-top:8px}
+.mc p{font-size:15px;color:#A7AEB5;margin-top:6px}
+.mc .med{margin-top:18px;border-radius:6px;overflow:hidden;background:#0F1113;flex:1;display:flex;align-items:center}
+.mc .med img{width:100%;display:block}
+#tm{position:relative;width:100%;height:330px}
+#tm div{position:absolute;border:1px solid #16191C;overflow:hidden;font:9.5px/1.2 "JetBrains Mono";padding:3px 4px;color:#16191C}
+.lg{display:flex;gap:16px;margin-top:12px;font-size:11px;color:#A7AEB5}.lg i{display:inline-block;width:9px;height:9px;margin-right:6px;vertical-align:-1px}
+
+.desk{display:grid;grid-template-columns:1fr 360px;gap:28px;background:linear-gradient(160deg,#2A3036,#16191C);border-radius:14px;padding:34px;position:relative;overflow:hidden}
+.stage{position:relative;height:520px}
+.win{position:absolute;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 24px 50px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.25)}
+.tb{height:28px;display:flex;align-items:center;gap:6px;padding:0 10px;background:#ECEEF0;border-bottom:1px solid #D5DADE;font:11.5px Geist;color:#565C63}
+.tb i{width:10px;height:10px;border-radius:50%;background:#FF5F57}.tb i:nth-child(2){background:#FEBC2E}.tb i:nth-child(3){background:#28C840}
+.tb span{flex:1;text-align:center;margin-right:40px}
+.tb.dark{background:#23272B;border-color:#111;color:#9EA5AC}
+.w1{left:0;top:0;width:430px;background:#1E1F22}
+.ed{display:flex;font:12px/1.7 "JetBrains Mono";padding:12px 0}.gut{color:#5A6168;text-align:right;padding:0 14px;border-right:1px solid #2A2F34}.src{padding:0 16px;color:#C9CED3;white-space:nowrap}
+.kw{color:#CF8E6D}.fn{color:#56A8F5}.cn{color:#C77DBB}.cm{color:#7A7E85;font-style:italic}.nu{color:#2AACB8}
+.w2{left:250px;top:120px;width:450px;z-index:2}
+.sl{display:flex;height:200px}.side{width:120px;background:#3F0E40;color:#CFC3CF;font:12px Geist;padding:10px;display:flex;flex-direction:column;gap:6px}.side b{color:#fff}.side .on{background:#1164A3;color:#fff;border-radius:4px;padding:1px 6px;margin:0 -6px}
+.chan{flex:1;padding:12px;font:12.5px/1.4 Geist;color:#1D1C1D}.chan .msg{display:flex;gap:9px;margin-bottom:11px}.chan em{color:#8B9096;font-style:normal;font-size:11px}
+.av{width:28px;height:28px;border-radius:6px;flex:none;color:#fff;font:600 10px Geist;display:flex;align-items:center;justify-content:center}.a1{background:#B8722A}.a2{background:#3D7A6A}.a3{background:#5A5FA8}
+.w3{left:40px;top:250px;width:360px;z-index:3}
+.wk{padding:12px 18px 18px;background:#fff}.warn{background:#FFF4E5;color:#9A5B13;border:1px solid #F3D19C;font:11.5px Geist;padding:6px 10px;border-radius:4px}.wk h5{font:600 16px Geist;margin:12px 0 8px}.wk .ln{height:7px;background:#E3E7EA;border-radius:3px;margin:8px 0}.wk .fig{height:46px;background:#F1F3F5;border:1px dashed #C6CCD1;margin:10px 0}
+.w4{left:430px;top:330px;width:320px;z-index:4}
+.dm{display:flex;gap:12px;padding:16px;font:12.5px/1.45 Geist;color:#1D1C1D}.pav{width:40px;height:40px;border-radius:50%;background:#8B9096;color:#fff;display:flex;align-items:center;justify-content:center;font:600 15px Geist;flex:none}
+.busy{color:#C0392B;font-size:11.5px}.bub{background:#EEF1F4;border-radius:10px;padding:8px 10px;margin:8px 0 4px}.dm em{color:#8B9096;font-size:11px;font-style:normal}
+.badge{position:absolute;width:26px;height:26px;border-radius:50%;background:#DD964A;color:#16191C;font:600 13px "JetBrains Mono";display:flex;align-items:center;justify-content:center;z-index:6;box-shadow:0 0 0 4px rgba(221,150,74,.25)}
+.b1{left:-8px;top:-8px}.b2{left:688px;top:110px}.b3{left:28px;top:240px}.b4{left:738px;top:320px}
+.path{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+.goal{display:flex;flex-direction:column;gap:16px;justify-content:center}
+.gw{position:relative;box-shadow:0 0 0 1px #DD964A,0 30px 60px rgba(0,0,0,.5),0 0 60px rgba(221,150,74,.18)}.gw img{display:block;width:100%}
+.gcap{display:flex;gap:12px;align-items:flex-start;color:#E6E9EC}.gcap .badge{position:static;flex:none}.gcap b{font-size:12px;color:#DD964A;font-weight:500}.gcap p{font-size:15px;color:#C9CED3;margin-top:2px}
+.dcap{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mu);margin-top:12px}
+.ice2{position:relative;border-radius:14px;overflow:hidden;background:#0B1C2A}.ice2 img{display:block;width:100%}
+.ice2 .wl{position:absolute;left:24px;top:calc(19% - 26px);font-size:11.5px;color:#DD964A}
+.ice2:after{content:"";position:absolute;left:0;right:0;top:19%;border-top:1.5px dashed rgba(221,150,74,.8)}
+.lab{position:absolute;width:250px;color:#E6E9EC}.lab span{font-size:11.5px;color:#DD964A}.lab b{display:block;font:500 20px "JetBrains Mono";letter-spacing:-.02em;margin-top:6px}.lab p{font-size:14.5px;color:#B9C3CC;margin-top:4px}
+.lab:before{content:"";position:absolute;top:8px;width:90px;border-top:1px solid rgba(230,233,236,.5)}
+.l1{right:40px;top:4%}.l1 b{color:#16191C}.l1 p{color:#33393F}.l1:before{left:-100px;border-color:rgba(22,25,28,.5)}
+.l2{left:40px;top:34%}.l2:before{right:-100px}
+.l3{right:40px;top:62%}.l3:before{left:-100px}
+.fan{position:relative;height:490px;margin-top:20px;background:radial-gradient(circle at 50% 60%,#2A3036,#0F1113 70%);border-radius:8px;overflow:hidden}
+.fan figure{position:absolute;width:190px;margin:0}
+.fan img{width:100%;display:block;border-radius:8px;box-shadow:0 20px 40px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)}
+.fan figcaption{position:absolute;top:-22px;left:0;font-size:11px;color:#DD964A}
+.f0{left:34px;transform:rotate(-5deg);top:64px}.f1{left:calc(50% - 95px);top:40px;z-index:2}.f2{right:34px;transform:rotate(5deg);top:64px}.fan figcaption{top:-24px}
+.dash{margin-top:20px;border-radius:8px;overflow:hidden;background:#1E2125;box-shadow:0 0 0 1px #2A2F34}
+.dg{display:grid;grid-template-columns:1fr 170px;gap:14px;padding:14px}
+#tm{height:392px}#tm div{border:0!important;border-radius:3px}
+.rk{font-size:12px;color:#C9CED3}.rh{font-size:10.5px;color:#8B9096;margin-bottom:10px}
+.ri{display:grid;grid-template-columns:1fr 26px;align-items:center;row-gap:4px;margin-bottom:10px;font:11.5px "JetBrains Mono"}.ri i{grid-column:1/3;height:4px;background:#E0483E;border-radius:2px;display:block}.ri em{font-style:normal;text-align:right;color:#8B9096}.ri span{grid-row:1}
+.kp{display:grid;grid-template-columns:1fr;gap:10px;margin-top:16px;border-top:1px dashed #3A4046;padding-top:12px}.kp b{font:500 26px "JetBrains Mono";color:#fff;display:block}.kp span{font-size:10px;color:#8B9096}
+.dash .lg{padding:4px 14px 14px;margin:0;gap:14px;font-size:10.5px;flex-wrap:wrap}.dash .lg span{white-space:nowrap}
+.hv2{margin-top:56px;position:relative;border-radius:14px;overflow:hidden;background:#B9C1C8}.hv2 img{display:block;width:100%}
+.hv2 .tagl{position:absolute;left:22px;top:20px;font-size:11.5px;color:#16191C;background:rgba(220,224,227,.85);padding:5px 9px;border-radius:4px}
+.hv2 .cap{position:absolute;left:22px;right:22px;top:22px;left:auto;display:flex;justify-content:space-between;font-size:11.5px;color:#33393F}
+.ice2 .wl{top:calc(15.5% - 24px)!important}.ice2:after{top:15.5%!important}
+.l1{right:40px;top:3%!important}.l1 b{color:#fff!important}.l1 p{color:#C9D2DA!important}.l1:before{border-color:rgba(230,233,236,.5)!important}
+.l2{top:38%!important}.l3{top:66%!important}
+h1 em.o{font-style:normal;color:var(--or2)}
+.gh{margin-top:56px;background:var(--ink);border-radius:14px;padding:26px 34px 22px;color:#E6E9EC}
+.gt{font-size:15px;color:#C9CED3;display:flex;align-items:center;gap:10px;padding-bottom:18px;border-bottom:1px dashed #33393F;text-transform:none}
+.gt .p{color:var(--or)}.gt b{color:#fff;font-weight:700}.gt .cur{width:9px;height:17px;background:var(--or)}.gt .r{margin-left:auto;color:#6B7279;font-size:12.5px}
+.graph{display:block;width:100%;margin-top:14px}
+.gcap{display:flex;justify-content:space-between;font-size:11px;color:#6B7279;margin-top:8px}
+.prc{background:#E7EAEC;border:1px solid #C6CCD1;border-radius:12px;overflow:hidden}
+.prh{display:flex;gap:18px;align-items:center;padding:22px 26px;border-bottom:1px solid #C6CCD1;background:#EEF0F2}
+.st{display:flex;align-items:center;gap:8px;background:#E0483E;color:#fff;font:700 13px "JetBrains Mono";padding:7px 14px;border-radius:20px}.st i{width:8px;height:8px;border-radius:50%;background:#fff}
+.prh b{font:700 20px "JetBrains Mono";letter-spacing:-.02em}.prh p{font-size:12px;color:var(--mu);margin-top:3px}
+.ck{display:grid;grid-template-columns:40px 280px 1fr;align-items:center;gap:18px;padding:20px 26px;border-bottom:1px dashed #C6CCD1;transition:background .3s}
+.ck .x{width:28px;height:28px;border-radius:50%;background:rgba(224,72,62,.12);color:#E0483E;display:flex;align-items:center;justify-content:center;font-weight:700}
+.ct b{display:block;font:800 22px "JetBrains Mono";letter-spacing:-.03em}.ct span{font-size:11.5px;color:var(--mu)}
+.ck p{font-size:17px;color:var(--ink)}
+.ck em{grid-column:3;font-style:normal;font-size:12px;color:var(--or2);margin-top:-10px}
+.ck.open{background:#fff;box-shadow:inset 3px 0 0 #E0483E}
+.prf{display:flex;justify-content:space-between;padding:16px 26px;font-size:11.5px;color:#E0483E;background:#EEF0F2}.prf .hint2{color:var(--mu)}
+.tlq{display:grid;grid-template-columns:420px 1fr;gap:28px}
+.tl{border:1px dashed var(--ln);border-radius:12px;padding:28px 26px;display:flex;flex-direction:column;gap:30px;position:relative}
+.tl:before{content:"";position:absolute;left:111px;top:40px;bottom:40px;border-left:2px solid #B9C0C6}
+.ev{display:grid;grid-template-columns:62px 24px 1fr;gap:12px;align-items:start;position:relative}
+.ev .d{font-size:13px;color:var(--mu);padding-top:2px}
+.ev i{width:14px;height:14px;border-radius:50%;background:var(--cr);border:2px solid #8B9096;margin:4px 0 0 0;position:relative;z-index:1}
+.ev .t{font-size:11.5px;color:var(--or2)}.ev .t b{font-weight:500}
+.ev p{font-size:16px;margin-top:3px}
+.ev.c i{border-color:var(--or)}
+.ev.on i{background:var(--or);border-color:var(--or);box-shadow:0 0 0 5px rgba(221,150,74,.25)}
+.ev.on p{font-weight:600}
+.qt{background:var(--ink);border-radius:12px;padding:44px 48px;color:#E6E9EC;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.qt:before{content:"“";position:absolute;right:30px;top:-40px;font:800 260px/1 "JetBrains Mono";color:#22272B}
+.qn{font-size:12px;color:var(--or);position:relative}
+.qt blockquote{font:800 52px/1.1 "JetBrains Mono";letter-spacing:-.045em;margin-top:22px;position:relative}
+.qt blockquote em{font-style:normal;color:var(--or)}
+.qt p{font-size:17px;color:#A7AEB5;margin-top:24px;position:relative;line-height:1.6}
+.df{background:var(--ink);border-radius:12px;overflow:hidden;font-family:"JetBrains Mono"}
+.dfh{display:flex;justify-content:space-between;padding:16px 26px;font-size:12px;color:#8B9096;border-bottom:1px solid #2A2F34;text-transform:none}.dfh .ad{color:#C9CED3}
+.dr{display:grid;grid-template-columns:150px 1fr 1fr;border-bottom:1px solid #22272B}
+.dr .dk{padding:20px 26px;font-size:12px;color:#8B9096}
+.dr .mi,.dr .pl{padding:18px 24px;font-size:17px;letter-spacing:-.01em;position:relative}
+.mi{background:rgba(224,72,62,.12);color:#F0A49E;text-decoration:line-through;text-decoration-color:rgba(224,72,62,.6)}
+.mi:before{content:"−";position:absolute;left:8px;color:#E0483E}
+.pl{background:rgba(47,163,107,.14);color:#9FE0BC;font-weight:700}
+.pl:before{content:"+";position:absolute;left:8px;color:#2FA36B}
+.ps{display:grid;grid-template-columns:1fr 50px 1fr;align-items:center;padding:26px;gap:10px;background:#1E2226}
+.ps span.m{font-size:11.5px;color:#8B9096}.ps p{font:500 20px Geist;color:#C9CED3;margin-top:6px}.ps .af p{color:#fff;font-weight:600}.ps .af span{color:var(--or)}
+.ps .ar{font-size:22px;color:var(--or);text-align:center}
+.pn{grid-template-columns:1fr 1fr!important}
+.pc h4{font-size:24px}
+html{overflow-x:clip}body{zoom:var(--z,1)}
+.fu{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}.fu.in{opacity:1;transform:none}
+/* hero graph */
+.graph .dw{stroke-dasharray:1400;stroke-dashoffset:1400;animation:dr 1.6s cubic-bezier(.4,0,.2,1) forwards .3s}.graph .d2{animation-delay:1.3s}
+@keyframes dr{to{stroke-dashoffset:0}}
+.graph circle{opacity:0;animation:pp .4s ease forwards}
+.graph g:nth-of-type(1) circle{animation-delay:.6s}.graph g:nth-of-type(2) circle:nth-child(1){animation-delay:1.9s}.graph g:nth-of-type(2) circle:nth-child(2){animation-delay:2.1s}.graph g:nth-of-type(2) circle:nth-child(3){animation-delay:2.3s}.graph g:nth-of-type(2) circle:nth-child(4){animation-delay:2.5s}
+.graph .head{animation:pp .4s ease forwards 2.8s,hb 2s ease-in-out infinite 3.2s;transform-origin:1200px 230px}
+@keyframes pp{to{opacity:1}}@keyframes hb{50%{r:14}}
+.graph .lbl{opacity:0;animation:pp .8s ease forwards 2s}
+/* 2.1 */
+.sh.one{grid-template-columns:auto 1fr}.sh.one h2{white-space:nowrap}
+.prh{position:relative}
+.st.run{background:#C9A227}.st.run i{animation:bl 1s infinite}
+@keyframes bl{50%{opacity:.25}}
+.mb{margin-left:auto;font-size:12px;color:#E0483E;opacity:0;transition:opacity .5s}.mb.on{opacity:1}
+.st{transition:background .4s}
+.cg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:18px}
+.cc{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 0 #C6CCD1;transition:transform .4s cubic-bezier(.2,.8,.2,1.2),box-shadow .4s;cursor:default}
+.cc:hover{transform:translateY(-6px);box-shadow:0 22px 40px rgba(22,25,28,.18),0 0 0 2px #E0483E}
+.im{position:relative;aspect-ratio:4/3;overflow:hidden;background:#16191C}
+.im img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.75);transition:transform 1.2s cubic-bezier(.2,.8,.2,1),filter .6s}
+.cc:hover .im img{transform:scale(1.08);filter:saturate(1)}
+.im:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(22,25,28,.65));pointer-events:none}
+.im .tg{position:absolute;left:14px;bottom:12px;font-size:11px;color:#E6E9EC;z-index:1}
+.ck2{position:absolute;left:14px;top:14px;width:34px;height:34px;border-radius:50%;background:rgba(22,25,28,.7);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;z-index:1;transition:background .3s,transform .3s}
+.ck2 i{width:16px;height:16px;border-radius:50%;border:2px solid #C9A227;border-right-color:transparent;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.ck2.fail{background:#E0483E;transform:scale(1.1)}.ck2.fail i{border:0;animation:none;width:auto;height:auto}.ck2.fail i:before{content:"✕";color:#fff;font:700 15px/1 "JetBrains Mono"}
+.cc.fl .ck2.fail{animation:shk .5s}
+@keyframes shk{20%,60%{transform:translateX(-3px) scale(1.1)}40%,80%{transform:translateX(3px) scale(1.1)}}
+.cb{padding:18px 18px 20px}
+.cb b{display:block;font:800 23px "JetBrains Mono";letter-spacing:-.035em}
+.cb>p{font-size:15.5px;color:var(--mu);margin-top:6px}
+.more{max-height:0;overflow:hidden;transition:max-height .5s ease,margin .5s;margin-top:0}
+.more p{font-size:14.5px;color:var(--ink);border-top:1px dashed #C6CCD1;padding-top:10px}
+.more em{display:block;font-style:normal;font-size:11.5px;color:#E0483E;margin-top:8px}
+.cc:hover .more{max-height:140px;margin-top:10px}
+/* 2.2 */
+.tl2{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding-top:34px}
+.rail{position:absolute;left:0;right:0;top:41px;height:2px;background:#B9C0C6}.rail i{display:block;height:100%;width:0;background:var(--or);transition:width 1.6s cubic-bezier(.4,0,.2,1)}
+.e2{position:relative;background:#E7EAEC;border:1px solid #C6CCD1;border-radius:12px;padding:34px 24px 24px;margin-top:22px;transition:transform .35s cubic-bezier(.2,.8,.2,1.3),box-shadow .35s,background .35s}
+.e2 .dot{position:absolute;left:24px;top:-31px;width:16px;height:16px;border-radius:50%;background:var(--cr);border:2px solid #8B9096;transition:all .4s}
+.e2 .dd{display:block;font:800 40px/1 "JetBrains Mono";letter-spacing:-.04em;text-transform:none;color:var(--ink)}
+.e2 .tt{display:block;font-size:11.5px;color:var(--or2);margin-top:14px}.e2 .tt b{font-weight:500}
+.e2 p{font-size:17px;margin-top:6px}
+.e2:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(22,25,28,.14);background:#fff}
+.e2.c .dot{border-color:var(--or)}
+.e2.on{background:var(--ink);border-color:var(--ink);color:#fff}.e2.on .dd{color:var(--or)}.e2.on .tt{color:#8B9096}.e2.on p{font-weight:600}
+.e2.on .dot{background:var(--or);border-color:var(--or);box-shadow:0 0 0 6px rgba(221,150,74,.25);animation:pl 2s infinite}
+@keyframes pl{50%{box-shadow:0 0 0 12px rgba(221,150,74,.08)}}
+.e2.on:after{content:"";position:absolute;left:50%;bottom:-24px;height:24px;border-left:2px dashed var(--or)}
+.e2.on:hover{background:#1E2226}
+.qt2{margin-top:24px;background:var(--ink);border-radius:14px;padding:50px 56px;color:#E6E9EC;display:grid;grid-template-columns:1fr 280px;gap:40px;align-items:center;overflow:hidden;position:relative}
+.qn{font-size:12px;color:var(--or)}
+.qt2 blockquote{font:800 56px/1.12 "JetBrains Mono";letter-spacing:-.045em;margin-top:22px;padding-left:.6em}
+.hq{display:inline-block;width:.6em;margin-left:-.6em;color:var(--or)}.cq{color:var(--or)}
+.qt2 blockquote .o{color:var(--or)}
+.qt2 blockquote span.w{opacity:0;transition:opacity .4s}.qt2 blockquote span.w.on{opacity:1}
+.qx>p{font-size:17px;color:#A7AEB5;margin-top:26px;line-height:1.6;padding-left:calc(56px*.6)}
+.lgo{display:flex;flex-direction:column;align-items:center;gap:16px;border-left:1px dashed #33393F;padding-left:30px}
+.lgo svg{width:210px;transition:transform .6s cubic-bezier(.2,.8,.2,1.3)}.lgo:hover svg{transform:rotate(-6deg) scale(1.05)}
+.lgo span{font-size:11.5px;color:#8B9096}
+/* 2.3 */
+.dfh .pr2{color:var(--or);font-weight:500}
+.dfh .g{font-style:normal;color:#2FA36B}.dfh .r{font-style:normal;color:#E0483E}
+.dr{grid-template-columns:150px 1fr 1fr!important}
+.hd2 span{padding:12px 24px;font-size:11px;color:#6B7279}.hd2 span:nth-child(2){color:#E07A72}.hd2 span:nth-child(3){color:#5CC48E}
+.mi,.pl{min-height:62px;transition:background .5s,color .5s}
+.mi{background:transparent!important;color:#E6E9EC!important;text-decoration:none!important}
+.mi:before,.pl:before{opacity:0;transition:opacity .3s}
+.mi .tx,.pl .tx{position:relative}
+.mi .tx:after{content:"";position:absolute;left:0;top:52%;height:2px;width:0;background:#E0483E;transition:width .5s ease}
+.mi.del{background:rgba(224,72,62,.16)!important;color:#F0A49E!important}.mi.del:before{opacity:1}.mi.del .tx:after{width:100%}
+.pl{background:transparent!important;color:#9FE0BC}
+.pl.add{background:rgba(47,163,107,.16)!important}.pl.add:before{opacity:1}
+.typing:after{content:"";display:inline-block;width:9px;height:18px;background:var(--or);vertical-align:-3px;margin-left:2px;animation:bl .7s steps(1) infinite}
+.ps2{background:#1E2226}.ps2 .dk{padding-top:26px}
+.pb,.pa{padding:22px 24px}.pb span,.pa span{font-size:11px;color:#8B9096}.pa span{color:var(--or)}
+.pb p{font:500 19px Geist;color:#A7AEB5;margin-top:6px}.pa p{font:600 19px Geist;color:#fff;margin-top:6px}
+.ps2 .pb,.ps2 .pa{opacity:0;transform:translateY(10px);transition:all .6s}.ps2.on .pb,.ps2.on .pa{opacity:1;transform:none}.ps2.on .pa{transition-delay:.4s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fu{opacity:1;transform:none}}
+/* hero sync */
+.graph .dw{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1.6s linear forwards .3s}.graph .dw.v{animation:dr 1.8s linear forwards 1.9s}
+.graph .fd{opacity:0;animation:pp .8s ease forwards 1.9s}
+.graph circle{opacity:0;transform-box:fill-box;transform-origin:center;animation:pop .45s cubic-bezier(.2,.8,.2,1.6) forwards}
+@keyframes pop{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+.graph .head{animation:pop .45s cubic-bezier(.2,.8,.2,1.6) forwards,hb 2s ease-in-out infinite 4.2s}
+.graph .lbl{opacity:1;animation:none}
+.graph .lbl text{opacity:0;animation:tx .5s ease forwards}
+@keyframes tx{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.graph .lbl text{transform-box:fill-box}
+/* 2.1 accordion */
+.prc{background:transparent;border:0;border-radius:0;overflow:visible}
+.prh{background:var(--ink);border:0;border-radius:12px 12px 0 0;color:#fff}.prh p{color:#8B9096}
+.acc{display:flex;gap:6px;height:470px;background:var(--ink);padding:6px;border-radius:0 0 12px 12px}
+.pan{position:relative;flex:1;overflow:hidden;border-radius:8px;transition:flex 0.7s cubic-bezier(.2,.8,.2,1);cursor:default;min-width:0}
+.acc:hover .pan{flex:.8}.acc .pan:hover{flex:2.3}
+.pan img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.6) brightness(.8);transition:transform 1.2s cubic-bezier(.2,.8,.2,1),filter .6s}
+.pan:hover img{transform:scale(1.06);filter:saturate(1) brightness(.9)}
+.pan:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,25,28,.15) 0%,rgba(22,25,28,.1) 35%,rgba(22,25,28,.92) 78%);pointer-events:none}
+.pan .no{position:absolute;right:16px;top:16px;font-size:12px;color:rgba(255,255,255,.7);z-index:2}
+.pan .ck2{z-index:2}
+.pt{position:absolute;left:0;right:0;bottom:0;padding:22px 22px 24px;z-index:2;color:#fff}
+.pt .tg{position:static;display:block;font-size:11px;color:#DD964A}
+.pt b{display:block;font:800 26px "JetBrains Mono";letter-spacing:-.035em;margin-top:6px;white-space:nowrap}
+.pt .sh1{font-size:15px;color:#C9CED3;margin-top:4px;white-space:nowrap}
+.pt .more{max-height:0;overflow:hidden;opacity:0;transition:max-height .6s ease,opacity .4s,margin .5s;margin-top:0}
+.pan:hover .more{max-height:160px;opacity:1;margin-top:14px;transition-delay:.15s}
+.pt .more p{font-size:16px;color:#fff;white-space:nowrap;border:0;padding:0;line-height:1.55}
+.pt .more p:first-child{border-top:1px dashed rgba(255,255,255,.25);padding-top:12px}
+.pt .more em{display:block;font-style:normal;font-size:11.5px;color:#FF8C82;margin-top:10px}
+.pan:hover{box-shadow:inset 0 0 0 2px #E0483E}
+.mb{color:#FF8C82}
+/* 2.2 */
+.e2 p{white-space:nowrap}
+/* 2.3 */
+.df{background:#0F1215;border-radius:14px;box-shadow:0 30px 60px rgba(22,25,28,.25),0 0 0 1px #22272B;overflow:hidden}
+.dwb{display:flex;align-items:center;gap:8px;height:46px;padding:0 18px;background:#1A1E22;border-bottom:1px solid #262B30}
+.dwb>i{width:11px;height:11px;border-radius:50%;background:#FF5F57}.dwb>i:nth-child(2){background:#FEBC2E}.dwb>i:nth-child(3){background:#28C840}
+.dwb .fn{margin-left:14px;font-size:12px;color:#C9CED3;text-transform:none}
+.pill{font-size:11.5px;padding:4px 10px;border-radius:20px;text-transform:none}.pill.r{margin-left:auto;background:rgba(224,72,62,.15);color:#F0A49E}.pill.g{background:rgba(47,163,107,.18);color:#7FD6A6}
+.dcmd{padding:14px 22px;font-size:13px;color:#8B9096;text-transform:none;border-bottom:1px solid #1E2226}.dcmd b{color:var(--or);font-weight:500}
+.dbody{padding:10px 0}
+.dbody .dr{display:grid;grid-template-columns:48px 1fr 48px 1fr!important;border:0;transition:background .3s}
+.dbody .dr:hover{background:rgba(255,255,255,.03)}
+.gn{font:12px/56px "JetBrains Mono";color:#4A5057;text-align:right;padding-right:12px;user-select:none}
+.dbody .dr .gn:nth-of-type(2){border-left:1px solid #22272B}
+.dbody .mi,.dbody .pl{min-height:56px;display:flex;align-items:center;gap:8px;padding:0 20px 0 12px;font:500 17px "JetBrains Mono";letter-spacing:-.01em;border-radius:0}
+.dbody .mi:before,.dbody .pl:before{content:none}
+.sg{width:12px;opacity:0;transition:opacity .3s}.mi .sg{color:#E0483E}.pl .sg{color:#2FA36B}
+.ky{color:#6B7279;font-weight:400}
+.dbody .mi{color:#E6E9EC!important}
+.dbody .mi.del{background:linear-gradient(90deg,rgba(224,72,62,.22),rgba(224,72,62,.08))!important;color:#F0A49E!important}
+.dbody .mi.del .sg,.dbody .pl.add .sg{opacity:1}
+.dbody .mi.del .ky{color:#A0605A}
+.dbody .pl{color:#B8F0D0}
+.dbody .pl.add{background:linear-gradient(90deg,rgba(47,163,107,.24),rgba(47,163,107,.08))!important;box-shadow:inset 3px 0 0 #2FA36B}
+.dbody .mi.del{box-shadow:inset 3px 0 0 #E0483E}
+.dbody .pl.add .tx{font-weight:700}
+.dps{display:grid;grid-template-columns:1fr 70px 1fr;align-items:stretch;border-top:1px solid #22272B;background:#15191C}
+.dps .pb,.dps .pa{padding:28px 28px 30px 60px;opacity:0;transform:translateY(12px);transition:all .7s}
+.dps .pb span,.dps .pa span{font-size:11.5px;color:#8B9096}.dps .pa span{color:#7FD6A6}
+.dps .pb p{font:500 22px/1.35 Geist;color:#8B9096;margin-top:10px;text-decoration:line-through;text-decoration-color:rgba(224,72,62,.6)}
+.dps .pa p{font:700 22px/1.35 Geist;color:#fff;margin-top:10px}
+.dps .mid{display:flex;align-items:center;justify-content:center;font:700 26px "JetBrains Mono";color:var(--or);opacity:0;transition:opacity .6s .3s}
+.dps.on .pb,.dps.on .pa{opacity:1;transform:none}.dps.on .pa{transition-delay:.5s}.dps.on .mid{opacity:1}
+.acc:hover .pan{flex:.85}.acc .pan:hover{flex:2}
+.pt{padding:20px 20px 22px}
+.pt b{transition:font-size .5s}
+.pt .sh1{transition:opacity .4s,max-height .5s;max-height:24px}
+.acc:hover .pan:not(:hover) .pt b{font-size:20px}
+.acc:hover .pan:not(:hover) .pt .sh1{opacity:0;max-height:0}
+.rail{left:32px;right:calc((100% - 36px)/3 - 32px);top:42px;height:2px}
+.e2 .dot{top:-22px;left:24px;width:16px;height:16px;z-index:2}
+.e2 .dot:after{content:"";position:absolute;left:50%;top:14px;height:9px;border-left:2px solid #B9C0C6;transform:translateX(-50%)}
+.e2.c .dot:after,.e2.on .dot:after{border-color:var(--or)}
+.e2.c .dot{background:var(--cr)}
+.e2 .dot{transition:background .4s,border-color .4s}
+.dps{grid-template-columns:1fr 1fr}
+.dps .pb,.dps .pa{padding:28px 28px 30px 60px}
+.rail{left:calc((100% - 36px)/6);right:calc((100% - 36px)/6)}
+.e2 .dot{left:50%;margin-left:-8px}
+
+/* hero dots v2: calm pop + ring pulse */
+.graph circle{animation-timing-function:cubic-bezier(.2,.8,.3,1.1)!important;animation-duration:.5s!important}
+.graph .head{animation:pop .5s cubic-bezier(.2,.8,.3,1.1) 3.66s forwards!important}
+.graph .hr2{fill:none;stroke:#DD964A;stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center;animation:hr2 2.4s cubic-bezier(.2,.6,.3,1) 4.3s infinite!important}
+.graph .head{transform-origin:center!important;transform-box:fill-box!important}
+@keyframes hr2{0%{opacity:.75;transform:scale(1)}100%{opacity:0;transform:scale(2.6)}}
+@media (prefers-reduced-motion:reduce){.graph .hr2{display:none}}
+</style></head><body style="position:relative">
+<nav class="nav"><div class="row"><svg width="20" height="12" viewBox="18 78 274 137"><path d="M18 78 L110 78 L110 188 L205 188 L205 215 L105 215 L105 128 Z" fill="#DD964A"/><path d="M205 78 L292 78 L205 138 Z" fill="#DCE0E3"/></svg><a class="pr" href="../index.html" style="text-decoration:none">viva ~/case $</a><div class="lk"><a href="../origin/index.html">origin</a><a class="on" href="../pivot/index.html">pivot</a><a href="../product/index.html">product</a><a href="../ai/index.html">ai</a><a href="../impact/index.html">impact</a><a href="../team/index.html">team</a></div><span class="car"></span></div>
+<div class="tick m"><span class="br">main ●</span><span>Honda 99P Labs × LIKELION at Berkeley · Spring 2026 · 6 members · 124 commits · v0.1.0 · Honda 99P Labs × LIKELION at Berkeley · Spring 2026 · 6 members · 124 commits · v0.1.0 · Honda 99P Labs × LIKELION at Berkeley · Spring 2026 · 6 members · 124 commits · v0.1.0 · Honda 99P Labs × LIKELION at Berkeley · Spring 2026 · 6 members · 124 commits · v0.1.0 · </span></div></nav>
+<div class="tog"><span>--mode</span><span class="on">newbie</span><span>|</span><span class="off">pro</span></div>
+
+
+<div class="hero">
+ <div class="top"><div><div class="crumb m">02 / Pivot · <b>7d20b14</b> · Apr 2026</div><h1>Stop explaining code.<br><em class="o">Start protecting it.</em></h1></div></div>
+ <div class="gh">
+  <div class="gt m"><span class="p">$</span> git checkout -b <b>viva</b><span class="cur"></span><span class="r">Switched to a new branch 'viva'</span></div>
+  <svg viewBox="0 70 1280 225" class="graph"><defs><linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="520" y1="0" x2="900" y2="0"><stop offset="0" stop-color="#6B7279"/><stop offset="1" stop-color="#6B7279" stop-opacity="0"/></linearGradient></defs><path class="dw k" pathLength="1" d="M60 120 H520" stroke="#6B7279" stroke-width="3"/><path class="fd" d="M520 120 H900" stroke="url(#fade)" stroke-width="3" stroke-dasharray="6 7"/><path class="dw v" pathLength="1" d="M470 120 C 540 120, 540 230, 610 230 H1220" stroke="#DD964A" stroke-width="3" fill="none"/><g class="lbl" font-family="JetBrains Mono" font-size="12" fill="#A7AEB5"><text x="60" y="90" text-anchor="start" style="animation-delay:0.3s" fill="#C9CED3" font-size="11.5">KNOWLEDGE-LAYER · FEB–MAR</text><text x="90" y="152" text-anchor="middle" style="animation-delay:0.4s" >Repo Chat</text><text x="230" y="152" text-anchor="middle" style="animation-delay:0.89s" >tree-sitter</text><text x="370" y="152" text-anchor="middle" style="animation-delay:1.38s" >PyDriller</text><text x="470" y="152" text-anchor="middle" style="animation-delay:1.73s" >Phase 1</text><text x="900" y="112" text-anchor="end" style="animation-delay:1.9s" fill="#6B7279">Phase 2 · paused</text><text x="640" y="206" text-anchor="middle" style="animation-delay:2.4s" ><tspan fill="#DD964A">2754509</tspan> First draft</text><text x="780" y="262" text-anchor="middle" style="animation-delay:2.71s" ><tspan fill="#DD964A">b3cf353</tspan> Push and pull</text><text x="920" y="206" text-anchor="middle" style="animation-delay:3.03s" ><tspan fill="#DD964A">c74ac7a</tspan> Weekly report</text><text x="1060" y="262" text-anchor="middle" style="animation-delay:3.34s" ><tspan fill="#DD964A">0c2752d</tspan> Natural-language undo</text><text x="1200" y="206" text-anchor="middle" style="animation-delay:3.66s" fill="#fff" font-weight="700">v0.1.0 · HEAD</text><text x="1270" y="290" text-anchor="end" style="animation-delay:3.7s" fill="#DD964A" font-size="11.5">VIVA · APR–MAY</text></g><circle class="" cx="90" cy="120" r="8" fill="#16191C" stroke="#6B7279" stroke-width="3" style="animation-delay:0.4s"/><circle class="" cx="230" cy="120" r="8" fill="#16191C" stroke="#6B7279" stroke-width="3" style="animation-delay:0.89s"/><circle class="" cx="370" cy="120" r="8" fill="#16191C" stroke="#6B7279" stroke-width="3" style="animation-delay:1.38s"/><circle class="" cx="470" cy="120" r="8" fill="#16191C" stroke="#6B7279" stroke-width="3" style="animation-delay:1.73s"/><circle class="" cx="640" cy="230" r="8" fill="#16191C" stroke="#DD964A" stroke-width="3" style="animation-delay:2.4s"/><circle class="" cx="780" cy="230" r="8" fill="#16191C" stroke="#DD964A" stroke-width="3" style="animation-delay:2.71s"/><circle class="" cx="920" cy="230" r="8" fill="#16191C" stroke="#DD964A" stroke-width="3" style="animation-delay:3.03s"/><circle class="" cx="1060" cy="230" r="8" fill="#16191C" stroke="#DD964A" stroke-width="3" style="animation-delay:3.34s"/><circle class="hr2" cx="1200" cy="230" r="11"/><circle class="head" cx="1200" cy="230" r="11" fill="#DD964A" style="animation-delay:3.66s"/></svg>
+  <div class="gcap m"><span>git log --graph · team history</span><span>Phase 1 labels summarised · VIVA hashes from the repo</span></div>
+ </div>
+</div>
+
+<section>
+ <div class="sh one fu"><div><div class="n m">2.1 · The wall</div><h2>The bottleneck <em>wasn't the AI.</em></h2></div><p class="sub">Four constraints blocked the team-tool version.</p></div>
+ <div class="prc" id="prc">
+  <div class="prh"><span class="st run" id="st"><i></i><span id="stt">Running checks</span></span><div><b>Phase 2: Knowledge Layer for team repos</b><p class="m">knowledge-layer → main · <span id="cnt">0</span> of 4 checks failed</p></div><span class="mb m" id="mb">Merge blocked</span></div>
+  <div class="acc"><div class="pan"><img src="img/server.jpg" alt=""><span class="ck2"><i></i></span><span class="no m">01</span><div class="pt"><span class="tg m">infra / server</span><b>No budget</b><p class="sh1">No shared server or database.</p><div class="more"><p>A team tool needs a server and a shared database.</p><p>The brief was to spend nothing.</p><em class="m">“Don't spend any money.” · Mentor</em></div></div></div><div class="pan"><img src="img/cold.jpg" alt=""><span class="ck2"><i></i></span><span class="no m">02</span><div class="pt"><span class="tg m">q&amp;a / seeding</span><b>Cold start</b><p class="sh1">An empty Q&amp;A bot helps no one.</p><div class="more"><p>Answers had to come from senior engineers first.</p><p>They already relied on Copilot instead.</p></div></div></div><div class="pan"><img src="img/solved.jpg" alt=""><span class="ck2"><i></i></span><span class="no m">03</span><div class="pt"><span class="tg m">copilot / claude</span><b>Already solved</b><p class="sh1">AI assistants explain code today.</p><div class="more"><p>“What does this function do?”</p><p>Copilot and Claude already answer it in the editor.</p></div></div></div><div class="pan"><img src="img/context.jpg" alt=""><span class="ck2"><i></i></span><span class="no m">04</span><div class="pt"><span class="tg m">pr history / context</span><b>Hard to capture</b><p class="sh1">The “why” lives in old threads.</p><div class="more"><p>Intent hides in PR comments and chat history.</p><p>Rebuilding it reliably was out of reach.</p></div></div></div></div>
+ </div>
+</section>
+<div class="band m"><span><b>$</b> git log --since=2026-03 --grep=feedback</span><span>Honda Research Institute · 99P Labs · Mentor Ryan Lingo</span></div>
+
+<section>
+ <div class="sh fu"><div><div class="n m">2.2 · The question</div><h2>One question<br><em>flipped the project.</em></h2></div><p class="sub">Two mentor check-ins set a new direction.</p></div>
+ <div class="tl2" id="tl2">
+  <div class="rail"><i id="railf"></i></div>
+  <div class="e2"><span class="dot"></span><span class="dd m">Mar 6</span><span class="tt m">Honda meeting</span><p>“Think of this project as<br>a new approach to version control.”</p></div>
+  <div class="e2 c"><span class="dot"></span><span class="dd m">Apr 2</span><span class="tt m">Commit <b>2754509</b></span><p>First draft of a desktop app<br>that wraps Git.</p></div>
+  <div class="e2 on"><span class="dot"></span><span class="dd m">Apr 3</span><span class="tt m">Honda meeting</span><p>Target users defined:<br>vibe coders.</p></div>
+ </div>
+ <div class="qt2" id="qt2">
+  <div class="qx"><span class="m qn">Ryan Lingo · 99P Labs · Apr 3</span>
+   <blockquote id="bq"><span class="hq">“</span><span id="q1">How do we make</span><br><span id="q2" class="o">vibe coding</span> <span id="q3">easier?</span><span class="cq">”</span></blockquote>
+   <p>People do not know what they want. AI can give a high-level plan.<br>Think about the vibe coders using phones or tablets to code.</p></div>
+  <div class="lgo"><svg viewBox="18 78 274 137"><path d="M18 78 L110 78 L110 188 L205 188 L205 215 L105 215 L105 128 Z" fill="#DD964A"/><path d="M205 78 L292 78 L205 138 Z" fill="#DCE0E3"/></svg><span class="m">LIKELION at Berkeley</span></div>
+ </div>
+</section>
+
+<section>
+ <div class="sh fu"><div><div class="n m">2.3 · The shift</div><h2>From engineers<br><em>to anyone who vibe codes.</em></h2></div><p class="sub">Same team, same semester, a different user.</p></div>
+ <div class="df" id="df">
+  <div class="dwb"><i></i><i></i><i></i><span class="m fn">brief.md</span><span class="pill r m">− knowledge-layer</span><span class="pill g m">+ viva</span></div>
+  <div class="dcmd m"><b>$</b> git diff knowledge-layer viva -- brief.md</div>
+  <div class="dbody"><div class="dr"><span class="gn">1</span><div class="mi" data-t="engineers in a team codebase"><span class="sg">−</span><span class="ky">target:</span> <span class="tx"></span></div><span class="gn">1</span><div class="pl" data-t="vibe coders, designers, writers, students"><span class="sg">+</span><span class="ky">target:</span> <span class="tx"></span></div></div><div class="dr"><span class="gn">2</span><div class="mi" data-t="faster onboarding and knowledge sharing"><span class="sg">−</span><span class="ky">goal:</span> <span class="tx"></span></div><span class="gn">2</span><div class="pl" data-t="version control without knowing Git"><span class="sg">+</span><span class="ky">goal:</span> <span class="tx"></span></div></div><div class="dr"><span class="gn">3</span><div class="mi" data-t="VS Code extension, sidebar chat"><span class="sg">−</span><span class="ky">interface:</span> <span class="tx"></span></div><span class="gn">3</span><div class="pl" data-t="Electron desktop app, plain language"><span class="sg">+</span><span class="ky">interface:</span> <span class="tx"></span></div></div><div class="dr"><span class="gn">4</span><div class="mi" data-t="existing Git and codebase context"><span class="sg">−</span><span class="ky">requires:</span> <span class="tx"></span></div><span class="gn">4</span><div class="pl" data-t="zero Git knowledge"><span class="sg">+</span><span class="ky">requires:</span> <span class="tx"></span></div></div><div class="dr"><span class="gn">5</span><div class="mi" data-t="shared DB and server for team use"><span class="sg">−</span><span class="ky">needs:</span> <span class="tx"></span></div><span class="gn">5</span><div class="pl" data-t="local-only, no server, no cost"><span class="sg">+</span><span class="ky">needs:</span> <span class="tx"></span></div></div></div>
+  <div class="dps"><div class="pb"><span class="m">Problem · before</span><p>Repository data is hard<br>to analyze and document.</p></div><div class="pa"><span class="m">Problem · after</span><p>Beginners struggle to run<br>Git and GitHub safely.</p></div></div>
+ </div>
+</section>
+
+<div class="pn">
+ <a class="pc" href="../origin/index.html"><span class="t m">← Prev · 01 / Origin</span><h4>Make a codebase explain itself.</h4></a>
+ <a class="pc nx" href="../product/index.html"><span class="t m">Next · 03 / Product · <b>c74ac7a</b></span><h4>Git, without the terminal. →</h4></a>
+</div>
+<script>(function(){
+function fit(){document.body.style.setProperty('--z',Math.max(.5,innerWidth/1440))}fit();addEventListener('resize',fit);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const once=(el,fn,th=.35)=>{const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){o.disconnect();fn()}},{threshold:th});o.observe(el)};
+document.querySelectorAll('.fu').forEach(el=>once(el,()=>el.classList.add('in'),.2));
+// 2.1 checks
+once(document.getElementById('prc'),async()=>{const cs=[...document.querySelectorAll('.pan')];await sleep(600);
+ for(let i=0;i<cs.length;i++){await sleep(650);const k=cs[i].querySelector('.ck2');k.classList.add('fail');cs[i].classList.add('fl');document.getElementById('cnt').textContent=i+1}
+ const st=document.getElementById('st');st.classList.remove('run');document.getElementById('stt').textContent='Blocked';document.getElementById('mb').classList.add('on');},.3);
+// 2.2
+once(document.getElementById('tl2'),async()=>{document.getElementById('railf').style.width='100%'},.4);
+const bq=document.getElementById('bq');
+['q1','q2','q3'].forEach(id=>{const el=document.getElementById(id);const ws=el.textContent.split(' ');el.innerHTML=ws.map(w=>`<span class="w">${w}</span>`).join(' ')});
+once(document.getElementById('qt2'),async()=>{for(const w of bq.querySelectorAll('.w')){await sleep(170);w.classList.add('on')}},.4);
+// 2.3 typing diff
+once(document.getElementById('df'),async()=>{
+ const rows=[...document.querySelectorAll('#df .dbody .dr')];
+ const type=async(cell,sp)=>{const t=cell.dataset.t,tx=cell.querySelector('.tx');tx.classList.add('typing');for(const ch of t){tx.textContent+=ch;await sleep(sp)}tx.classList.remove('typing')};
+ for(const r of rows){const mi=r.querySelector('.mi'),pl=r.querySelector('.pl');
+  await type(mi,22);await sleep(180);mi.classList.add('del');await sleep(350);pl.classList.add('add');await type(pl,22);await sleep(120)}
+ document.querySelector('.dps').classList.add('on');
+},.3);
+})();
+</script><link rel="stylesheet" href="../viva.css"><link rel="stylesheet" href="../mobile.css"><script>window.VIVA_PAGE="pivot"</script><script src="../pro-docs.js"></script><script src="../viva.js"></script>
+</body></html>

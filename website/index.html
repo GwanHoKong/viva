@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIVA — Git, without the terminal</title><meta name="description" content="VIVA: a local-first desktop app that puts Git behind plain-language buttons. Built for Honda Research Institute / 99P Labs, LIKELION at Berkeley, Spring 2026."><link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:title" content="VIVA — Git, without the terminal"><meta property="og:description" content="VIVA: a local-first desktop app that puts Git behind plain-language buttons. Built for Honda Research Institute / 99P Labs, LIKELION at Berkeley, Spring 2026."><meta property="og:url" content="https://vivafromlikelionatberkeley.ghkong-works.workers.dev/"><meta property="og:image" content="https://vivafromlikelionatberkeley.ghkong-works.workers.dev/thumb.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="A case-study landing page for VIVA, a desktop app that wraps Git in a plain-language interface. Visitors scroll through a spinning spiral of Git commands that opens into a git-log timeline, then a dark section with chapter links over a background of source code shaped into a logo. Cream and charcoal with orange accents, monospace labels, like a developer-tool product site.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--cr:#DCE0E3;--ink:#16191C;--mu:#515860;--or:#DD964A;--or2:#B8722A;--ln:#8A949F;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:auto}
+body{background:var(--cr);color:var(--ink);font:16px/1.5 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+html{overflow-x:clip}
+.m{font-family:"JetBrains Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.02em}
+a{color:inherit}
+/* nav: command line */
+.nav{position:fixed;left:16px;top:18px;z-index:50;width:calc(calc(50vw / var(--z,1)) - 32px);transition:width .6s cubic-bezier(.23,1,.32,1)}
+.nav.wide{width:var(--navw,calc(calc(100vw / var(--z,1)) - 220px))}
+.nav .row{height:44px;display:flex;align-items:center;padding:0 16px 0 10px;background:var(--ink);border-radius:8px;box-shadow:0 10px 26px rgba(0,0,0,.25),0 0 0 1px rgba(255,255,255,.1);font:12.5px "JetBrains Mono",ui-monospace,monospace;color:#7A8693}
+.nav .mark{width:28px;height:28px;display:flex;align-items:center;justify-content:center;flex:none}
+.nav .pr{font-weight:500;color:var(--or);margin:0 16px 0 6px;white-space:nowrap}
+.nav .lk{flex:1;display:flex;justify-content:space-between;gap:14px}
+.nav .lk a{color:#C1C7CD;text-decoration:none;white-space:nowrap;padding:3px 0;background:linear-gradient(var(--or),var(--or)) 0 100%/0 2px no-repeat;transition:color .15s,background-size .25s cubic-bezier(.23,1,.32,1)}
+.nav .lk a:before{content:"./";color:#5B636C}
+.nav .lk a:hover{color:#fff;background-size:100% 2px}
+.nav .car{width:8px;height:15px;background:var(--or);margin-left:16px;flex:none;animation:bl 1.1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.tick{margin-top:6px;width:100%;height:22px;display:flex;align-items:center;background:#232629;color:#A9B0B8;font-size:10.5px;border-radius:4px;white-space:nowrap;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.06);transition:width .6s cubic-bezier(.23,1,.32,1)}
+.nav.wide .tick{width:calc(calc(100vw / var(--z,1)) - 36px)}
+.tick .br{flex:none;height:100%;display:flex;align-items:center;padding:0 10px;background:var(--or);color:var(--ink);position:relative;z-index:1}
+.tick span.tx{display:inline-block;padding-left:10px;animation:tk 60s linear infinite}
+@keyframes tk{to{transform:translateX(-50%)}}
+.tog{position:fixed;right:20px;top:18px;z-index:50;height:44px;display:flex;align-items:center;gap:6px;padding:0 14px;background:var(--ink);border-radius:8px;box-shadow:0 0 0 1px rgba(255,255,255,.1);font:12.5px "JetBrains Mono",ui-monospace,monospace;color:#5B636C}
+.tog button{all:unset;cursor:pointer;padding:3px 6px;border-radius:3px;color:#C1C7CD;font:inherit;transition:background .2s,color .2s}
+.tog button:hover{color:#fff}
+.tog button.on{background:var(--or);color:var(--ink)}
+.tog button:active{transform:scale(.97)}
+/* scene 1+2 */
+#scene{height:calc(600vh / var(--z,1));position:relative}
+.stk{position:sticky;top:0;height:calc(100vh / var(--z,1));overflow:hidden}
+.left{position:absolute;left:0;top:0;width:50%;height:100%;padding:0 clamp(32px,calc(5.5vw / var(--z,1)),80px);display:flex;flex-direction:column;justify-content:center;will-change:transform,opacity}
+.lab{font-size:13.5px}
+h1{font-size:clamp(48px,calc(4.8vw / var(--z,1)),70px);line-height:1.02;font-weight:500;letter-spacing:-.035em;margin-top:26px}
+.lead{font-size:18px;line-height:1.45;color:var(--mu);margin-top:28px;max-width:520px}
+.btns{display:flex;gap:6px;margin-top:38px}
+.b{height:48px;padding:0 22px;display:flex;align-items:center;font-size:14.5px;border-radius:8px;text-decoration:none;transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.b:active{transform:scale(.97)}
+.b1{background:var(--ink);color:#fff;position:relative}.b1:after{content:"";position:absolute;right:-3px;top:-3px;width:7px;height:7px;border-radius:50%;background:var(--or)}
+.story{display:inline-block;width:fit-content;margin-top:18px;font-size:14px;color:var(--mu);text-decoration:none;background:linear-gradient(var(--or),var(--or)) 0 100%/0 1px no-repeat;transition:background-size .25s cubic-bezier(.23,1,.32,1),color .2s}.story:hover{color:var(--ink);background-size:100% 1px}
+.b2{background:#C6CDD3;color:var(--ink)}
+.scroll{position:absolute;left:clamp(32px,calc(5.5vw / var(--z,1)),80px);bottom:40px;font-size:12.5px;display:flex;gap:10px;align-items:center}
+.scroll i{width:18px;height:18px;border-radius:50%;border:1px solid var(--ink);position:relative}.scroll i:after{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--ink);animation:pl 1.6s ease-in-out infinite}
+@keyframes pl{50%{transform:scale(.5)}}
+.lensrim{position:absolute;left:0;top:0;width:280px;height:280px;border-radius:50%;pointer-events:none;opacity:0;z-index:2;
+ background:radial-gradient(circle at 38% 32%,rgba(255,255,255,.07),rgba(255,255,255,0) 42%),radial-gradient(circle,rgba(0,0,0,0) 62%,rgba(221,150,74,.06) 80%,rgba(0,0,0,.25) 100%);
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 -10px 30px rgba(0,0,0,.25)}
+.panel{position:absolute;top:0;right:0;width:50%;height:100%;background:var(--ink);overflow:hidden}
+#sp{position:absolute;left:50%;top:50%;will-change:transform}
+.hole{position:absolute;inset:0;background:var(--cr);clip-path:circle(0px at 50% 50%);will-change:clip-path}
+.s2{position:absolute;inset:0;padding:0 clamp(32px,calc(5.5vw / var(--z,1)),80px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:center}
+h2{font-size:clamp(40px,calc(3.6vw / var(--z,1)),52px);line-height:1.05;font-weight:500;letter-spacing:-.03em}
+.lead.lines,.s2 .lead{max-width:none}.lead.lines span,.s2 .lead span{display:block;white-space:nowrap}.lead b{font-weight:500;color:var(--ink)}
+.big{font-size:clamp(180px,calc(17vw / var(--z,1)),250px);font-weight:500;letter-spacing:-.06em;line-height:.8;margin-top:56px;font-variant-numeric:tabular-nums}.big small{font-size:.4em;letter-spacing:-.04em}
+.bigl{font-size:12.5px;margin-top:20px}
+.rc{border:1px dashed var(--ln);padding:20px 24px;font-family:"JetBrains Mono",monospace;font-size:12.5px;line-height:2.65;text-transform:uppercase}
+.rc .hd{display:flex;justify-content:space-between;border-bottom:1px dashed var(--ln);padding-bottom:10px;margin-bottom:8px}
+.rc .l{display:flex;opacity:0;transform:translateY(6px);transition:opacity .35s cubic-bezier(.23,1,.32,1),transform .35s cubic-bezier(.23,1,.32,1)}
+.rc .l.in{opacity:1;transform:none}
+.rc .l>span{white-space:nowrap}
+.rc .l .d{color:var(--mu);width:62px;flex:none}
+.rc .dots{flex:1;overflow:hidden;white-space:nowrap;color:#97A0AA;margin:0 8px}.rc .dots:after{content:"......................................................................................................"}
+.rc .q{color:var(--or2)}
+.rc .dk{background:var(--ink);color:#fff;margin:6px -8px 0;padding:0 8px}.rc .dk .dots{color:#5F6871}
+.rc .sep{height:8px}
+/* dissolve band */
+#band,#band2{position:relative;z-index:1;pointer-events:none}#band{height:calc(45vh / var(--z,1))}#band2{height:max(calc(20vh / var(--z,1)),190px)}#bc2{position:absolute;inset:0;width:100%;height:100%}
+#bc{position:absolute;inset:0;width:100%;height:100%}
+/* chapters */
+#ch{position:relative;background:var(--ink);color:#E4E6E8;overflow:clip;clip-path:inset(0)}
+#ch .bgw{position:fixed;left:0;top:0;width:100%;height:calc(100vh / var(--z,1))}#cc{position:absolute;inset:0;width:100%;height:100%}
+.chi{position:relative;padding:8px clamp(32px,calc(5.5vw / var(--z,1)),80px) 60px;width:52%;pointer-events:none}
+.chi a,.chi .it{pointer-events:auto}
+#ch h2{color:#fff;white-space:nowrap;font-size:clamp(32px,calc(3vw / var(--z,1)),44px)}
+#ch .lead{color:#939CA6}
+.list{margin-top:70px}
+.it{display:block;position:relative;padding:0 0 64px;width:min(420px,100%);text-decoration:none}.it:nth-child(3n+2){margin-left:clamp(50px,calc(7vw / var(--z,1)),100px)}.it:nth-child(3n){margin-left:clamp(100px,calc(14vw / var(--z,1)),200px)}
+
+.it:last-child{padding-bottom:0}
+.it .dot{display:none}
+.it .t{font-size:14px;color:#fff}.it .t span{color:var(--or)}
+.it p{font-size:16px;line-height:1.6;color:#A9B0B8;margin-top:10px;max-width:520px;transition:color .2s,transform .25s cubic-bezier(.23,1,.32,1)}
+.it:hover p{color:#fff;transform:translateX(4px)}
+.it.br .t{color:#76828F}
+
+/* footer */
+footer{padding:40px clamp(32px,calc(5.5vw / var(--z,1)),80px) 40px;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:48px;align-items:start}footer .nw{white-space:nowrap}footer .ln a{display:block;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.8;width:fit-content;background:linear-gradient(var(--or),var(--or)) 0 100%/0 1px no-repeat;transition:background-size .25s cubic-bezier(.23,1,.32,1)}footer .ln a:hover{background-size:100% 1px}
+footer .k{font-size:12px;color:var(--mu);margin-bottom:16px}
+footer .n{font-size:28px;font-weight:500;letter-spacing:-.02em}
+footer p{font-size:15px;line-height:1.8;color:var(--mu)}
+.ic{display:flex;gap:10px}
+.ic a{width:44px;height:44px;border-radius:10px;border:1px solid #C6CCD1;display:flex;align-items:center;justify-content:center;color:var(--ink);transition:background .18s,color .18s,transform .16s cubic-bezier(.23,1,.32,1);position:relative}
+.ic a:hover{background:var(--ink);color:var(--cr);transform:translateY(-2px)}
+.ic a:active{transform:scale(.96)}
+.ic a:hover:after{content:attr(aria-label);position:absolute;top:52px;left:50%;transform:translateX(-50%);white-space:nowrap;font:11px "JetBrains Mono",monospace;text-transform:uppercase;color:var(--mu)}
+.ic svg{width:19px;height:19px}
+.fb{grid-column:1/-1;display:flex;justify-content:space-between;border-top:1px dashed var(--ln);padding-top:22px;margin-top:40px;font-size:11.5px;color:var(--mu)}
+@media (prefers-reduced-motion:reduce){.tick span,.nav .car,.scroll i:after{animation:none}}
+h1,h2{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:500;letter-spacing:-.045em}h1{font-size:clamp(44px,calc(4.4vw / var(--z,1)),64px)}
+
+/* ===== mobile ===== */
+.mnu{display:none}
+@media (max-width:767px){
+ .nav,.nav.wide{left:12px;top:12px;width:calc(calc(100vw / var(--z,1)) - 24px - var(--togw,118px) - 8px)!important}
+ .nav .row{height:40px;padding:0 6px 0 6px}
+ .nav .pr{margin:0 auto 0 4px;font-size:12px}
+ .nav .lk,.nav .car{display:none}
+ .mnu{display:flex;align-items:center;gap:6px;all:unset;display:flex;align-items:center;gap:6px;height:28px;padding:0 9px;border-radius:5px;background:#24282C;color:#C1C7CD;font:500 11.5px "JetBrains Mono",monospace;cursor:pointer}
+ .mnu i{font-style:normal;color:var(--or);transition:transform .25s}
+ .nav.open .mnu i{transform:rotate(180deg)}
+ .nav.open .lk{display:flex;flex-direction:column;gap:0;position:absolute;z-index:5;left:0;right:calc(-1 * var(--togw,118px) - 8px);top:72px;background:var(--ink);border-radius:8px;padding:6px 0;box-shadow:0 18px 40px rgba(0,0,0,.35);animation:mnIn .25s ease both}
+ .nav.open .lk a{padding:12px 16px;font-size:14px;background:none;border-top:1px solid #24282C}.nav.open .lk a:first-child{border-top:0}
+ @keyframes mnIn{from{opacity:0;transform:translateY(-6px)}}
+ .tick,.nav.wide .tick{width:calc(calc(100vw / var(--z,1)) - 24px)}.tick{height:20px;font-size:9.5px}
+ .tog{right:12px;top:12px;height:40px;padding:0 8px;font-size:11.5px;gap:2px}.tog>span:first-child{display:none}
+ /* scene */
+ .left{width:100%;height:auto;top:96px;padding:0 20px;justify-content:flex-start}
+ .lab{font-size:11px}
+ h1{font-size:40px;margin-top:16px}
+ .lead{font-size:15.5px;margin-top:18px}.lead.lines span{white-space:normal;display:inline}.lead.lines span:after,.s2 .lead span:after{content:' '}
+ .btns{margin-top:22px}.b{height:44px;padding:0 16px;font-size:12.5px}
+ .story{font-size:13px;margin-top:14px}
+ .scroll{display:none}
+ .panel{top:auto;bottom:0;width:100%!important;height:38%}
+ .s2{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:0;padding:104px 20px 20px}
+ h2{font-size:28px}
+ .s2 .lead span{white-space:normal;display:inline}.s2 .lead{font-size:14px;margin-top:12px}
+ .big{font-size:76px;margin-top:16px;display:inline-block}.bigl{display:inline-block;margin:0 0 0 10px;font-size:10.5px;width:120px;vertical-align:bottom}
+ .s2>div:first-child{display:block}
+ .rc{margin-top:16px;padding:10px 12px;font-size:10px;line-height:2.05}
+ .rc .hd{padding-bottom:6px;margin-bottom:4px}
+ .rc .l .d{width:48px}.rc .l>span:nth-child(4){display:none}.rc .l>span:nth-child(2){overflow:hidden;text-overflow:ellipsis}
+ .rc .dots{display:none}.rc .dk>span:nth-child(3){display:inline;margin-left:auto}.rc .dk{margin:4px -6px 0;padding:0 6px}
+ /* chapters */
+ .chi{width:100%;padding:8px 20px 40px}
+ #ch h2{white-space:normal;font-size:28px}
+ #ch .lead{font-size:14.5px}
+ .list{margin-top:40px}
+ .it,.it:nth-child(3n+2),.it:nth-child(3n){margin-left:0;width:100%;padding-bottom:40px}
+ .it p{font-size:14.5px;color:#B4BBC2;text-shadow:0 0 12px #16191C,0 0 4px #16191C}
+ /* footer */
+ footer{grid-template-columns:1fr;gap:28px;padding:32px 20px}
+ footer .nw{white-space:normal}footer .n{font-size:24px}footer p,footer .ln a{font-size:14px}
+ .fb{flex-direction:column;gap:6px;margin-top:8px}
+}
+
+body{zoom:var(--z,1)}
+</style></head><body>
+<script>(function(){function z(){var w=document.documentElement.clientWidth||innerWidth;document.documentElement.style.setProperty("--z",w>1440?(w/1440).toFixed(5):1)}z();addEventListener("resize",z)})();</script>
+
+<nav class="nav" aria-label="Chapters"><div class="row">
+ <div class="mark" aria-hidden="true"><svg width="20" height="12" viewBox="18 78 274 137"><path d="M18 78 L110 78 L110 188 L205 188 L205 215 L105 215 L105 128 Z" fill="#DD964A"/><path d="M205 78 L292 78 L205 138 Z" fill="#DCE0E3"/></svg></div>
+ <a class="pr" href="index.html" style="text-decoration:none">viva ~/case $</a>
+ <div class="lk"><a href="origin/index.html">origin</a><a href="pivot/index.html">pivot</a><a href="product/index.html">product</a><a href="ai/index.html">ai</a><a href="impact/index.html">impact</a><a href="team/index.html">team</a></div><span class="car" aria-hidden="true"></span><button class="mnu" type="button" aria-label="Chapters">ls <i>▾</i></button></div>
+ <div class="tick m" aria-hidden="true"><span class="br">main ●</span><span class="tx">Honda 99P Labs × LIKELION at Berkeley · Spring 2026 · 6 members · 124 commits · v0.1.0 · Honda 99P Labs × LIKELION at Berkeley · Spring 2026 · 6 members · 124 commits · v0.1.0 · Honda 99P Labs × LIKELION at Berkeley · Spring 2026 · 6 members · 124 commits · v0.1.0 · Honda 99P Labs × LIKELION at Berkeley · Spring 2026 · 6 members · 124 commits · v0.1.0 · Honda 99P Labs × LIKELION at Berkeley · Spring 2026 · 6 members · 124 commits · v0.1.0 · Honda 99P Labs × LIKELION at Berkeley · Spring 2026 · 6 members · 124 commits · v0.1.0 · Honda 99P Labs × LIKELION at Berkeley · Spring 2026 · 6 members · 124 commits · v0.1.0 · Honda 99P Labs × LIKELION at Berkeley · Spring 2026 · 6 members · 124 commits · v0.1.0 · </span></div>
+</nav>
+<div class="tog" role="group" aria-label="Terminology"><span>--mode</span><button class="on" data-mode="n">newbie</button><span>|</span><button data-mode="p">pro</button></div>
+
+<section id="scene"><div class="stk">
+ <div class="left" id="left">
+  <div class="lab m">Version control for vibe coders</div>
+  <h1>Git, without<br>the terminal.</h1>
+  <p class="lead lines"><span>VIVA is a desktop app our team built with Honda's 99P Labs.</span><span>Vibe coders <b data-n="save, undo and share" data-p="commit, revert and push">save, undo and share</b> code safely,</span><span>and never type a Git command.</span></p>
+  <div class="btns"><a class="b b1 m" href="ai/index.html#demo">Watch the demo</a><a class="b b2 m" href="https://github.com/98sean/viva" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+  <a class="story" href="https://medium.com/99p-labs/beyond-the-terminal-building-viva-for-vibe-coders-c7285acc068e" target="_blank" rel="noopener">Read the story on 99P Labs ↗</a>
+  <div class="scroll m"><i></i>Scroll past the terminal</div>
+ </div>
+ <div class="panel" id="panel"></div>
+ <div class="hole" id="hole"><div class="s2">
+  <div>
+   <h2>One semester.<br>One pivot.<br>One shipped app.</h2>
+   <p class="lead"><span>We started with a tool for Honda engineers.</span><span>A single mentor question moved us to people who code with AI and fear the terminal.</span></p>
+   <div class="big"><span id="pct">0</span><small>%</small></div><div class="bigl m">fewer AI tokens per weekly report</div>
+  </div>
+  <div class="rc" id="rc"><div class="hd"><span>git log --oneline</span><span>Feb – May 2026</span></div></div>
+ </div></div>
+</div></section>
+
+
+<section id="ch"><div class="bgw"><canvas id="cc"></canvas></div>
+<div id="band" aria-hidden="true"><canvas id="bc"></canvas></div>
+ <div class="chi"><div>
+  <h2>Read it commit by commit.</h2>
+  <p class="lead">Six chapters, in the order the work happened.<br>The first branch was dropped. The second one shipped.</p>
+  <div class="list">
+   <a class="it br" href="origin/index.html"><i class="dot"></i><div class="t m"><span>a1f3c9e</span> / Origin</div><p>Honda Research Institute asked how a team can learn a codebase without asking the person who wrote it. We scoped a knowledge layer inside VS Code: repo Q&amp;A, a code map and usage tracking.</p></a>
+   <a class="it " href="pivot/index.html"><i class="dot"></i><div class="t m"><span>7d20b14</span> / Pivot</div><p>No server budget, a cold-start Q&amp;A bot and Copilot already explaining code left us without an edge. On April 3 our mentor asked how to make vibe coding easier, and our user changed.</p></a>
+   <a class="it " href="product/index.html"><i class="dot"></i><div class="t m"><span>b81e5a3</span> / Product</div><p>VIVA is a local-first Electron app built on React, simple-git and SQLite, with no server to run. It never runs git init silently, never force-pushes, and asks before anything it cannot undo.</p></a>
+   <a class="it " id="ai" href="ai/index.html"><i class="dot"></i><div class="t m"><span>c4a90d7</span> / AI Features</div><p>Save messages, plain-language undo, file insight, untracked-file review, a conflict resolver and a weekly report. Each one is opt-in and falls back cleanly when AI is off.</p></a>
+   <a class="it " href="impact/index.html"><i class="dot"></i><div class="t m"><span>e9c4d02</span> / Impact</div><p>The weekly report sends commit metadata instead of raw diffs. A 10-commit week drops from about 4,500 tokens to 1,394, and prompt caching takes it to 1,066.</p></a>
+   <a class="it " href="team/index.html"><i class="dot" style="background:var(--or)"></i><div class="t m"><span>HEAD</span> / Team</div><p>Aaron Ha, Clare Kang, Gwan Ho Kong, Jonghoon Park, Sean Lee and Yoonha Kim. Six LIKELION at Berkeley members, working with Honda's 99P Labs.</p></a>
+  </div></div>
+ </div>
+<div id="band2" aria-hidden="true"><canvas id="bc2"></canvas></div>
+</section>
+
+<footer>
+ <div><div class="k m">Built at</div><div class="n">LIKELION at Berkeley</div><p style="margin-top:6px">Possibility to Reality.</p><p class="nw">Industry partner: Honda Research Institute · 99P Labs</p></div>
+ <div><div class="k m">Organization</div><p class="ln"><a href="https://www.instagram.com/likelion_berkeley?utm_source=ig_web_button_share_sheet&amp;avpt=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener">instagram.com/likelion_berkeley</a><a href="https://www.likelionatberkeley.com/" target="_blank" rel="noopener">likelionatberkeley.com</a></p></div>
+ <div><div class="k m">Site by Gwan Ho Kong</div><p class="ln"><a href="mailto:gwanhokong@gmail.com">gwanhokong@gmail.com</a><a href="https://www.linkedin.com/in/gwan-ho-kong" target="_blank" rel="noopener">linkedin.com/in/gwan-ho-kong</a></p></div>
+ <div class="fb m"><span>VIVA · Version control for vibe coders</span><span>Spring 2026</span></div>
+</footer>
+
+<script>
+{
+const CODE="import { access, readFile, rm, writeFile } from 'node:fs/promises' import path, { join } from 'node:path' import simpleGit, { SimpleGit, StatusResult } from 'simple-git' import { validateBranchName } from '../../shared/branchValidation' import { BranchCreateResult, BranchDeleteResult, BranchInfo, BranchMergeResult, CommitInfo, FileStatus, FileStatusCode, GitError, GitStatus, IncomingCommitInfo, PullConfiguredTargetInput, PullUpdatesPreview, PushConfiguredTargetInput, PushConfiguredTargetResult, RestorePreview, RestoreResult, StagedDiffContext, TimelineCommitInfo, UntrackedDeleteResult } from './types' import { mapGitError } from './errors' import { buildGithubRemoteUrl, buildPullRequestUrl, injectToken } from './remoteUrls' function mapStatusCode(index: string, working: string): { code: FileStatusCode; staged: boolean } { const conflictCodes = new Set(['DD', 'AU', 'UD', 'UA', 'DU', 'AA', 'UU']) const combined = `${index}${working}` if (combined === '??') return { code: 'untracked', staged: false } if (conflictCodes.has(combined)) return { code: 'conflicted', staged: false } if (index !== ' ' && index !== '?') { if (index === 'A') return { code: 'new', staged: true } if (index === 'M') return { code: 'modified', staged: true } if (index === 'D') return { code: 'deleted', staged: true } if (index === 'R') return { code: 'renamed', staged: true } } if (working === 'M') return { code: 'modified', staged: false } if (working === 'D') return { code: 'deleted', staged: false } return { code: 'modified', staged: false } } function parseStatus(raw: StatusResult): GitStatus { const files: FileStatus[] = raw.files.map((file) => { const { code, staged } = mapStatusCode(file.index, file.working_dir) return { path: file.path, status: code, staged, oldPath: file.from || undefined } }) return { current_branch: raw.current ?? 'HEAD', files, tracked_files: [], ahead: raw.ahead, behind: raw.behind, has_conflicts: files.some((file) => file.status === 'conflicted'), is_clean: raw.isClean() } } function isGitError(error: unknown): error is GitError { return typeof error === 'object' && error !== null && 'code' in error && 'message' in error } function defaultBranchProtectedError(): GitError { return { code: 'DEFAULT_BRANCH_PROTECTED', message: 'Default branch upload requires danger-mode confirmation.' } } function invalidBranchNameError(message: string): GitError { return { code: 'INVALID_BRANCH_NAME', message, raw: message } } interface DiffLine { status: string path: string sourcePath?: string } function parseDiffLine(line: string): DiffLine | null { const parts = line.split('\\t') if (parts.length < 2) return null const status = parts[0]?.trim() if (!status) return null if ((status.startsWith('R') || status.startsWith('C')) && parts.length >= 3) { const sourcePath = (parts[1] ?? '').trim() const path = (parts[2] ?? '').trim() if (!sourcePath || !path) return null return { status, sourcePath, path } } const changedPath = (parts[1] ?? '').trim() if (!changedPath) return null return { status, path: changedPath } } function chunk<T>(items: T[], size: number): T[][] { const result: T[][] = [] for (let index = 0; index < items.length; index += size) { result.push(items.slice(index, index + size)) } return result } function resolveProjectPath(projectRoot: string, relativePath: string): string { const normalized = relativePath.replace(/\\\\/g, '/') const absolute = path.resolve(projectRoot, normalized) const relativeToRoot = path.relative(projectRoot, absolute) if (!relativeToRoot || relativeToRoot.startsWith('..') || path.isAbsolute(relativeToRoot)) { throw new Error('Invalid path outside project root.') } return absolute } export class GitService { private git: SimpleGit private localPath: string constructor(local_path: string, git?: SimpleGit) { this.localPath = local_path this.git = git ?? simpleGit(local_path) } async isRepository(): Promise<boolean> { try { return await this.git.checkIsRepo() } catch { return false } } async initRepository(): Promise<void> { try { await this.git.init() } catch (err) { throw mapGitError(err) } } async getRemotes(): Promise<Array<{ name: string; fetch: string; push: string }>> { try { const remotes = await this.git.getRemotes(true) return remotes.map((remote) => ({ name: remote.name, fetch: remote.refs.fetch ?? '', push: remote.refs.push ?? '' })) } catch (err) { throw mapGitError(err) } } async appendIgnoreEntries(entries: string[]): Promise<void> { const ignorePath = join(this.localPath, '.gitignore') const uniqueEntries = [...new Set(entries.map((entry) => entry.trim()).filter(Boolean))] if (uniqueEntries.length === 0) return let existingContent = '' try { await access(ignorePath) existingContent = await readFile(ignorePath, 'utf8') } catch { existingContent = '' } const existingEntries = new Set( existingContent .split(/\\r?\\n/) .map((line) => line.trim()) .filter(Boolean) ) const missingEntries = uniqueEntries.filter((entry) => !existingEntries.has(entry)) if (missingEntries.length === 0) return const prefix = existingContent.length > 0 && !existingContent.endsWith('\\n') ? '\\n' : '' const nextContent = `${existingContent}${prefix}${missingEntries.join('\\n')}\\n` await writeFile(ignorePath, nextContent, 'utf8') } private async getRemoteDetails( remoteName: string ): Promise<{ name: string; fetch: string; push: string } | null> { const remotes = await this.getRemotes() return remotes.find((remote) => remote.name === remoteName) ?? null } private async ensureRemote(remoteName: string, remoteUrl: string): Promise<void> { const existingRemote = await this.getRemoteDetails(remoteName) if (!existingRemote) { await this.git.raw(['remote', 'add', remoteName, remoteUrl]) return } if (existingRemote.fetch === remoteUrl && existingRemote.push === remoteUrl) { return } await this.git.raw(['remote', 'set-url', remoteName, remoteUrl]) } private async getCurrentBranchName(): Promise<string> { const status = await this.git.status() return status.current ?? 'HEAD' } async getDefaultBranch(remoteName = 'origin'): Promise<string | null> { try { const symbolic = await this.git.raw([ 'symbolic-ref', '--short', `refs/remotes/${remoteName}/HEAD` ]) const ref = symbolic.trim() if (!ref) return null const prefix = `${remoteName}/` if (ref.startsWith(prefix)) { return ref.slice(prefix.length) } const parts = ref.split('/') return parts[parts.length - 1] ?? null } catch { return null } } private async pushRef( remoteName: string, refspec: string, options: string[] = [], token?: string, remoteUrlOverride?: string ): Promise<void> { const remote = remoteUrlOverride ? null : await this.getRemoteDetails(remoteName) const pushUrl = remoteUrlOverride ?? remote?.push ?? null if (token && pushUrl?.startsWith('https://')) { await this.git.raw(['push', ...options, injectToken(pushUrl, token), refspec]) return } if (options.length > 0) { await this.git.push(remoteName, refspec, options) return } await this.git.push(remoteName, refspec) } private async pullRef(remoteName: string, branchName: string, token?: string): Promise<void> { const remote = await this.getRemoteDetails(remoteName) const fetchUrl = remote?.fetch ?? null if (token && fetchUrl?.startsWith('https://')) { await this.git.raw(['pull', injectToken(fetchUrl, token), branchName]) return } await this.git.pull(remoteName, branchName) } private async deleteRemoteBranch(remoteName: string, branchName: string, token?: string): Promise<void> { const remote = await this.getRemoteDetails(remoteName) const pushUrl = remote?.push ?? null if (token && pushUrl?.startsWith('https://')) { await this.git.raw(['push', injectToken(pushUrl, token), '--delete', branchName]) return } await this.git.raw(['push', remoteName, '--delete', branchName]) } private async fetchRef(remoteName: string, branchName: string, token?: string): Promise<void> { const remote = await this.getRemoteDetails(remoteName) const fetchUrl = remote?.fetch ?? null if (token && fetchUrl?.startsWith('https://')) { await this.git.raw(['fetch', injectToken(fetchUrl, token), branchName]) return } await this.git.fetch(remoteName, branchName) } private async hasHeadCommit(): Promise<boolean> { try { await this.git.revparse(['--verify', 'HEAD']) return true } catch { return false } } private async buildRestorePlan(commitHash: string): Promise<RestorePreview> { const diffRaw = await this.git.raw(['diff', '--name-status', '--find-renames', commitHash]) const restoreSet = new Set<string>() const removeSet = new Set<string>() for (const line of diffRaw.split(/\\r?\\n/)) { const parsed = parseDiffLine(line.trim()) if (!parsed || !parsed.path) continue const code = parsed.status[0] if (code === 'A') { removeSet.add(parsed.path) continue } if (code === 'R' || code === 'C') { removeSet.add(parsed.path) if (parsed.sourcePath) restoreSet.add(parsed.sourcePath) continue } restoreSet.add(parsed.path) } for (const removedPath of removeSet) { restoreSet.delete(removedPath) } return { files_to_restore: Array.from(restoreSet).sort(), files_to_remove: Array.from(removeSet).sort() } } async getStatus(): Promise<GitStatus> { try { const listTrackedFilesPromise = 'raw' in this.git && typeof this.git.raw === 'function' ? this.git.raw(['ls-files']).catch(() => '') : Promise.resolve('') const [raw, lsRaw] = await Promise.all([ this.git.status(), listTrackedFilesPromise ]) const tracked_files = lsRaw .split(/\\r?\\n/) .map(p => p.trim()) .filter(Boolean) const status = parseStatus(raw) return { ...status, tracked_files } } catch (err) { console.error('[GAT] git.status() failed:', err) throw mapGitError(err) } } async stage(paths: string[]): Promise<void> { try { await this.git.add(paths) } catch (err) { throw mapGitError(err) } } async unstage(paths: string[]): Promise<void> { try { await this.git.reset(['HEAD', '--', ...paths]) } catch (err) { throw mapGitError(err) } } async commit(message: string): Promise<void> { try { await this.git.commit(message) return } catch (err) { throw mapGitError(err) } } async commitAndGetHash(message: string): Promise<string> { try { await this.git.commit(message) return await this.git.revparse(['HEAD']) } catch (err) { throw mapGitError(err) } } async getStagedDiff(): Promise<string> { try { return await this.git.diff(['--cached', '--no-color', '--unified=0']) } catch (err) { throw mapGitError(err) } } async pushConfiguredTarget( input: PushConfiguredTargetInput ): Promise<PushConfiguredTargetResult> { try { if (input.mode === 'backup') { const remoteUrl = buildGithubRemoteUrl(input.repoOwner, input.repoName) await this.ensureRemote(input.remoteName, remoteUrl) await this.pushRef(input.remoteName, 'HEAD', ['-u'], input.token, remoteUrl) return { remoteName: input.remoteName, branchName: await this.getCurrentBranchName(), prUrl: null } } if (input.branchMode === 'danger_default_branch' && !input.dangerConfirmed) { throw defaultBranchProtectedError() } const branchValidation = validateBranchName(input.branchName) if (!branchValidation.ok) { throw invalidBranchNameError(branchValidation.message ?? 'Invalid branch name.') } if (input.branchMode === 'new_branch') { await this.git.checkoutLocalBranch(input.branchName) await this.pushRef(input.remoteName, input.branchName, ['-u'], input.token) } else { await this.pushRef(input.remoteName, input.branchName, [], input.token) } const remote = await this.getRemoteDetails(input.remoteName) return { remoteName: input.remoteName, branchName: input.branchName, prUrl: input.branchMode === 'danger_default_branch' ? null : buildPullRequestUrl(remote?.push ?? remote?.fetch ?? '', input.branchName) } } catch (err) { if (isGitError(err)) { throw err } throw mapGitError(err) } } async pullConfiguredTarget(input: PullConfiguredTargetInput): Promise<void> { try { await this.pullRef(input.remoteName, input.branchName, input.token) } catch (err) { if (isGitError(err)) { throw err } throw mapGitError(err) } } async previewPullUpdates(input: PullConfiguredTargetInput, limit = 20): Promise<PullUpdatesPreview> { try { await this.fetchRef(input.remoteName, input.branchName, input.token) const remoteRef = `${input.remoteName}/${input.branchName}` const currentBranch = await this.getCurrentBranchName() const hasHead = await this.hasHeadCommit() const range = hasHead ? `HEAD..${remoteRef}` : remoteRef const safeLimit = Math.max(1, Math.min(50, Math.floor(limit || 20))) const latestRemoteHash = (await this.git.revparse([remoteRef]).catch(() => '')).trim() const countRaw = await this.git.raw([ 'rev-list', '--count', range ]) const behindCount = Number.parseInt(countRaw.trim(), 10) || 0 if (behindCount <= 0) { return { remote_name: input.remoteName, branch_name: input.branchName, current_branch: currentBranch, behind_count: 0, latest_remote_hash: latestRemoteHash, commits: [] } } const rawLog = await this.git.raw([ 'log', `--max-count=${safeLimit}`, '--date=iso-strict', '--pretty=format:%H%x1f%h%x1f%ad%x1f%an%x1f%s', range ]) const commits: IncomingCommitInfo[] = rawLog .split(/\\r?\\n/) .map((line) => line.trim()) .filter(Boolean) .map((line) => { const [hash, shortHash, date, authorName, message] = line.split('\\u001f') return { hash: hash ?? '', short_hash: shortHash ?? '', date: date ?? '', author_name: authorName ?? '', message: message ?? '' } }) .filter((commit) => commit.hash && commit.short_hash) return { remote_name: input.remoteName, branch_name: input.branchName, current_branch: currentBranch, behind_count: behindCount, latest_remote_hash: latestRemoteHash, commits } } catch (err) { if (isGitError(err)) { throw err } throw mapGitError(err) } } async getStagedDiffContext(): Promise<StagedDiffContext> { try { const status = await this.getStatus() const stagedFiles = status.files.filter((file) => file.staged) const diff = await this.git.diff(['--cached', '--no-ext-diff', '--minimal']) return { diff, files: stagedFiles.map(({ path, status: fileStatus }) => ({ path, status: fileStatus })) } } catch (err) { throw mapGitError(err) } } async push(token?: string): Promise<void> { try { if (token) { const remotes = await this.git.getRemotes(true) const pushUrl = remotes.find((remote) => remote.name === 'origin')?.refs?.push if (pushUrl?.startsWith('https://')) { await this.git.raw(['push', injectToken(pushUrl, token), 'HEAD']) return } } await this.git.push() } catch (err) { throw mapGitError(err) } } async pull(token?: string): Promise<void> { try { if (token) { const remotes = await this.git.getRemotes(true) const fetchUrl = remotes.find((remote) => remote.name === 'origin')?.refs?.fetch if (fetchUrl?.startsWith('https://')) { await this.git.raw(['pull', injectToken(fetchUrl, token)]) return } } await this.git.pull() } catch (err) { throw mapGitError(err) } } async getBranches(): Promise<BranchInfo[]> { try { const summary = await this.git.branch(['-a']) return Object.entries(summary.branches).map(([name, branch]) => ({ name: branch.name, current: branch.current, remote: name.startsWith('remotes/') ? name : undefined })) } catch (err) { throw mapGitError(err) } } async createBranch( name: string, options?: { remoteName?: string; token?: string; publishRemote?: boolean } ): Promise<BranchCreateResult> { try { const branchValidation = validateBranchName(name) if (!branchValidation.ok) { throw invalidBranchNameError(branchValidation.message ?? 'Invalid branch name.') } await this.git.checkoutLocalBranch(name) const publishRemote = options?.publishRemote ?? false const remoteName = options?.remoteName?.trim() || 'origin' if (!publishRemote) { return { name, published: false, remote_name: null, publish_error: null } } const remote = await this.getRemoteDetails(remoteName) if (!remote) { return { name, published: false, remote_name: null, publish_error: `Remote \"${remoteName}\" is not configured.` } } try { await this.pushRef(remoteName, name, ['-u'], options?.token) return { name, published: true, remote_name: remoteName, publish_error: null } } catch (publishError) { const mapped = mapGitError(publishError) return { name, published: false, remote_name: remoteName, publish_error: mapped.message } } } catch (err) { if (isGitError(err)) { throw err } throw mapGitError(err) } } async switchBranch(name: string): Promise<void> { try { await this.git.checkout(name) } catch (err) { throw mapGitError(err) } } async mergeBranch(name: string): Promise<BranchMergeResult> { try { const targetBranch = await this.getCurrentBranchName() await this.git.merge([name]) return { source_branch: name, target_branch: targetBranch } } catch (err) { throw mapGitError(err) } } async deleteBranch( name: string, options?: { remoteName?: string; token?: string; deleteRemote?: boolean } ): Promise<BranchDeleteResult> { try { const remoteName = options?.remoteName?.trim() || 'origin' const protectedBranch = await this.getDefaultBranch(remoteName) if (protectedBranch && name === protectedBranch) { throw { code: 'UNKNOWN', message: `The \"${protectedBranch}\" branch is protected and cannot be deleted.` } satisfies GitError } await this.git.deleteLocalBranch(name, true) const currentBranch = await this.getCurrentBranchName() const deleteRemote = options?.deleteRemote ?? false if (!deleteRemote) { return { name, current_branch: currentBranch, local_deleted: true, remote_name: null, remote_deleted: false, remote_delete_error: null } } const remote = await this.getRemoteDetails(remoteName) if (!remote) { return { name, current_branch: currentBranch, local_deleted: true, remote_name: null, remote_deleted: false, remote_delete_error: `Remote \"${remoteName}\" is not configured.` } } try { await this.deleteRemoteBranch(remoteName, name, options?.token) return { name, current_branch: currentBranch, local_deleted: true, remote_name: remoteName, remote_deleted: true, remote_delete_error: null } } catch (remoteDeleteError) { const mapped = mapGitError(remoteDeleteError) return { name, current_branch: currentBranch, local_deleted: true, remote_name: remoteName, remote_deleted: false, remote_delete_error: mapped.message } } } catch (err) { throw mapGitError(err) } } async deleteUntracked(paths: string[]): Promise<UntrackedDeleteResult> { try { const status = await this.git.status() const untracked = new Set( status.files .filter((file) => `${file.index}${file.working_dir}` === '??') .map((file) => file.path.replace(/\\\\/g, '/').replace(/\\/+$/, '')) ) let deleted = 0 const failed: string[] = [] for (const candidate of paths) { const normalized = candidate.replace(/\\\\/g, '/').replace(/\\/+$/, '') if (!untracked.has(normalized)) { failed.push(normalized) continue } try { const absolutePath = resolveProjectPath(this.localPath, normalized) await rm(absolutePath, { recursive: true, force: true }) deleted += 1 } catch { failed.push(normalized) } } return { deleted, failed } } catch (err) { throw mapGitError(err) } } async revertFile(path: string): Promise<void> { try { await this.git.checkout(['HEAD', '--', path]) } catch (err) { throw mapGitError(err) } } async getConflictVersions(filePath: string): Promise<{ ours: string; theirs: string }> { try { const [ours, theirs] = await Promise.all([ this.git.raw(['show', `:2:${filePath}`]).catch(() => ''), this.git.raw(['show', `:3:${filePath}`]).catch(() => '') ]) return { ours, theirs } } catch (err) { throw mapGitError(err) } } async resolveConflict(filePath: string, strategy: 'ours' | 'theirs'): Promise<void> { try { await this.git.raw(['checkout', `--${strategy}`, '--', filePath]) await this.git.add(filePath) } catch (err) { throw mapGitError(err) } } async abortMerge(): Promise<void> { try { await this.git.raw(['merge', '--abort']) } catch (err) { throw mapGitError(err) } } async listTrackedFiles(): Promise<string[]> { try { const raw = await this.git.raw(['ls-files']) return raw.split(/\\r?\\n/).map(p => p.trim()).filter(Boolean) } catch (err) { console.error('[GAT] listTrackedFiles failed:', err) throw mapGitError(err) } } async init(): Promise<void> { try { await this.git.init() } catch (err) { throw mapGitError(err) } } async getLog(limit = 50): Promise<CommitInfo[]> { try { const log = await this.git.log({ maxCount: limit }) return log.all.map((entry) => ({ hash: entry.hash, short_hash: entry.hash.slice(0, 7), message: entry.message, author_name: entry.author_name, author_email: entry.author_email, date: entry.date })) } catch (err) { throw mapGitError(err) } } async getTimeline(limit = 120): Promise<TimelineCommitInfo[]> { try { const raw = await this.git.raw([ 'log', `--max-count=${limit}`, '--date=iso-strict', '--pretty=format:%H%x1f%h%x1f%ad%x1f%s', '--name-only' ]) const commits: TimelineCommitInfo[] = [] let current: TimelineCommitInfo | null = null for (const line of raw.split(/\\r?\\n/)) { if (!line.trim()) continue if (line.includes('\\u001f')) { const [hash, short_hash, date, message] = line.split('\\u001f') if (!hash || !short_hash || !date || message === undefined) continue current = { hash, short_hash, date, message, changed_files: [] } commits.push(current) continue } current?.changed_files.push(line.trim()) } for (const commit of commits) { commit.changed_files = Array.from(new Set(commit.changed_files)) } return commits } catch (err) { throw mapGitError(err) } } async getRestorePreview(commitHash: string): Promise<RestorePreview> { try { return await this.buildRestorePlan(commitHash) } catch (err) { throw mapGitError(err) } } async restoreToCommit(commitHash: string): Promise<RestoreResult> { try { const [resolvedHash, plan] = await Promise.all([ this.git.revparse([commitHash]), this.buildRestorePlan(commitHash) ]) const cleanHash = resolvedHash.trim() if (plan.files_to_restore.length === 0 && plan.files_to_remove.length === 0) { throw { code: 'RESTORE_NO_CHANGES', message: 'That restore point already matches your current files.' } satisfies GitError } for (const group of chunk(plan.files_to_remove, 150)) { await this.git.raw(['rm', '-f', '--ignore-unmatch', '--', ...group]) } for (const group of chunk(plan.files_to_restore, 150)) { await this.git.raw([ 'restore', `--source=${cleanHash}`, '--staged', '--worktree', '--', ...group ]) } return { restored_files: plan.files_to_restore.length, removed_files: plan.files_to_remove.length } } catch (err) { if (isGitError(err)) { throw err } throw mapGitError(err) } } } import { GenerateNaturalUndoSuggestionInput, NaturalUndoSuggestionResult, NaturalUndoTimelineEntry } from './manualToolTypes' import { AiOutputLanguage, AiProviderName } from './types' import { AiCommitSummary } from '../db/aiSummaries' import { RestorePreview, TimelineCommitInfo } from '../git/types' interface NaturalUndoGitService { getTimeline(limit: number): Promise<TimelineCommitInfo[]> getRestorePreview(commitHash: string): Promise<RestorePreview> } interface NaturalUndoManualToolService { generateNaturalUndoSuggestion( input: GenerateNaturalUndoSuggestionInput ): Promise<NaturalUndoSuggestionResult> } interface GenerateNaturalUndoSuggestionServiceInput { projectId: string query: string aiConfig: { provider: AiProviderName model: string apiKey: string } outputLanguage?: AiOutputLanguage gitService: NaturalUndoGitService manualToolService: NaturalUndoManualToolService getSummariesByHash: (projectId: string, commitHashes: string[]) => Map<string, AiCommitSummary> } interface NaturalUndoOptionOutput { commit_hash: string short_hash: string commit_message: string commit_date: string reason: string confidence: number total_restore_files: number total_remove_files: number restore_files_preview: string[] remove_files_preview: string[] proposal_text: string } interface NaturalUndoSuggestionOutput extends NaturalUndoOptionOutput { query: string alternatives: NaturalUndoOptionOutput[] } function basename(pathValue: string): string { const normalized = pathValue.replace(/\\\\/g, '/') const parts = normalized.split('/') return parts[parts.length - 1] ?? normalized } function summarizeCommitEvent(commit: TimelineCommitInfo): string { const files = commit.changed_files if (files.length === 0) { return commit.message.trim() || 'changes were made' } const imagePath = files.find((filePath) => /\\.(png|jpe?g|gif|svg|webp|avif)$/i.test(filePath)) if (imagePath) { const lower = imagePath.toLowerCase() if ( lower.includes('main') || lower.includes('hero') || lower.includes('banner') || lower.includes('cover') ) { return 'main image updated' } return `${basename(imagePath)} updated` } if (files.length === 1) { return `${basename(files[0])} changed` } return `${basename(files[0])} and ${files.length - 1} more files changed` } function formatCommitDate(isoDate: string): string { const date = new Date(isoDate) if (Number.isNaN(date.getTime())) return isoDate return date.toLocaleString() } function firstSentence(paragraph: string): string { const trimmed = paragraph.trim() if (!trimmed) return 'changes were made' const match = trimmed.match(/^(.+?[.!?])(\\s|$)/u) const picked = match ? match[1] : trimmed return picked.length > 120 ? `${picked.slice(0, 117).trimEnd()} ` : picked } function resolveCommit(commits: TimelineCommitInfo[], suggestedHash?: string): TimelineCommitInfo | null { const hash = suggestedHash?.trim() if (!hash) return null return ( commits.find((commit) => commit.hash === hash) ?? commits.find((commit) => commit.hash.startsWith(hash)) ?? commits.find((commit) => commit.short_hash === hash) ?? null ) } export async function generateNaturalUndoSuggestion({ projectId, query, aiConfig, outputLanguage = 'en', gitService, manualToolService, getSummariesByHash }: GenerateNaturalUndoSuggestionServiceInput): Promise<NaturalUndoSuggestionOutput> { if (!query?.trim()) { throw new Error('Please describe the point in time you want to restore to.') } const timeline = await gitService.getTimeline(120) if (timeline.length === 0) { throw new Error('No commit history is available for restoration.') } const summariesByHash = getSummariesByHash( projectId, timeline.map((entry) => entry.hash) ) const enrichedTimeline: NaturalUndoTimelineEntry[] = timeline.map((entry) => { const ai = summariesByHash.get(entry.hash) return { hash: entry.hash, short_hash: entry.short_hash, date: entry.date, message: entry.message, change";
+const LOGO=[".........................................................................................................................................", ".ooooooooooooooooooooooooooooooooooooooooooooo...............................................wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww..", "...oooooooooooooooooooooooooooooooooooooooooooo..............................................wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww...", "....ooooooooooooooooooooooooooooooooooooooooooo..............................................wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww....", "......ooooooooooooooooooooooooooooooooooooooooo..............................................wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww......", "........ooooooooooooooooooooooooooooooooooooooo..............................................wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww........", ".........oooooooooooooooooooooooooooooooooooooo..............................................wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww..........", "...........oooooooooooooooooooooooooooooooooooo..............................................wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww...........", "............ooooooooooooooooooooooooooooooooooo..............................................wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww............", ".............oooooooooooooooooooooooooooooooooo..............................................wwwwwwwwwwwwwwwwwwwwwwwwwwwwww..............", "...............oooooooooooooooooooooooooooooooo..............................................wwwwwwwwwwwwwwwwwwwwwwwwwwwww...............", ".................oooooooooooooooooooooooooooooo..............................................wwwwwwwwwwwwwwwwwwwwwwwwwww.................", "..................ooooooooooooooooooooooooooooo..............................................wwwwwwwwwwwwwwwwwwwwwwwwww..................", "....................ooooooooooooooooooooooooooo..............................................wwwwwwwwwwwwwwwwwwwwwwww....................", ".....................oooooooooooooooooooooooooo..............................................wwwwwwwwwwwwwwwwwwwwwww.....................", ".......................oooooooooooooooooooooooo..............................................wwwwwwwwwwwwwwwwwwwww.......................", "........................ooooooooooooooooooooooo..............................................wwwwwwwwwwwwwwwwwww.........................", "..........................ooooooooooooooooooooo..............................................wwwwwwwwwwwwwwwwww..........................", "...........................oooooooooooooooooooo..............................................wwwwwwwwwwwwwwww............................", ".............................oooooooooooooooooo..............................................wwwwwwwwwwwwwww.............................", "..............................ooooooooooooooooo..............................................wwwwwwwwwwwwww..............................", "................................ooooooooooooooo..............................................wwwwwwwwwwww................................", ".................................oooooooooooooo..............................................wwwwwwwwwww.................................", "...................................oooooooooooo..............................................wwwwwwwww...................................", "....................................ooooooooooo..............................................wwwwwww.....................................", "......................................ooooooooo..............................................wwwwww......................................", "........................................ooooooo..............................................wwww........................................", ".........................................oooooo..............................................www.........................................", "...........................................oooo..............................................w...........................................", "............................................ooo..........................................................................................", "............................................ooo..........................................................................................", "............................................ooo..........................................................................................", "............................................ooo..........................................................................................", "............................................ooo..........................................................................................", "............................................ooo..........................................................................................", "............................................ooo..........................................................................................", "............................................ooo..........................................................................................", "............................................ooo..........................................................................................", "............................................ooo..........................................................................................", "............................................ooo..........................................................................................", "............................................ooo..........................................................................................", "............................................ooo..........................................................................................", "............................................ooo..........................................................................................", "............................................ooo..........................................................................................", "............................................ooo..........................................................................................", "............................................ooo..........................................................................................", "............................................ooo..........................................................................................", "............................................ooo..........................................................................................", "............................................ooo..........................................................................................", "............................................ooo..........................................................................................", "............................................ooo..........................................................................................", "............................................ooo..........................................................................................", "............................................ooo..........................................................................................", "............................................ooo..........................................................................................", "............................................ooo..........................................................................................", "............................................ooo..........................................................................................", "............................................ooooooo.ooooooooooooooooooooooooooooooooooooooo..............................................", "............................................oooooooooooooooooooooooooooooooooooooooooooooooo.............................................", "............................................oooooooooooooooooooooooooooooooooooooooooooooooo.............................................", "............................................ooooooooooooooooooooooooooooooooooooooooooooooooo............................................", "............................................ooooooooooooooooooooooooooooooooooooooooooooooooo............................................", "............................................ooooooooooooooooooooooooooooooooooooooooooooooooo............................................", "............................................ooooooooooooooooooooooooooooooooooooooooooooooooo............................................", "............................................ooooooooooooooooooooooooooooooooooooooooooooooooo............................................", "............................................ooooooooooooooooooooooooooooooooooooooooooooooooo............................................", "............................................ooooooooooooooooooooooooooooooooooooooooooooooooo............................................", "............................................ooooooooooooooooooooooooooooooooooooooooooooooooo............................................", "............................................oooooooooooooooooooooooooooooooooooooooooooooooo.............................................", "............................................oooooooooooooooooooooooooooooooooooooooooooooooo............................................."];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ZF=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--z'))||1;
+let DPR=Math.min((devicePixelRatio||1)*ZF(),2);
+const MONO='"JetBrains Mono", ui-monospace, monospace';
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const seg=(p,a,b)=>clamp((p-a)/(b-a),0,1);
+const ease=t=>1-Math.pow(1-t,3);
+const MOB=()=>innerWidth<768;
+
+/* ---------- receipt rows ---------- */
+const ROWS=[
+ ['Feb','Kicked off with Honda Research Institute','Origin'],
+ ['Feb','Two tracks: repo Q&A buddy + usage tracking','2 tracks'],
+ ['Mar 06','"Think of it as a new generation of Git."','Mentor',1],
+ ['Mar','Hit the wall: no server, cold start, weak edge','4 barriers'],
+ ['Apr 03','"How do we make vibe coding easier?"','Mentor',1],
+ ['Apr','Rebuilt as a local-first Electron app','Pivot'],
+ ['Apr 13','AI save message: draft, review, commit','Spec'],
+ ['Apr 15','Safe project linking, no silent git init','Safety'],
+ ['Apr 28','Architecture refactor + test matrix','Refactor'],
+ ['Apr 29','English / Korean, Newbie / Pro wording','2 modes'],
+ ['Apr 30','Smart conflict resolver: keep mine / theirs','6th AI'],
+ ['May','v0.1.0 for macOS, Windows and Linux','Ship'],
+ ['May 18','Story published on 99P Labs on Medium','Story'],
+];
+const rc=document.getElementById('rc');
+rc.insertAdjacentHTML('beforeend',ROWS.map(r=>`<div class="l${r[3]?' q':''}"><span class="d">${r[0]}</span><span>${r[1]}</span><span class="dots"></span><span>${r[2]}</span></div>`).join('')+`<div class="l dk"><span>Git commands a user must learn</span><span class="dots"></span><span>0</span></div>`);
+const rl=[...rc.querySelectorAll('.l')];
+
+/* ---------- spiral (drawn once offscreen) ---------- */
+const VIVA=["Save Progress","Upload","Get Updates","+ New Version","Link a Project","Set up this Project","Show deps","Review untracked","Undo","Keep Mine","Keep Theirs","AI Suggest","Natural Language Undo","File Insight","Weekly Report","Pull Preview","Back up to my GitHub","Select all"];
+const GIT=["git add","git commit -m","git status","git diff --cached","git log","git pull origin","git fetch","git *push --delete*","git merge","git *merge --abort*","git checkout -b","git *branch -D*","git reset HEAD --","git *rm -f*","git *init*","git remote add","git rev-list","git show :3:","git ls-files","git checkout --theirs","git push origin"];
+const R=900, off=document.createElement('canvas'); off.id='sp';
+function buildSpiral(){
+ const SD=Math.min(DPR,1.6),S=Math.round(R*2*SD); off.width=off.height=S; const c=off.getContext('2d');
+ c.scale(SD,SD); c.translate(R,R); c.textBaseline='middle';
+ let seed=7; const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+ // faint dot field
+ c.fillStyle='#31363B';
+ for(let y=-R;y<R;y+=13)for(let x=-R;x<R;x+=13){if(rnd()<.55)c.fillRect(x+rnd()*3,y+rnd()*3,1.1,1.1);}
+ let th=rnd()*6.28,r=34,vi=0,gi=0;
+ const PITCH=30;
+ while(r<R){
+  const inner=r<210;
+  let w=inner?VIVA[vi++%VIVA.length].toUpperCase():GIT[gi++%GIT.length].toUpperCase();
+  const skip=rnd()<(inner?.18:.12);           // drop whole words now and then
+  const jit=(rnd()-.5)*6;                       // words sit a little off the line
+  const fs=clamp(7+r*0.018,7.5,15);
+  c.font=`${inner?500:400} ${fs}px ${MONO}`;
+  let hot=false;
+  const word=w+'   ';
+  for(const ch of word){
+   if(ch==='*'){hot=!hot;continue;}
+   const cw=c.measureText(ch).width+fs*0.12;
+   if(!skip && ch!==' ' && rnd()>.07){
+    const rr=r+jit;
+    c.save(); c.translate(Math.cos(th)*rr,Math.sin(th)*rr); c.rotate(th+Math.PI/2);
+    c.fillStyle= hot?'#DD964A':(inner?'#DCE0E3':'#ADB4BC');
+    c.globalAlpha= inner?1:(.55+rnd()*.45);
+    c.fillText(ch,0,0); c.restore();
+   }
+   const dth=cw/r; th+=dth; r+=PITCH/(2*Math.PI)*dth;
+  }
+  if(rnd()<.2){const gap=(20+rnd()*60)/r; th+=gap; r+=PITCH/(2*Math.PI)*gap;} // irregular gaps
+ }
+ c.globalAlpha=1;
+}
+function sizeCanvas(cv){const w=cv.clientWidth,h=cv.clientHeight;cv.width=Math.round(w*DPR);cv.height=Math.round(h*DPR);return {width:w,height:h};}
+
+/* ---------- scene ---------- */
+const scene=document.getElementById('scene'),left=document.getElementById('left'),panel=document.getElementById('panel'),hole=document.getElementById('hole'),pct=document.getElementById('pct');
+let P=0,ang=0,last=performance.now();
+function sceneProgress(){const b=scene.getBoundingClientRect();return clamp(-b.top/(b.height-innerHeight),0,1);}
+function drawSpiral(scale){
+ off.style.transform=`translate(-50%,-50%) rotate(${ang}rad) scale(${scale})`;
+}
+const SW=new WeakMap();function sst(el,k,v){let m=SW.get(el);if(!m){m={};SW.set(el,m)}if(m[k]!==v){m[k]=v;el.style[k]=v}}
+let lastN=-1,lastPct=-1,curScale=1;
+function frame(t){
+ const dt=t-last; last=t; if(!RM) ang+=dt*0.00012;
+ P=sceneProgress();
+ const a=ease(seg(P,0,.16)), b=ease(seg(P,.17,.34)), c=seg(P,.38,.95);
+ if(MOB()){sst(panel,'width','100%');sst(panel,'height',(34+66*a).toFixed(2)+'%');} else {sst(panel,'height','');sst(panel,'width',(50+50*a).toFixed(2)+'%');}
+ sst(left,'opacity',(1-a).toFixed(3)); sst(left,'transform',`translateX(${(-60*a).toFixed(1)}px)`);
+ if(b<1){curScale=1+a*0.35+b*0.9; drawSpiral(curScale);}
+ const rad=Math.hypot(innerWidth,innerHeight)/2*1.25*b/ZF();
+ const full=b>=1; sst(hole,'clipPath',full?'none':(b<=0?'circle(0px at 50% 50%)':`circle(${rad.toFixed(1)}px at 50% 50%)`));
+ sst(panel,'visibility',full?'hidden':'visible');
+ const n=Math.round(c*rl.length);
+ if(n!==lastN){lastN=n;rl.forEach((e,i)=>e.classList.toggle('in',i<n));}
+ const pc=Math.round(69*c); if(pc!==lastPct){lastPct=pc;pct.textContent=pc;}
+ nav.classList.toggle('wide',scrollY>40);
+ drawBand(); drawCh(t); if(window.__lensTick) window.__lensTick();
+ requestAnimationFrame(frame);
+}
+
+const nav=document.querySelector('.nav'),tog=document.querySelector('.tog');
+(function(){const mb=document.querySelector('.mnu');mb.addEventListener('click',e=>{e.stopPropagation();nav.classList.toggle('open')});document.addEventListener('click',e=>{if(!nav.contains(e.target))nav.classList.remove('open')});})();
+function navW(){document.documentElement.style.setProperty('--togw',tog.offsetWidth+'px');const tl=tog.getBoundingClientRect().left/ZF(); nav.style.setProperty('--navw',(tl-16-12)+'px');}
+/* ---------- dissolve band ---------- */
+const BANDS=[{sec:document.getElementById('band'),cv:document.getElementById('bc'),inv:false,q:-1},{sec:document.getElementById('band2'),cv:document.getElementById('bc2'),inv:true,q:-1}];
+BANDS.forEach(o=>o.x=o.cv.getContext('2d'));
+const hash=(i)=>{let x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);};
+const noise1=(x)=>{const i=Math.floor(x),f=x-i,u=f*f*(3-2*f);return hash(i)*(1-u)+hash(i+1)*u;};
+const LET='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:·.';
+function bandProg(o){const bb=o.sec.getBoundingClientRect();
+ if(!o.inv) return clamp((innerHeight-bb.top)/innerHeight,0,1);
+ const maxY=document.documentElement.scrollHeight-innerHeight, st=bb.top+scrollY-innerHeight; return clamp((scrollY-st)/Math.max(1,maxY-st),0,1);}
+function drawBand(){BANDS.forEach(drawOneBand);}
+function drawOneBand(o){
+ const band=o.sec,bc=o.cv,bx=o.x,inv=o.inv;
+ const bb=band.getBoundingClientRect(); if(bb.bottom<0||bb.top>innerHeight) return;
+ const maxY=document.documentElement.scrollHeight-innerHeight, st=bb.top+scrollY-innerHeight;
+ const q=inv?clamp((scrollY-st)/Math.max(1,maxY-st),0,1):clamp((innerHeight-bb.top)/(innerHeight),0,1); const qk=Math.round(q*200);
+ o.p=q; if(qk===o.q && bc.width) return; o.q=qk;
+ const W=bc.clientWidth,H=bc.clientHeight; if(bc.width!==Math.round(W*DPR)) sizeCanvas(bc);
+ bx.setTransform(DPR,0,0,DPR,0,0); bx.fillStyle='#DCE0E3'; bx.fillRect(0,0,W,H);
+ bx.font=`500 11px ${MONO}`; bx.textBaseline='top';
+ const cw=bx.measureText('M').width+1.6,lh=19,cols=Math.ceil(W/cw),rows=Math.ceil(H/lh);
+ const level=inv?rows*(1.4-1.95*q*q)-10*q*q:rows*(1.35-1.25*q);
+ const edges=[]; for(let x=0;x<cols;x++){const n=noise1(x*0.09)*0.6+noise1(x*0.37+9)*0.4; edges.push(level-n*rows*0.45);}
+ // dark body: punch holes so the chapter's code layer shows through
+ for(let x=0;x<cols;x++){const y0=Math.max(0,Math.floor(edges[x]+3)+1); if(inv){const y1=Math.min(rows,Math.ceil(edges[x]-3)); if(y1>0) bx.clearRect(x*cw,0,cw+.5,y1*lh);} else if(y0<rows) bx.clearRect(x*cw,y0*lh,cw+.5,H-y0*lh+1);}
+ // frontier + scattered letters: individual cells
+ for(let x=0;x<cols;x++){
+  const lo=Math.max(0,Math.floor(edges[x]-(inv?4:8))), hi=Math.min(rows-1,Math.ceil(edges[x]+(inv?8:4)));
+  for(let y=lo;y<=hi;y++){
+   const d=inv?edges[x]-y:y-edges[x], px=x*cw, py=y*lh;
+   if(d>3) continue;
+   if(d>-1){const h=hash(x*31+y*7+qk);
+    if(h<.55){bx.fillStyle='#16191C'; bx.fillRect(px,py,cw+.5,lh+.5); bx.fillStyle='#DCE0E3'; bx.fillText(LET[Math.floor(h*97)%LET.length],px+1,py+4);}
+    else {bx.fillStyle='#16191C'; bx.fillText(LET[Math.floor(h*53)%LET.length],px+1,py+4);}
+   } else if(d>-8){const h=hash(x*13+y*17+Math.floor(qk/3));
+    if(h<0.05*(8+d)/8+0.01){bx.fillStyle=h<.02?'#16191C':'#788490'; bx.fillText(LET[Math.floor(h*911)%LET.length],px+1,py+4);}}
+  }
+ }
+}
+
+/* ---------- chapters: code background + logo ---------- */
+const ch=document.getElementById('ch'),cc=document.getElementById('cc'),cx=cc.getContext('2d');
+let mx=-999,my=-999,hov=0;
+ch.addEventListener('pointermove',e=>{const b=cc.getBoundingClientRect(),z=ZF();mx=(e.clientX-b.left)/z;my=(e.clientY-b.top)/z;});
+ch.addEventListener('pointerleave',()=>{mx=my=-999;});
+let grid=null, logoL=null;
+let CDPR=1;
+function layoutCh(){
+ const W=cc.clientWidth,H=cc.clientHeight; CDPR=Math.min(DPR,1.5); cc.width=Math.round(W*CDPR); cc.height=Math.round(H*CDPR);
+ cx.font=`400 10px ${MONO}`; const adv=cx.measureText('M').width;
+ const cw=6.3,ls=cw-adv,lh=12.6,cols=Math.ceil(W/cw),rows=Math.ceil(H/lh);
+ const lw=MOB()?W*0.86:W*0.46, lx=MOB()?W*0.07:W*0.52, lhh=lw*0.5, ly=MOB()?H-lhh-56:(H-lhh)/2;
+ grid={cw,ls,lh,cols,rows,cells:new Array(cols*rows)};
+ // static logo layer, drawn once
+ logoL=document.createElement('canvas'); logoL.width=cc.width; logoL.height=cc.height;
+ const g=logoL.getContext('2d'); g.setTransform(CDPR,0,0,CDPR,0,0); g.textBaseline='top'; g.font=`700 10px ${MONO}`;
+ let k=0;
+ for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+  const px=x*cw,py=y*lh; let t='.';
+  const u=(px-lx)/lw, v=(py-ly)/lhh;
+  if(u>=0&&u<1&&v>=0&&v<1){t=LOGO[Math.floor(v*LOGO.length)][Math.floor(u*LOGO[0].length)];}
+  grid.cells[y*cols+x]=t;
+  if(t!=='.'){let c=CODE[(k++*13)%CODE.length]; if(c===' ') c='#'; g.fillStyle='#16191C'; g.fillRect(px,py,cw+.6,lh+.6); g.fillStyle=t==='o'?'#DD964A':'#DCE0E3'; g.fillText(c,px,py);}
+ }
+ codeC=document.createElement('canvas'); codeC.width=cc.width; codeC.height=cc.height; codeOff=null;
+ chKey='';
+}
+let chKey='',codeC=null,codeOff=null;
+function codeRows(c2,y0,y1,so){const {cw,ls,lh,cols}=grid; c2.setTransform(CDPR,0,0,CDPR,0,0); c2.textBaseline='top'; c2.font=`400 10px ${MONO}`; c2.letterSpacing=ls+'px';
+ c2.fillStyle='#16191C'; c2.fillRect(0,y0*lh,codeC.width/CDPR,(y1-y0)*lh); c2.fillStyle='#30353A';
+ for(let y=y0;y<y1;y++){let str=''; const base=(y+so)*cols; for(let x=0;x<cols;x++) str+=CODE[(base+x)*7%CODE.length]; c2.fillText(str,0,y*lh);} c2.letterSpacing='0px';}
+function updCode(so){const {rows,lh}=grid,c2=codeC.getContext('2d'); if(codeOff===so) return; const d=codeOff===null?rows:so-codeOff;
+ if(Math.abs(d)>=rows){codeRows(c2,0,rows,so);} else {const px=Math.round(d*lh*CDPR); c2.setTransform(1,0,0,1,0,0); c2.globalCompositeOperation='copy'; c2.drawImage(codeC,0,-px); c2.globalCompositeOperation='source-over';
+  if(d>0) codeRows(c2,rows-d-1,rows,so); else codeRows(c2,0,-d+1,so);} codeOff=so;}
+function drawCh(t){
+ const bb=ch.getBoundingClientRect(); if(bb.bottom<0||bb.top>innerHeight||!grid) return;
+ const {cw,ls,lh,cols,rows,cells}=grid, W=cc.clientWidth,H=cc.clientHeight;
+ const scrollOff=Math.floor(Math.max(0,-bb.top/ZF())/lh), near=mx>-900&&!RM;
+ const la=RM?1:clamp(Math.min(bandProg(BANDS[0])*1.4,(1-bandProg(BANDS[1]))*2.2),0,1), lk=Math.round(la*40);
+ const key=scrollOff+'|'+lk+'|'+(near?Math.round(mx)+','+Math.round(my)+','+Math.floor(t/50):'');
+ if(key===chKey) return; chKey=key;
+ updCode(scrollOff);
+ cx.setTransform(1,0,0,1,0,0); cx.globalCompositeOperation='copy'; cx.drawImage(codeC,0,0); cx.globalCompositeOperation='source-over';
+ cx.setTransform(CDPR,0,0,CDPR,0,0); cx.textBaseline='top';
+ cx.letterSpacing='0px';
+ cx.globalAlpha=la*(MOB()?.45:1); cx.drawImage(logoL,0,0,W,H); cx.globalAlpha=1;
+ if(!near) return;
+ // hover: scramble + repel only the cells inside the radius
+ const RAD=120, x0=Math.max(0,Math.floor((mx-RAD)/cw)), x1=Math.min(cols-1,Math.ceil((mx+RAD)/cw)), y0=Math.max(0,Math.floor((my-RAD)/lh)), y1=Math.min(rows-1,Math.ceil((my+RAD)/lh));
+ cx.save(); cx.beginPath(); cx.arc(mx,my,RAD+14,0,Math.PI*2); cx.clip();
+ cx.fillStyle='#16191C'; cx.fillRect(mx-RAD-14,my-RAD-14,2*RAD+28,2*RAD+28);
+ for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
+  const t0=cells[y*cols+x]; let px=x*cw,py=y*lh;
+  const dx=px-mx,dy=py-my,d=Math.hypot(dx,dy); const k=Math.max(0,1-d/RAD);
+  let c=CODE[((y+scrollOff)*cols+x)*7%CODE.length]; if(t0!=='.'&&c===' ') c='#';
+  if(Math.random()<k*0.85) c=LET[(Math.random()*LET.length)|0];
+  let col;
+  if(t0==='.') col= k>.55?'#788490':k>0?'#4E565E':'#30353A';
+  else { col=t0==='o'?'#DD964A':'#DCE0E3'; px+=dx/(d||1)*k*10; py+=dy/(d||1)*k*10; }
+  cx.globalAlpha=t0==='.'?1:la; cx.font=`${t0==='.'?400:700} 10px ${MONO}`; cx.fillStyle=col; cx.fillText(c,px,py);
+ }
+ cx.restore(); cx.globalAlpha=1;
+}
+
+/* ---------- terminology toggle ---------- */
+document.querySelectorAll('.tog button').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.tog button').forEach(b=>b.classList.toggle('on',b===btn));
+ const m=btn.dataset.mode; document.querySelectorAll('[data-n]').forEach(e=>e.textContent=e.dataset[m]);
+}));
+
+
+/* ---------- spiral lens: small refracting overlay that follows the cursor ---------- */
+(function(){if(RM)return;
+ const N=300,mc=document.createElement('canvas');mc.width=mc.height=N;const g=mc.getContext('2d'),im=g.createImageData(N,N),D=im.data;
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){const dx=(x-N/2)/(N/2),dy=(y-N/2)/(N/2),d=Math.hypot(dx,dy),i=(y*N+x)*4;
+  const f=Math.exp(-(d*d)/(0.42*0.42))*1.9;const ox=Math.max(-1,Math.min(1,-dx*f)),oy=Math.max(-1,Math.min(1,-dy*f));
+  D[i]=128+127*ox;D[i+1]=128+127*oy;D[i+2]=128;D[i+3]=255;}
+ g.putImageData(im,0,0);
+ document.body.insertAdjacentHTML('beforeend',`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lens" color-interpolation-filters="sRGB" x="0" y="0" width="${N}" height="${N}" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse"><feImage href="${mc.toDataURL()}" x="0" y="0" width="${N}" height="${N}" preserveAspectRatio="none" result="m"/><feDisplacementMap id="lensd" in="SourceGraphic" in2="m" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter></svg>`);
+ const ld=document.getElementById('lensd');
+ const lw=document.createElement('div');lw.style.cssText=`position:absolute;left:0;top:0;width:${N}px;height:${N}px;border-radius:50%;overflow:hidden;pointer-events:none;z-index:2;opacity:0;filter:url(#lens);will-change:transform`;
+ const lc=document.createElement('canvas');const LD=Math.min(devicePixelRatio||1,2);lc.width=lc.height=Math.round(N*LD);lc.style.cssText=`width:${N}px;height:${N}px;display:block`;lw.appendChild(lc);panel.appendChild(lw);
+ const cx=lc.getContext('2d');
+ let s=0,goal=0,mx=0,my=0,on=false;
+ window.__lensTick=function(){
+  s+=(goal-s)*.16; if(goal===0&&s<.4){s=0; if(lw.style.opacity!=='0')lw.style.opacity='0'; return;}
+  ld.setAttribute('scale',s.toFixed(1)); lw.style.opacity='1';
+  lw.style.transform=`translate(${mx-N/2}px,${my-N/2}px)`;
+  const W=panel.clientWidth,H=panel.clientHeight;
+  cx.setTransform(LD,0,0,LD,0,0); cx.fillStyle='#16191C'; cx.fillRect(0,0,N,N);
+  cx.translate(W/2-(mx-N/2),H/2-(my-N/2)); cx.rotate(ang); cx.scale(curScale,curScale);
+  cx.drawImage(off,-R,-R,2*R,2*R);
+ };
+ function move(e){const b=panel.getBoundingClientRect(),z=ZF();mx=(e.clientX-b.left)/z;my=(e.clientY-b.top)/z;
+  const inside=mx>=0&&my>=0&&mx<=b.width/z&&my<=b.height/z&&panel.style.visibility!=='hidden'&&!MOB();
+  goal=inside?110:0;}
+ addEventListener('mousemove',move,{passive:true});
+ document.addEventListener('mouseleave',()=>{goal=0});
+})();
+function init(){buildSpiral(); off.style.width=off.style.height=(2*R)+'px'; panel.appendChild(off); BANDS.forEach(o=>sizeCanvas(o.cv)); layoutCh(); navW(); requestAnimationFrame(frame);}
+addEventListener('resize',()=>{DPR=Math.min((devicePixelRatio||1)*ZF(),2);BANDS.forEach(o=>{o.q=-1;sizeCanvas(o.cv)});layoutCh();navW();});
+(document.fonts&&document.fonts.load?Promise.all([document.fonts.load(`500 12px ${MONO}`),document.fonts.load(`700 10px ${MONO}`)]).catch(()=>{}):Promise.resolve()).then(init);
+}
+</script>
+<link rel="stylesheet" href="viva.css"><link rel="stylesheet" href="mobile.css"><script>window.VIVA_PAGE="home"</script><script src="pro-docs.js"></script><script src="viva.js"></script>
+</body></html>
